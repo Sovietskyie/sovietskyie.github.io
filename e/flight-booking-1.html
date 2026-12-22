@@ -1,7 +1,7 @@
 <!DOCTYPE html><meta name="robots" content="noindex, nofollow">
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'sha256-06RIFOD9tWwtgS9ulifp5d1EKT6tLquWj+bs1tn+Maw=' 'sha256-BvACVJxZlErJWqdxYDcUFk+vjwdY87nIL5zLETs5RQ0=' 'sha256-OGXEeZ5Z+zBpNtZjItxI6Svvjd5rJemnt1PuRv1b2JE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://hwfyvogqlvdmortlvfas.supabase.co https://ehthjudmsptplumafglo.supabase.co https://cdn.jsdelivr.net; frame-src 'self' https://live.echoalliances.com; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>try{if(top!==self)parent.location.origin===location.origin||(document.documentElement.style.display='none')}catch(x){document.documentElement.style.display='none'}</script>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'sha256-BvACVJxZlErJWqdxYDcUFk+vjwdY87nIL5zLETs5RQ0=' 'sha256-OGXEeZ5Z+zBpNtZjItxI6Svvjd5rJemnt1PuRv1b2JE=' 'sha256-YhXbkWdaKw33dp6h9TX76Gts7uM5DK/apABLmzx8alk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://hwfyvogqlvdmortlvfas.supabase.co https://ehthjudmsptplumafglo.supabase.co https://cdn.jsdelivr.net; frame-src 'self' https://live.echoalliances.com; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>try{if(top!==self)parent.location.origin===location.origin||(document.documentElement.style.display='none')}catch(x){document.documentElement.style.display='none'}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Советские · Book flights</title>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -598,7 +598,7 @@ async function earnBox(){const e=$('#earn');if(!e)return;
  const est=milesFor(BK,'silver');e.innerHTML=sb?`Earn about <b>${est.toLocaleString('en-GB')} Red Star miles</b> for this trip. <a href="#" id="sv">Sign in to save it</a> or <a href="${SITE}red-star-loyalty-programme/my-account/" target="_top">join free</a>.`:'';
  const sv=$('#sv');if(sv)sv.onclick=ev=>{ev.preventDefault();signInModal(earnBox)}}
 function showBooking(bk,isNew){
- $('#view').innerHTML=`<div class="view">${isNew?`<div class="conf noprint"><div class="tick">✓</div><h2>Your booking is confirmed</h2><p class="lead">Booking reference</p><div class="ref">${bk.ref}</div><p class="lead">Confirmation details are listed below for ${esc(bk.contact.email)}. Keep your reference to manage your booking.</p><div class="earn" id="earn"></div></div>`:`<h2 class="noprint">Booking ${bk.ref}</h2>`}
+ $('#view').innerHTML=`<div class="view">${isNew?`<div class="conf noprint"><div class="tick">✓</div><h2>Your booking is confirmed</h2><p class="lead">Booking reference</p><div class="ref">${bk.ref}</div><p class="lead">Confirmation details are listed below for ${esc(bk.contact.email)}. Keep your reference to manage your booking.</p><p><a href="${SITE}book/manage/" target="_top">Manage booking and check in</a></p><div class="earn" id="earn"></div></div>`:`<h2 class="noprint">Booking ${bk.ref}</h2>`}
  <div class="card noprint"><div class="grid g2">
   <div><b style="color:var(--bur)">Trip</b>${bk.segs.map(s=>`<p style="font-size:13px">${s.no} · ${s.o} → ${s.d} · ${fmtDate(s.dep)} ${localParts(s.dep,s.o).hm}</p>`).join('')}
    ${bk.hotel?`<p style="font-size:13px;margin-top:6px">🏨 ${esc(bk.hotel)} · ${bk.nights} night${bk.nights>1?'s':''}</p>`:''}${bk.car?`<p style="font-size:13px">🚗 ${esc(bk.car)} car at ${bk.dest}</p>`:''}</div>
@@ -623,7 +623,7 @@ function vManage(){
   showBooking(bk,false)};
 }
 function setTab(t){$('#view').classList.add('anim');setTimeout(()=>$('#view').classList.remove('anim'),450);document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t));if(t==='book')go(0);else vManage()}
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{if(b.dataset.t==='book')setTab('book');else top.location.href=SITE+'book/manage/'});
 // deep link: ?from=SVO&to=AER (used by destination tiles when opened directly)
 try{const q=new URLSearchParams(location.search);const f=q.get('from'),t=q.get('to');if(f&&A[f.toUpperCase()])S.from=f.toUpperCase();if(t&&A[t.toUpperCase()])S.to=t.toUpperCase();if(f&&!t)S.to='';if(/^\d{4}-\d\d-\d\d$/.test(q.get('d')||''))S.dep=q.get('d');if(/^\d{4}-\d\d-\d\d$/.test(q.get('r')||''))S.ret=q.get('r')}catch(e){}
 go(0);
