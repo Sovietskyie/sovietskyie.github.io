@@ -79,7 +79,6 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const n=v=>Number(v||0).toLocaleString('en-GB');
 const tierOf=p=>(p.tier_miles>=60000||p.flights>=50)?'premier':(p.tier_miles>=25000||p.flights>=20)?'gold':'silver';
 let mode='in';
-const HERE=new URL('../red-star-loyalty-programme/my-account/',location.href).href;
 function authView(msg='',ok=false){
  app.innerHTML=`<div class="fade"><div style="text-align:center"><div class="brand">Советские <small>Sovietskyie</small></div><h1 style="font-size:34px;margin:8px 0 6px">My Account</h1><p class="lead" style="margin:0 auto">Your Red Star membership, miles and saved flights in one place.</p></div>
  <div class="authbox"><div class="tabs"><button data-m="in" class="${mode==='in'?'on':''}">Sign in</button><button data-m="up" class="${mode==='up'?'on':''}">Join Red Star</button></div>
@@ -89,7 +88,7 @@ function authView(msg='',ok=false){
   <div style="margin-top:18px"><button class="btn" style="width:100%">${mode==='in'?'Sign in':mode==='up'?'Create account · get 1,000 miles':'Send reset link'}</button></div>
  </form>
  <div class="msg ${ok?'ok':'err'}" id="msg">${esc(msg)}</div>
- ${mode==='in'?'<button class="link" id="fg">Forgotten your password?</button>':''}${mode==='reset'?'<button class="link" id="bk">Back to sign in</button>':''}
+ ${mode!=='reset'?'<p style="font-size:13px;margin-top:14px"><b>You will not be able to reset your password. Keep it somewhere safe.</b></p>':''}${mode==='reset'?'<button class="link" id="bk">Back to sign in</button>':''}
  ${mode==='up'?`<p style="font-size:12px;color:var(--mute);margin-top:14px">By joining you agree to the <a href="${SITE}information/legal/" target="_top">Red Star Loyalty terms</a>. Passwords need at least 8 characters.</p>`:''}
  </div></div>`;
  app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;authView()});
@@ -98,15 +97,15 @@ function authView(msg='',ok=false){
  $('#f').onsubmit=async e=>{e.preventDefault();const m=$('#msg');m.className='msg';m.textContent='Please wait…';
   const email=$('#em').value.trim();let r;
   if(mode==='in')r=await sb.auth.signInWithPassword({email,password:$('#pw').value});
-  else if(mode==='up')r=await sb.auth.signUp({email,password:$('#pw').value,options:{data:{full_name:$('#nm').value.trim()},emailRedirectTo:HERE}});
-  else r=await sb.auth.resetPasswordForEmail(email,{redirectTo:HERE});
+  else if(mode==='up')r=await sb.auth.signUp({email,password:$('#pw').value,options:{data:{full_name:$('#nm').value.trim()}}});
+  else r=await sb.auth.resetPasswordForEmail(email);
   if(r.error){m.className='msg err';m.textContent=friendly(r.error.message);return}
   if(mode==='reset'){m.className='msg ok';m.textContent='If that email has an account, a reset link is on its way.';return}
   if(mode==='up'&&!r.data.session){mode='in';authView('Account created. Check your email to confirm it, then sign in.',true);return}
   load();
  };
 }
-function friendly(t){if(/not authorized|error sending/i.test(t))return'We could not send email to that address yet. Please contact us.';if(/Invalid login/i.test(t))return'That email and password don\'t match an account.';if(/already registered/i.test(t))return'An account with this email already exists. Try signing in.';if(/rate limit/i.test(t))return'Too many attempts right now. Please try again in a little while.';if(/not confirmed/i.test(t))return'Please confirm your email first, using the link we sent you.';return t}
+function friendly(t){if(/Invalid login/i.test(t))return'That email and password don\'t match an account.';if(/already registered/i.test(t))return'An account with this email already exists. Try signing in.';if(/rate limit/i.test(t))return'Too many attempts right now. Please try again in a little while.';if(/not confirmed/i.test(t))return'Please confirm your email first, using the link we sent you.';return t}
 async function load(){
  app.innerHTML='<div class="spin"></div>';
  const {data:{user}}=await sb.auth.getUser();if(!user){authView();return}
@@ -141,28 +140,7 @@ async function load(){
  app.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{b.textContent='Removing…';await sb.from('bookings').delete().eq('id',b.dataset.del);load()});
 }
 sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_OUT')authView()});
-function newPasswordView(){
- app.innerHTML=`<div class="fade"><div class="authbox"><h2>Choose a new password</h2><form id="pf"><label for="p1">New password</label><input id="p1" type="password" minlength="8" required autocomplete="new-password"><label for="p2">Type it again</label><input id="p2" type="password" minlength="8" required autocomplete="new-password"><div style="margin-top:18px"><button class="btn" style="width:100%">Save new password</button></div></form><div class="msg err" id="msg" role="alert"></div></div></div>`;
- $('#pf').onsubmit=async e=>{e.preventDefault();const m=$('#msg');m.className='msg err';
-  if($('#p1').value!==$('#p2').value){m.textContent='The two passwords do not match.';return}
-  m.className='msg';m.textContent='Please wait…';
-  const {error}=await sb.auth.updateUser({password:$('#p1').value});
-  if(error){m.className='msg err';m.textContent=friendly(error.message);return}
-  await load();app.insertAdjacentHTML('afterbegin','<div class="msg ok" role="status">Your password has been changed.</div>');
- };
-}
-const OLDLINK='That reset link has expired or was already used. Ask for a new one below.';
-async function start(){
- let h=new URLSearchParams();try{h=new URLSearchParams(parent.location.hash.slice(1))}catch(e){}
- const failed=h.get('error_description'),recover=h.get('type')==='recovery'&&h.get('access_token');
- if(failed||recover){try{parent.history.replaceState(null,'',parent.location.pathname+parent.location.search)}catch(e){}}
- if(failed){mode='reset';authView(OLDLINK);return}
- if(recover){const {error}=await sb.auth.setSession({access_token:recover,refresh_token:h.get('refresh_token')});
-  if(error){mode='reset';authView(OLDLINK);return}
-  newPasswordView();return}
- await load();
-}
-start().catch(()=>authView('We could not reach the account service. Please refresh the page.'));
+load().catch(()=>authView('We could not reach the account service. Please refresh the page.'));
 </script>
 <style id="theme">html,body{background:#fff!important}body,body *:not(.leaflet-container *){font-family:Lora,Georgia,serif!important}.combo,.combo *{font-family:Lora,Georgia,serif}
 h1,h2,h3{font-weight:400!important}
