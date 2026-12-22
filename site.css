@@ -108,7 +108,7 @@ ul.cards{list-style:none;padding:0}.hcard{display:flex;flex-direction:column;gap
 dialog.ask{border:0;border-top:5px solid var(--red);border-radius:10px;padding:26px 28px;max-width:380px;box-shadow:0 24px 60px rgba(42,26,26,.35);color:var(--ink)}dialog.ask::backdrop{background:rgba(42,26,26,.5)}
 dialog.ask h2{font-size:22px}dialog.ask .btn{display:block;width:100%;margin:10px 0 0;text-align:center;background-color:#fff}dialog.ask .btn.filled{background:var(--red)}
 @media(prefers-reduced-motion:no-preference){dialog.ask[open]{animation:risein .3s ease-out}}
-#fb input,#fb select,#fb textarea{font:inherit;padding:10px 12px;border:1px solid #C3C9D3;border-radius:6px;background:#fff;width:100%;box-sizing:border-box}
+#fb input,#fb select,#fb textarea{font:inherit;padding:10px 12px;border:1px solid #C3C9D3;border-radius:6px;background:#fff;width:100%;box-sizing:border-box}.pass svg.qr{display:block;width:120px;height:120px;margin:10px auto 0;position:static}
 .panel{border:1px solid var(--line);border-radius:10px;padding:20px;margin:0 0 20px;background:#fff}
 .fields{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}.fields label{display:grid;gap:4px;font-size:14px;color:var(--mute);flex:1;min-width:180px}
 .panel input:not([type=checkbox]),.panel select{font:inherit;padding:10px 12px;border:1px solid #C3C9D3;border-radius:6px;background:#fff;color:var(--ink);min-width:0;width:100%}

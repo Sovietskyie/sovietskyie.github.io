@@ -99,6 +99,7 @@ function legFlights(o,d,dayMs){if(!SCHED)return synthFlights(o,d,dayMs);
 async function loadData(){const get=async p=>{try{const r=await fetch('/'+p,{cache:'no-cache'});return r.ok?await r.json():null}catch(e){return null}};
  const [s,x,y]=await Promise.all([get('data/schedule.json'),get('data/disruptions.json'),get('data/auto-closures.json')]);
  CLOSURES=[x,y].flatMap(f=>f&&Array.isArray(f.closures)?f.closures:[]);
+ try{const r=await fetch('https://hwfyvogqlvdmortlvfas.supabase.co/rest/v1/closures?select=airport,from_at,to_at,reason&to_at=gt.'+new Date().toISOString(),{headers:{apikey:'sb_publishable_obDDmHoeywMkwR-VHK-TqA_leTI-_jg'}});if(r.ok)CLOSURES=CLOSURES.concat((await r.json()).map(c=>({airport:c.airport,from:c.from_at,to:c.to_at,reason:c.reason||'Airport closed'})))}catch(e){}
  if(!s||!Array.isArray(s.rows)||!s.rows.length)return;
  const codes={};Object.keys(AC).forEach(k=>codes[AC[k].name]=k);SCHED={};
  s.rows.forEach(r=>{const o=r[1],d=r[2],ac=codes[r[7]];if(!A[o]||!A[d]||!ac)return;
@@ -136,6 +137,29 @@ function passesHtml(bk){
    <div style="font-size:12px;margin-top:4px">${sg.no} · Seat ${sg.seats[i]||'—'} · ${sg.o}→${sg.d}</div><div style="font-size:11px;color:var(--mute)">E-ticket ${p.tkt}</div>
    <div style="font-size:11px;color:var(--mute)">Bags: ${sg.bags+(p.extra[sg.dir]||0)} checked${p.ff?' · Red Star':''}</div></div>${barcode(bk.ref+p.tkt+sg.no)}</div></div>`}).join('')).join('');
 }
+
+const qrMake=s=>{const q=qrcode(0,'M');q.addData(unescape(encodeURIComponent(s)));q.make();return q};
+barcode=function(s){const q=qrMake('SOVIETSKYIE|'+s),n=q.getModuleCount();let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;return `<svg class="qr" viewBox="-2 -2 ${n+4} ${n+4}" role="img" aria-label="QR code"><rect x="-2" y="-2" width="${n+4}" height="${n+4}" fill="#fff"/><path fill="#2A1A1A" d="${d}"/></svg>`};
+const FONT=(px,w)=>`${w||400} ${px}px Lora, serif`;
+function sheet(h){const c=document.createElement('canvas');c.width=1000;c.height=h;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,1000,h);g.textBaseline='alphabetic';return[c,g]}
+function txt(g,s,x,y,px,opt){opt=opt||{};g.font=FONT(px,opt.w);g.fillStyle=opt.c||'#2A1A1A';g.textAlign=opt.a||'left';g.fillText(String(s),x,y,opt.max||920)}
+function qrDraw(g,s,x,y,size){const q=qrMake(s),n=q.getModuleCount(),u=Math.floor(size/n),off=Math.floor((size-u*n)/2);g.fillStyle='#fff';g.fillRect(x-8,y-8,size+16,size+16);g.fillStyle='#2A1A1A';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))g.fillRect(x+off+c*u,y+off+r*u,u,u)}
+function head(g,y,title){g.fillStyle='#5B0E16';g.fillRect(0,y,1000,90);txt(g,'Советские · Sovietskyie',40,y+57,32,{c:'#fff',w:600});txt(g,title,960,y+55,22,{c:'#fff',a:'right',max:420})}
+async function save(c,name){const blob=await new Promise(r=>c.toBlob(r,'image/png'));const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+const day=(ms,code)=>fmtDate(localParts(ms,code).day,{day:'2-digit',month:'short',year:'numeric'});
+async function ticket(bk){await document.fonts.ready;const h=370+bk.pax.length*44+bk.segs.length*150,[c,g]=sheet(h);head(g,0,'E-ticket · Электронный билет');
+ txt(g,'Booking reference · Номер брони',40,140,20,{c:'#77696b'});txt(g,bk.ref,40,188,46,{c:'#5B0E16',w:700});qrDraw(g,`SOVIETSKYIE|${bk.ref}|${bk.pax[0].last}`,790,120,160);
+ let y=300;txt(g,'Passengers · Пассажиры',40,y,20,{c:'#77696b'});bk.pax.forEach(p=>{y+=44;txt(g,`${p.last} / ${p.first} ${p.title}`.toUpperCase(),40,y,26,{max:600});if(p.tkt)txt(g,p.tkt,960,y,22,{a:'right',c:'#77696b'})});
+ y=Math.max(y+40,370);bk.segs.forEach(s=>{g.fillStyle='#e4d9d6';g.fillRect(40,y,920,2);txt(g,`${cityOf(s.o)} (${s.o}) → ${cityOf(s.d)} (${s.d})`,40,y+46,30,{w:600});
+   txt(g,`${s.no} · ${day(s.dep,s.o)} · ${localParts(s.dep,s.o).hm} – ${localParts(s.arr,s.d).hm}`,40,y+86,24);txt(g,`${CAB[s.cab].n} · ${s.ac}`,40,y+122,22,{c:'#77696b'});y+=150});
+ txt(g,'Sovietskyie is a fictional airline. This is not a real travel document.',40,h-28,18,{c:'#77696b'});await save(c,`Sovietskyie-ticket-${bk.ref}.png`)}
+async function boarding(bk,sg){await document.fonts.ready;const who=bk.pax.map((p,i)=>[p,i]).filter(x=>x[0].t!=='INF'),[c,g]=sheet(who.length*480);
+ who.forEach(([p,i],k)=>{const y=k*480,seat=sg.seats[i]||'—',name=`${p.last} / ${p.first} ${p.title}`.toUpperCase();head(g,y,'Boarding pass · Посадочный талон');
+  txt(g,'Passenger · Пассажир',40,y+132,18,{c:'#77696b'});txt(g,name,40,y+170,30,{w:600,max:650});
+  txt(g,sg.o,40,y+252,64,{c:'#5B0E16'});txt(g,'→',250,y+244,40,{c:'#5B0E16'});txt(g,sg.d,340,y+252,64,{c:'#5B0E16'});txt(g,cityOf(sg.o),40,y+282,18,{c:'#77696b',max:220});txt(g,cityOf(sg.d),340,y+282,18,{c:'#77696b',max:280});
+  [['Flight · Рейс',sg.no],['Date · Дата',day(sg.dep,sg.o)],['Boarding · Посадка',localParts(sg.dep-40*6e4,sg.o).hm],['Gate · Выход',sg.gate],['Seat · Место',seat],['Departs · Вылет',localParts(sg.dep,sg.o).hm]].forEach(([a,v],n)=>{const x=40+(n%3)*220,yy=y+338+Math.floor(n/3)*76;txt(g,a,x,yy,16,{c:'#77696b',max:200});txt(g,v,x,yy+34,26,{w:600,max:200})});
+  qrDraw(g,`SOVIETSKYIE|${bk.ref}|${sg.no}|${seat}|${p.last}`,750,y+150,200);txt(g,'Fictional airline, not a real travel document.',960,y+455,14,{c:'#77696b',a:'right'})});
+ await save(c,`Sovietskyie-boarding-pass-${bk.ref}-${sg.no.replace(' ','')}.png`)}
 
 const view=$('#mv');
 const read=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return {}}};
@@ -181,13 +205,13 @@ async function show(ref,msg){await ACC;let bk=allB()[ref];if(!good(bk))return st
   const state=cx?'<span class="pill cx">Cancelled</span>':done[i]?'<span class="pill ok">Checked in</span>':gone?'<span class="pill done">Flown</span>':open?'<span class="pill board">Check-in open</span>':now<s.dep?(now<s.dep-OPEN?'<span class="pill done">Check-in not open yet</span>':'<span class="pill done">Check-in closed</span>'):'';
   return `<section class="panel seg"><div class="segh noprint"><div><b><span>${esc(cityOf(s.o))}</span> → <span>${esc(cityOf(s.d))}</span></b><small>${esc(s.no)} · ${when(s.dep,s.o)} · <span>${esc(CAB[s.cab].n)}</span></small></div>${state}</div>
   ${x?`<p class="note warn noprint" role="status"><span>${cx?'This flight is cancelled.':'This flight is delayed.'}</span> <span>${esc(x.why)}</span> · <span>${esc(cityOf(x.at))}</span>${cx?' <span>You can cancel your booking below.</span>':''}</p>`:''}
-  ${cx?'':done[i]?`<div class="passes">${passesHtml(Object.assign({},bk,{segs:[s]}))}</div>`
+  ${cx?'':done[i]?`<p class="noprint"><button type="button" class="btn" data-bp="${i}">Download boarding pass</button></p><div class="passes">${passesHtml(Object.assign({},bk,{segs:[s]}))}</div>`
   :open?`<form class="ci noprint" data-i="${i}"><div class="map"></div><label class="tick"><input type="checkbox" required> <span>I am not carrying any dangerous goods.</span></label><p class="note err" role="alert"></p><button class="btn filled">Check in</button></form>`
   :!gone&&now<s.dep-OPEN?`<p class="noprint"><span>Online check-in opens</span> <b>${when(s.dep-OPEN,s.o)}</b></p>`:''}</section>`}).join('')+
  (acc?`<p class="fine noprint">${acc.credited?`<b>${acc.miles.toLocaleString('en-GB')}</b> <span>Red Star miles added for this trip.</span>`:`<b>${acc.miles.toLocaleString('en-GB')}</b> <span>Red Star miles are added after you check in and fly every flight.</span>`}</p>`:signed&&bk.segs.every(s=>now<s.dep)?'<p class="noprint"><button type="button" class="btn" id="keep">Save to my account</button> <span class="note err" id="kerr" role="alert"></span></p>':'')+
  (bk.segs.every(s=>now<s.dep-CLOSE)?`<details class="noprint" id="more"><summary>Extra bags and contact details</summary><form id="upd" class="ci"><p class="fine">Extra bags cost $45 each, paid at check-in.</p>${bk.pax.map((p,n)=>p.t==='INF'?'':[...new Set(bk.segs.map(s=>s.dir))].map(d=>`<label><span>${esc(p.first+' '+p.last)} · <span>${esc(cityOf(bk.segs.find(s=>s.dir===d).o))}</span> → <span>${esc(cityOf(bk.segs.filter(s=>s.dir===d).pop().d))}</span></span><input type="number" min="0" max="5" data-b="${n}" data-d="${d}" value="${+((p.extra||{})[d]||0)}"></label>`).join('')).join('')}<label><span>Email</span><input type="email" id="uem" maxlength="120" required value="${esc((bk.contact||{}).email||'')}"></label><label><span>Phone</span><input type="tel" id="uph" maxlength="30" value="${esc((bk.contact||{}).phone||'')}"></label><p class="note err" role="alert"></p><button class="btn filled">Save changes</button></form></details>`:'')+
- `<div class="actions noprint">${Object.keys(done).length?'<button type="button" class="btn filled" id="print">Print boarding passes</button>':''}${bk.segs.every(s=>now<s.dep-CLOSE)?'<button type="button" class="btn" id="cancel">Cancel booking</button>':''}</div>`;
- $('#back').onclick=()=>start();
+ `<div class="actions noprint"><button type="button" class="btn" id="etk">Download e-ticket</button>${Object.keys(done).length?'<button type="button" class="btn filled" id="print">Print boarding passes</button>':''}${bk.segs.every(s=>now<s.dep-CLOSE)?'<button type="button" class="btn" id="cancel">Cancel booking</button>':''}</div>`;
+ $('#back').onclick=()=>start();$('#etk').onclick=()=>ticket(bk);view.querySelectorAll('[data-bp]').forEach(b=>b.onclick=()=>boarding(bk,bk.segs[+b.dataset.bp]));
  view.querySelectorAll('.ci[data-i]').forEach(f=>{const i=+f.dataset.i,sg=bk.segs[i],picks={};bk.pax.forEach((p,n)=>{if(p.t!=='INF'&&sg.seats[n])picks[n]=sg.seats[n]});seatMap(f.querySelector('.map'),bk,sg,picks);
   f.onsubmit=async e=>{e.preventDefault();const err=f.querySelector('.err');
    if(CLOUD[ref]){const {error}=await sb.rpc('check_in',{p_ref:ref,p_seg:i,p_seats:picks});if(error)return err.textContent=/seat/i.test(error.message||'')?'That seat has just been taken. Choose another.':'We could not check you in. Please try again.';await pull()}

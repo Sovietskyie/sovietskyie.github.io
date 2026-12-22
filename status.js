@@ -99,6 +99,7 @@ function legFlights(o,d,dayMs){if(!SCHED)return synthFlights(o,d,dayMs);
 async function loadData(){const get=async p=>{try{const r=await fetch('/'+p,{cache:'no-cache'});return r.ok?await r.json():null}catch(e){return null}};
  const [s,x,y]=await Promise.all([get('data/schedule.json'),get('data/disruptions.json'),get('data/auto-closures.json')]);
  CLOSURES=[x,y].flatMap(f=>f&&Array.isArray(f.closures)?f.closures:[]);
+ try{const r=await fetch('https://hwfyvogqlvdmortlvfas.supabase.co/rest/v1/closures?select=airport,from_at,to_at,reason&to_at=gt.'+new Date().toISOString(),{headers:{apikey:'sb_publishable_obDDmHoeywMkwR-VHK-TqA_leTI-_jg'}});if(r.ok)CLOSURES=CLOSURES.concat((await r.json()).map(c=>({airport:c.airport,from:c.from_at,to:c.to_at,reason:c.reason||'Airport closed'})))}catch(e){}
  if(!s||!Array.isArray(s.rows)||!s.rows.length)return;
  const codes={};Object.keys(AC).forEach(k=>codes[AC[k].name]=k);SCHED={};
  s.rows.forEach(r=>{const o=r[1],d=r[2],ac=codes[r[7]];if(!A[o]||!A[d]||!ac)return;

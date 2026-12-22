@@ -1,5 +1,5 @@
 <!DOCTYPE html><meta name="robots" content="noindex, nofollow">
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'sha256-BvACVJxZlErJWqdxYDcUFk+vjwdY87nIL5zLETs5RQ0=' 'sha256-qOinVu8bEg/2n56yDlFXfMc/qisDcPlopu+mzf/1cHA=' 'sha256-rEF01qG62tZVVxjS1BY0IkceeBH5izKH/EuWbZe1q/A='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://hwfyvogqlvdmortlvfas.supabase.co https://ehthjudmsptplumafglo.supabase.co https://cdn.jsdelivr.net https://api.open-meteo.com; frame-src 'self' https://live.echoalliances.com; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>try{if(top!==self)parent.location.origin===location.origin||(document.documentElement.style.display='none')}catch(x){document.documentElement.style.display='none'}</script><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'sha256-BvACVJxZlErJWqdxYDcUFk+vjwdY87nIL5zLETs5RQ0=' 'sha256-euFyku6KP8V+9h52hKKJP/HB5CQ2IloiD6JQaWbNA5Q=' 'sha256-qOinVu8bEg/2n56yDlFXfMc/qisDcPlopu+mzf/1cHA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://hwfyvogqlvdmortlvfas.supabase.co https://ehthjudmsptplumafglo.supabase.co https://cdn.jsdelivr.net https://api.open-meteo.com; frame-src 'self' https://live.echoalliances.com; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>try{if(top!==self)parent.location.origin===location.origin||(document.documentElement.style.display='none')}catch(x){document.documentElement.style.display='none'}</script><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Account · Советские</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -127,8 +127,9 @@ async function load(){
   </div>
   <div class="panel"><h3>Spend your miles</h3>
    <div class="row"><span>One-way flight, under 3 hours</span><span>7,500</span></div><div class="row"><span>Upgrade to Comfort</span><span>10,000</span></div><div class="row"><span>Extra checked bag</span><span>3,000</span></div><div class="row"><span>Partner hotel night</span><span>6,000</span></div>
-   <div class="row" style="color:var(--mute);font-size:13px">To redeem, quote your member number ${esc(p.member_no)} when booking.</div>
+   <div class="row" style="color:var(--mute);font-size:13px">To spend miles on flights, choose Pay with Red Star miles when you book.</div>
   </div>
+  <div class="panel"><h3>Delete account</h3><details id="dx" style="padding:14px 18px"><summary>Delete my account</summary><p>This removes your account, miles and saved flights for good.</p><form id="df" style="display:grid;gap:10px;justify-items:start"><input id="dp" type="password" placeholder="Your password" autocomplete="current-password" required style="width:100%"><button class="btn" style="padding:10px 14px">Delete for good</button></form><p id="derr" role="alert" style="color:#8B0000;margin:8px 0 0"></p></details></div>
   <div class="panel"><h3>Profile</h3>
    <div class="row"><span>Email</span><span>${esc(user.email)}</span></div>
    <div class="row"><span>Member since</span><span>${new Date(p.created_at).toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</span></div>
@@ -137,6 +138,9 @@ async function load(){
  </div></div></div>`;
  requestAnimationFrame(()=>setTimeout(()=>{const b=$('#bar');if(b)b.style.width=pct+'%'},60));
  $('#out').onclick=async()=>{await sb.auth.signOut();mode='in';authView('You have signed out.',true)};
+ $('#df').onsubmit=async e=>{e.preventDefault();const err=$('#derr');err.textContent='';const s=await sb.auth.signInWithPassword({email:user.email,password:$('#dp').value});if(s.error)return err.textContent='That password is not correct.';
+   const {error}=await sb.rpc('delete_account');if(error)return err.textContent=/staff/i.test(error.message)?'The staff account cannot be deleted here.':'We could not delete your account. Please try again.';
+   await sb.auth.signOut({scope:'local'});try{localStorage.removeItem('sov_bookings');localStorage.removeItem('sov_checkin')}catch(x){}mode='in';authView('Your account has been deleted.',true)};
  $('#nf').onsubmit=async e=>{e.preventDefault();await sb.from('profiles').update({full_name:$('#nn').value.trim()}).eq('id',user.id);load()};
  app.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{b.textContent='Removing…';await sb.from('bookings').delete().eq('id',b.dataset.del);load()});
 }
