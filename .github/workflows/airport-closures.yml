@@ -1,0 +1,31 @@
+name: Airport closure check
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/closures.py', '.github/workflows/airport-closures.yml']
+permissions:
+  contents: write
+  pages: write
+concurrency: site-data
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/closures.py
+      - name: Save and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -z "$(git status --porcelain data)" ] && exit 0
+          git config user.name 'schedule-bot'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data
+          git commit -m "Update airport closures"
+          git pull --rebase
+          git push
+          # pushes made by a workflow do not rebuild Pages on their own
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

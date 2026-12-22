@@ -99,8 +99,8 @@ function legFlights(o,d,dayMs){if(!SCHED)return synthFlights(o,d,dayMs);
  const bit=1<<((new Date(dayMs).getUTCDay()+6)%7);
  return (SCHED[o+d]||[]).filter(r=>r.days&bit).map(r=>{const dep=dayMs+r.dep*6e4-A[o][4]*36e5;return{o,d,dep,arr:dep+r.blk*6e4,block:r.blk,ac:r.ac,no:r.no,base:r.fare*(0.88+rnd(r.no+dayMs)*0.42),km:km(o,d)}}).sort((a,b)=>a.dep-b.dep)}
 async function loadData(){const get=async p=>{try{const r=await fetch('/'+p,{cache:'no-cache'});return r.ok?await r.json():null}catch(e){return null}};
- const [s,x]=await Promise.all([get('data/schedule.json'),get('data/disruptions.json')]);
- if(x&&Array.isArray(x.closures))CLOSURES=x.closures;
+ const [s,x,y]=await Promise.all([get('data/schedule.json'),get('data/disruptions.json'),get('data/auto-closures.json')]);
+ CLOSURES=[x,y].flatMap(f=>f&&Array.isArray(f.closures)?f.closures:[]);
  if(!s||!Array.isArray(s.rows)||!s.rows.length)return;
  const codes={};Object.keys(AC).forEach(k=>codes[AC[k].name]=k);SCHED={};
  s.rows.forEach(r=>{const o=r[1],d=r[2],ac=codes[r[7]];if(!A[o]||!A[d]||!ac)return;

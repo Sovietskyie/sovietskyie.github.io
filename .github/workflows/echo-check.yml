@@ -9,7 +9,7 @@ on:
 permissions:
   contents: write
   pages: write
-concurrency: echo-check
+concurrency: site-data
 jobs:
   check:
     runs-on: ubuntu-latest

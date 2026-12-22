@@ -11,7 +11,7 @@ def clean(row):
     """Return the row if it looks like a flight, else None. The file belongs to someone else."""
     try:
         fn, o, d, dep, arr, plus, blk, ac, days, fare = row[:10]
-        assert re.fullmatch(r'[A-Z0-9]{2,6} ?\d{1,5}', fn)
+        assert re.fullmatch(r'SUPX1 ?\d{1,5}', fn)   # Sovietskyie's own flights only
         assert re.fullmatch(r'[A-Z]{3}', o) and re.fullmatch(r'[A-Z]{3}', d) and o != d
         assert re.fullmatch(r'[A-Za-z0-9 \-]{3,40}', ac)
         assert all(isinstance(x, int) for x in (dep, arr, plus, blk, days, fare))
@@ -25,12 +25,13 @@ def main():
     req = urllib.request.Request(SOURCE, headers={'User-Agent': 'schedule-check'})
     with urllib.request.urlopen(req, timeout=60) as r:
         raw = json.load(r)
-    rows = [c for c in map(clean, raw['rows']) if c]
+    ours = [r for r in raw['rows'] if str(r[0]).startswith('SUPX1')]
+    rows = [c for c in map(clean, ours) if c]
     old = []
     if os.path.exists(OUT):
         with open(OUT) as f:
             old = json.load(f)['rows']
-    if not rows or len(rows) < len(old) / 2 or len(rows) < len(raw['rows']) * 0.9:
+    if not rows or len(rows) < len(old) / 2 or len(rows) < len(ours) * 0.9:
         sys.exit(f'Refusing to update: {len(rows)} good rows (had {len(old)}). Check the source.')
     if rows == old:
         print('No changes.')
