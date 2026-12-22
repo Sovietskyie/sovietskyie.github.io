@@ -660,5 +660,5 @@ document.addEventListener('keydown',function(e){if(!isBox(e.target))return;if(e.
 var n=box.children.length;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();at=(at+(e.key==='ArrowDown'?1:-1)+n)%n;[].forEach.call(box.children,function(li,i){li.setAttribute('aria-selected',i===at)});box.children[at].scrollIntoView({block:'nearest'})}
 else if(e.key==='Enter'&&at>=0){e.preventDefault();pick(items[at])}else if(e.key==='Escape'||e.key==='Tab')shut()});
 document.querySelectorAll('input[list]').forEach(function(el){el.dataset.list=el.getAttribute('list');el.removeAttribute('list')});
-new MutationObserver(function(){document.querySelectorAll('input[list]').forEach(function(el){el.dataset.list=el.getAttribute('list');el.removeAttribute('list');el.setAttribute('autocomplete','off')});if(inp&&!inp.isConnected)shut()}).observe(document.body,{childList:true,subtree:true})})();</script></body>
+new MutationObserver(function(){document.querySelectorAll('input[list]').forEach(function(el){el.dataset.list=el.getAttribute('list');el.removeAttribute('list');el.setAttribute('autocomplete','off')});if(inp&&!inp.isConnected)shut()}).observe(document.body,{childList:true,subtree:true})})();</script><script src="../ru.js"></script></body>
 </html>

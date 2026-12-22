@@ -153,7 +153,7 @@ function step(n){['s1','s2','s3','s4'].forEach(function(id,i){$('#'+id).hidden=i
  var h=$('#s'+n+' h2');if(h){h.tabIndex=-1;h.focus({preventScroll:false})}}
 (function(){var s=$('#city');Object.keys(HOT).sort(function(a,b){return city(a).localeCompare(city(b))}).forEach(function(c){var o=document.createElement('option');o.value=c;o.textContent=city(c);s.appendChild(o)});
  var t=new Date();t.setDate(t.getDate()+14);var t2=new Date(t);t2.setDate(t2.getDate()+3);$('#in').value=t.toISOString().slice(0,10);$('#out').value=t2.toISOString().slice(0,10);
- $('#in').min=new Date().toISOString().slice(0,10)})();
+ $('#in').min=new Date().toISOString().slice(0,10);try{var q=new URLSearchParams(parent.location.search||location.search).get('city');if(q&&HOT[q])s.value=q}catch(e){}})();
 fetch(TT).then(function(r){return r.json()}).then(function(j){FL={};j.rows.forEach(function(r){FL[r[0].replace(/^SUPX1\s*/,'').trim()]={o:r[1],d:r[2],b:r[6]}})}).catch(function(){});
 function checkFlight(){var mode=document.querySelector('input[name=fl]:checked').value;var note=$('#fnote');flight=null;$('#fnum').disabled=mode!=='yes';
  if(mode!=='yes'){note.textContent='No flight: the full room rate applies.';note.className='fnote';return}
@@ -194,4 +194,4 @@ button:not(:disabled):active,.btn:active,a.book:active{scale:.96;translate:0 0;b
 input,select,textarea{transition:border-color .18s,box-shadow .18s}input:focus,select:focus,textarea:focus{border-color:#5B0E16!important;box-shadow:0 0 0 3px rgba(91,14,22,.14)}
 a,li[data-c],tr{transition:color .15s,background-color .15s}
 #locked{display:none!important}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}</style></body></html>
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}</style><script src="../ru.js"></script></body></html>

@@ -25,3 +25,11 @@ var err=document.createElement('p');err.className='formerr';err.setAttribute('ro
 s.onclick=function(){var t=a.value;a.value=b.value;b.value=t;err.hidden=true};
 a.addEventListener('change',function(){err.hidden=true});b.addEventListener('change',function(){err.hidden=true});
 form.addEventListener('submit',function(e){if(a.value===b.value){e.preventDefault();err.textContent='Choose two different airports.';err.hidden=false;b.focus()}})})();
+
+(function(){var lang=null;try{lang=localStorage.getItem('sv_lang')}catch(e){}
+function set(v){try{localStorage.setItem('sv_lang',v)}catch(e){return}if(v==='ru'||lang==='ru')location.reload()}
+var b=document.querySelector('.lang');if(b){b.textContent=lang==='ru'?'EN':'RU';b.setAttribute('lang',lang==='ru'?'en':'ru');b.onclick=function(){set(lang==='ru'?'en':'ru')}}
+var g=document.querySelectorAll('.chips button');g.forEach(function(c){c.onclick=function(){g.forEach(function(x){x.setAttribute('aria-pressed',x===c)});document.querySelectorAll('.hgroup').forEach(function(h){h.hidden=h.dataset.c!==c.dataset.c})}});
+if(lang||!window.HTMLDialogElement)return;var d=document.createElement('dialog');d.className='ask';d.setAttribute('aria-labelledby','askh');
+d.innerHTML='<h2 id="askh" lang="ru">Перейти на русский?</h2><p>Would you like to read this site in Russian?</p><button type="button" class="btn filled" value="ru" lang="ru">Да, на русском</button><button type="button" class="btn" value="en">No, stay in English</button>';
+document.body.appendChild(d);d.querySelectorAll('button').forEach(function(x){x.onclick=function(){d.close();set(x.value);if(x.value==='en')lang='en'}});d.addEventListener('cancel',function(){set('en');lang='en'});d.showModal()})();
