@@ -11,3 +11,17 @@ if(d.querySelector('.ov.open'))h=Math.max(h,Math.min(720,innerHeight-40));
 if(h>50&&Math.abs(h-f.offsetHeight)>0)f.style.height=h+'px'}catch(e){}}
 function go(){size();try{new f.contentWindow.ResizeObserver(size).observe(f.contentDocument.body);f.contentDocument.addEventListener('click',function(){setTimeout(size,60)})}catch(e){}}
 f.addEventListener('load',go);if(f.hasAttribute('data-q')&&location.search)f.src=f.getAttribute('src')+location.search;if(f.contentDocument&&f.contentDocument.readyState==='complete')go();setInterval(size,800)});
+
+(function(){var bar=document.querySelector('.bar'),top=document.createElement('button');top.type='button';top.className='totop';top.setAttribute('aria-label','Back to top');top.innerHTML='&uarr;';document.body.appendChild(top);
+top.onclick=function(){scrollTo(0,0)};function sc(){bar.classList.toggle('scrolled',scrollY>8);top.classList.toggle('on',scrollY>600)}addEventListener('scroll',sc,{passive:true});sc();
+document.querySelectorAll('iframe.emb').forEach(function(f){var w=f.parentNode;w.classList.add('frame');
+var d;try{d=f.contentDocument}catch(e){}var done=d&&d.readyState==='complete'&&d.URL!=='about:blank';if(!done)w.classList.add('loading');
+var clear=function(){w.classList.remove('loading')};f.addEventListener('load',clear);setTimeout(clear,6000)});
+var form=document.querySelector('form.search');if(!form)return;var a=form.querySelector('#sf'),b=form.querySelector('#st');
+var s=document.createElement('button');s.type='button';s.className='swap';s.setAttribute('aria-label','Swap From and To');s.innerHTML='&#8644;';form.appendChild(s);
+function place(){var x=a.parentNode,y=b.parentNode;var row=x.offsetTop===y.offsetTop;s.style.left=(row?y.offsetLeft-44:y.offsetLeft+y.offsetWidth-32)+'px';s.style.top=(row?y.offsetTop-9:y.offsetTop-9)+'px'}
+place();addEventListener('resize',place);document.fonts&&document.fonts.ready.then(place);
+var err=document.createElement('p');err.className='formerr';err.setAttribute('role','alert');err.hidden=true;form.appendChild(err);
+s.onclick=function(){var t=a.value;a.value=b.value;b.value=t;err.hidden=true};
+a.addEventListener('change',function(){err.hidden=true});b.addEventListener('change',function(){err.hidden=true});
+form.addEventListener('submit',function(e){if(a.value===b.value){e.preventDefault();err.textContent='Choose two different airports.';err.hidden=false;b.focus()}})})();
