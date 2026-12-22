@@ -1,0 +1,30 @@
+name: Echo schedule check
+on:
+  schedule:
+    - cron: '17 5 */2 * *'   # every second day, 05:17 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/echo_sync.py', '.github/workflows/echo-check.yml']
+permissions:
+  contents: write
+  pages: write
+concurrency: echo-check
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/echo_sync.py
+      - name: Save and publish new flights
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -z "$(git status --porcelain data)" ] && exit 0
+          git config user.name 'schedule-bot'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data
+          git commit -m "Update flights from Echo United Alliances"
+          git push
+          # pushes made by a workflow do not rebuild Pages on their own
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

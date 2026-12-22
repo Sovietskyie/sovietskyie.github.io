@@ -1,0 +1,4 @@
+{
+ "how_to": "Add a closure here to cancel every flight into and out of an airport for a period. Times are UTC. Example: {\"airport\":\"AER\",\"from\":\"2026-12-24T06:00Z\",\"to\":\"2026-12-24T18:00Z\",\"reason\":\"Airport closed\"}",
+ "closures": []
+}

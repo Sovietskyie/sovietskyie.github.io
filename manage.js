@@ -54,7 +54,7 @@ function aircraftFor(block,w,seed){
  return ['A320','A320','A321','A20N','A21N','A320','A321','A21L'][seed%8];
 }
 // ---------- schedule ----------
-function legFlights(o,d,dayMs){
+function synthFlights(o,d,dayMs){
  const r=pair[o+d];if(!r)return[];
  const w=r[2],block=r[3],base=r[4];
  const perDir=w/2,daily=perDir/7,key=[o,d].join('');
@@ -77,13 +77,13 @@ function legFlights(o,d,dayMs){
 }
 function journeys(o,d,dayMs){
  const res=[];
- legFlights(o,d,dayMs).forEach(f=>res.push({legs:[f]}));
+ legFlights(o,d,dayMs).filter(bookable).forEach(f=>res.push({legs:[f]}));
  if(res.length<4){
   const vias=(nbrs[o]||[]).filter(x=>x!==d&&pair[x+d]);
   vias.sort((a,b)=>(HUBS.includes(b)-HUBS.includes(a)));
   for(const v of vias.slice(0,8)){
-   for(const f1 of legFlights(o,v,dayMs)){
-    const cand=[...legFlights(v,d,dayMs),...legFlights(v,d,dayMs+DAYMS)].filter(f2=>f2.dep>=f1.arr+55*6e4&&f2.dep<=f1.arr+8*36e5);
+   for(const f1 of legFlights(o,v,dayMs).filter(bookable)){
+    const cand=[...legFlights(v,d,dayMs),...legFlights(v,d,dayMs+DAYMS)].filter(bookable).filter(f2=>f2.dep>=f1.arr+55*6e4&&f2.dep<=f1.arr+8*36e5);
     if(cand.length)res.push({legs:[f1,cand[0]]});
    }
   }
@@ -93,6 +93,36 @@ function journeys(o,d,dayMs){
  const direct=res.filter(j=>j.legs.length===1),con=res.filter(j=>j.legs.length>1).sort((a,b)=>a.mins-b.mins).slice(0,6);
  return [...direct,...con].sort((a,b)=>a.dep-b.dep);
 }
+
+let SCHED=null,CLOSURES=[];const WX={};
+function legFlights(o,d,dayMs){if(!SCHED)return synthFlights(o,d,dayMs);
+ const bit=1<<((new Date(dayMs).getUTCDay()+6)%7);
+ return (SCHED[o+d]||[]).filter(r=>r.days&bit).map(r=>{const dep=dayMs+r.dep*6e4-A[o][4]*36e5;return{o,d,dep,arr:dep+r.blk*6e4,block:r.blk,ac:r.ac,no:r.no,base:r.fare*(0.88+rnd(r.no+dayMs)*0.42),km:km(o,d)}}).sort((a,b)=>a.dep-b.dep)}
+async function loadData(){const get=async p=>{try{const r=await fetch(SITE+p,{cache:'no-cache'});return r.ok?await r.json():null}catch(e){return null}};
+ const [s,x]=await Promise.all([get('data/schedule.json'),get('data/disruptions.json')]);
+ if(x&&Array.isArray(x.closures))CLOSURES=x.closures;
+ if(!s||!Array.isArray(s.rows)||!s.rows.length)return;
+ const codes={};Object.keys(AC).forEach(k=>codes[AC[k].name]=k);SCHED={};
+ s.rows.forEach(r=>{const o=r[1],d=r[2],ac=codes[r[7]];if(!A[o]||!A[d]||!ac)return;
+  (SCHED[o+d]=SCHED[o+d]||[]).push({no:'SU '+String(r[0]).replace(/^[A-Z0-9]*\s+/,'').replace(/\D/g,''),dep:+r[3],blk:+r[6],ac,days:+r[8],fare:+r[9]});
+  if(!pair[o+d])pair[o+d]=[o,d,7,+r[6],+r[9]];
+  if(!(nbrs[o]||[]).includes(d))(nbrs[o]=nbrs[o]||[]).push(d)})}
+const READY=loadData();
+async function loadWeather(list){const need=[...new Set(list)].filter(c=>A[c]&&!(c in WX));if(!need.length)return;need.forEach(c=>WX[c]=null);
+ try{const stop=new AbortController();setTimeout(()=>stop.abort(),6000);
+  const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+need.map(c=>A[c][2]).join(',')+'&longitude='+need.map(c=>A[c][3]).join(',')+'&hourly=weather_code,visibility,wind_gusts_10m&past_days=1&forecast_days=4&timeformat=unixtime',{signal:stop.signal});
+  if(!r.ok)return;const j=await r.json();(Array.isArray(j)?j:[j]).forEach((x,i)=>{WX[need[i]]=x.hourly||null})}catch(e){}}
+function weatherAt(c,ms){const w=WX[c];if(!w||ms>Date.now()+72*36e5)return null;const i=Math.floor((ms/1000-w.time[0])/3600);if(i<0||i>=w.time.length)return null;
+ const k=w.weather_code[i],v=w.visibility?w.visibility[i]:null,g=w.wind_gusts_10m[i],fog=v!=null;
+ if(g>=90)return{cancel:true,why:'Storm-force winds'};if(k===67)return{cancel:true,why:'Freezing rain'};if(k===99)return{cancel:true,why:'Severe thunderstorm'};if(fog&&v<75)return{cancel:true,why:'Dense fog'};
+ if(g>=65)return{late:75,why:'Strong winds'};if(k===75||k===86)return{late:90,why:'Heavy snow'};if(k===66||k===65||k===82)return{late:60,why:'Heavy rain or ice'};if(k===95||k===96)return{late:60,why:'Thunderstorm'};if(fog&&v<550)return{late:45,why:'Fog'};return null}
+// a closure listed in data/disruptions.json wins over the forecast
+function disruption(f){for(const c of CLOSURES){const from=Date.parse(c.from),to=Date.parse(c.to);
+  for(const [code,at] of [[f.o,f.dep],[f.d,f.arr]])if(c.airport===code&&at>=from&&at<to)return{cancel:true,why:c.reason||'Airport closed',at:code}}
+ const a=weatherAt(f.o,f.dep),b=weatherAt(f.d,f.arr),pick=a&&a.cancel?[a,f.o]:b&&b.cancel?[b,f.d]:a?[a,f.o]:b?[b,f.d]:null;
+ return pick?Object.assign({at:pick[1]},pick[0]):null}
+const bookable=f=>{const x=disruption(f);return !(x&&x.cancel)};
+const anyCancelled=()=>[[S.from,S.to,S.dep]].concat(S.trip==='rt'?[[S.to,S.from,S.ret]]:[]).some(([o,d,day])=>day&&!legFlights(o,d,parseYmd(day)).every(bookable));
 function barcode(s){let x=0,bars='';const w=200;let i=0;while(x<w){const v=h32(s+i++);const bw=1+v%3,gap=1+(v>>3)%2;bars+=`<rect x="${x}" y="0" width="${bw}" height="46"/>`;x+=bw+gap}return `<svg class="bar" viewBox="0 0 ${w} 46" preserveAspectRatio="none" fill="#2A1A1A">${bars}</svg>`}
 function passesHtml(bk){
  return bk.segs.map(sg=>bk.pax.map((p,i)=>{if(p.t==='INF')return '';
@@ -123,12 +153,13 @@ function start(msg){const all=read('sov_bookings'),refs=Object.keys(all).filter(
   if(!good(b)||!b.pax.some(p=>String(p.last).trim().toLowerCase()===n))return $('#merr').textContent="We couldn't find that booking. Check the reference and surname.";show(b.ref)};
  view.querySelectorAll('[data-r]').forEach(x=>x.onclick=()=>show(x.dataset.r))}
 function seatsFor(sg){const ac=AC[Object.keys(AC).find(k=>AC[k].name===sg.ac)],cb=ac&&ac.cabins.find(c=>c.c===sg.cab);if(!cb)return[];const out=[];for(let r=cb.from;r<=cb.to;r++)for(const l of cb.lay.replace(/_/g,''))out.push(r+l);return out}
-function show(ref,msg){const bk=read('sov_bookings')[ref];if(!good(bk))return start();const done=read('sov_checkin')[ref]||{},now=Date.now();
+async function show(ref,msg){let bk=read('sov_bookings')[ref];if(!good(bk))return start();await READY;await loadWeather(bk.segs.flatMap(s=>[s.o,s.d]));bk=read('sov_bookings')[ref];if(!good(bk))return start();const done=read('sov_checkin')[ref]||{},now=Date.now();
  view.innerHTML=`<p class="noprint"><button type="button" class="btn" id="back">All bookings</button></p>${msg?`<p class="note ok noprint" role="status">${esc(msg)}</p>`:''}<h2 class="noprint"><span>Booking</span> ${esc(bk.ref)}</h2>`+
- bk.segs.map((s,i)=>{const open=now>=s.dep-OPEN&&now<s.dep-CLOSE,gone=now>=s.dep;
-  const state=done[i]?'<span class="pill ok">Checked in</span>':gone?'<span class="pill done">Flown</span>':open?'<span class="pill board">Check-in open</span>':now<s.dep?(now<s.dep-OPEN?'<span class="pill done">Check-in not open yet</span>':'<span class="pill done">Check-in closed</span>'):'';
+ bk.segs.map((s,i)=>{const x=now<s.dep?disruption(s):null,cx=x&&x.cancel,open=!cx&&now>=s.dep-OPEN&&now<s.dep-CLOSE,gone=now>=s.dep;
+  const state=cx?'<span class="pill cx">Cancelled</span>':done[i]?'<span class="pill ok">Checked in</span>':gone?'<span class="pill done">Flown</span>':open?'<span class="pill board">Check-in open</span>':now<s.dep?(now<s.dep-OPEN?'<span class="pill done">Check-in not open yet</span>':'<span class="pill done">Check-in closed</span>'):'';
   return `<section class="panel seg"><div class="segh noprint"><div><b><span>${esc(cityOf(s.o))}</span> → <span>${esc(cityOf(s.d))}</span></b><small>${esc(s.no)} · ${when(s.dep,s.o)} · <span>${esc(CAB[s.cab].n)}</span></small></div>${state}</div>
-  ${done[i]?`<div class="passes">${passesHtml(Object.assign({},bk,{segs:[s]}))}</div>`
+  ${x?`<p class="note warn noprint" role="status"><span>${cx?'This flight is cancelled.':'This flight is delayed.'}</span> <span>${esc(x.why)}</span> · <span>${esc(cityOf(x.at))}</span>${cx?' <span>You can cancel your booking below.</span>':''}</p>`:''}
+  ${cx?'':done[i]?`<div class="passes">${passesHtml(Object.assign({},bk,{segs:[s]}))}</div>`
   :open?`<form class="ci noprint" data-i="${i}">${bk.pax.map((p,n)=>p.t==='INF'?'':`<label><span>${esc(p.first+' '+p.last)}</span><select data-p="${n}" aria-label="Seat">${[...new Set([s.seats[n],...seatsFor(s)])].filter(Boolean).filter(x=>x===s.seats[n]||!Object.values(s.seats).includes(x)).map(x=>`<option${x===s.seats[n]?' selected':''}>${esc(x)}</option>`).join('')}</select></label>`).join('')}<label class="tick"><input type="checkbox" required> <span>I am not carrying any dangerous goods.</span></label><p class="note err" role="alert"></p><button class="btn filled">Check in</button></form>`
   :!gone&&now<s.dep-OPEN?`<p class="noprint"><span>Online check-in opens</span> <b>${when(s.dep-OPEN,s.o)}</b></p>`:''}</section>`}).join('')+
  `<div class="actions noprint">${Object.keys(done).length?'<button type="button" class="btn filled" id="print">Print boarding passes</button>':''}${bk.segs.every(s=>now<s.dep-CLOSE)?'<button type="button" class="btn" id="cancel">Cancel booking</button>':''}</div>`;

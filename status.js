@@ -54,7 +54,7 @@ function aircraftFor(block,w,seed){
  return ['A320','A320','A321','A20N','A21N','A320','A321','A21L'][seed%8];
 }
 // ---------- schedule ----------
-function legFlights(o,d,dayMs){
+function synthFlights(o,d,dayMs){
  const r=pair[o+d];if(!r)return[];
  const w=r[2],block=r[3],base=r[4];
  const perDir=w/2,daily=perDir/7,key=[o,d].join('');
@@ -77,13 +77,13 @@ function legFlights(o,d,dayMs){
 }
 function journeys(o,d,dayMs){
  const res=[];
- legFlights(o,d,dayMs).forEach(f=>res.push({legs:[f]}));
+ legFlights(o,d,dayMs).filter(bookable).forEach(f=>res.push({legs:[f]}));
  if(res.length<4){
   const vias=(nbrs[o]||[]).filter(x=>x!==d&&pair[x+d]);
   vias.sort((a,b)=>(HUBS.includes(b)-HUBS.includes(a)));
   for(const v of vias.slice(0,8)){
-   for(const f1 of legFlights(o,v,dayMs)){
-    const cand=[...legFlights(v,d,dayMs),...legFlights(v,d,dayMs+DAYMS)].filter(f2=>f2.dep>=f1.arr+55*6e4&&f2.dep<=f1.arr+8*36e5);
+   for(const f1 of legFlights(o,v,dayMs).filter(bookable)){
+    const cand=[...legFlights(v,d,dayMs),...legFlights(v,d,dayMs+DAYMS)].filter(bookable).filter(f2=>f2.dep>=f1.arr+55*6e4&&f2.dep<=f1.arr+8*36e5);
     if(cand.length)res.push({legs:[f1,cand[0]]});
    }
   }
@@ -94,23 +94,54 @@ function journeys(o,d,dayMs){
  return [...direct,...con].sort((a,b)=>a.dep-b.dep);
 }
 
+let SCHED=null,CLOSURES=[];const WX={};
+function legFlights(o,d,dayMs){if(!SCHED)return synthFlights(o,d,dayMs);
+ const bit=1<<((new Date(dayMs).getUTCDay()+6)%7);
+ return (SCHED[o+d]||[]).filter(r=>r.days&bit).map(r=>{const dep=dayMs+r.dep*6e4-A[o][4]*36e5;return{o,d,dep,arr:dep+r.blk*6e4,block:r.blk,ac:r.ac,no:r.no,base:r.fare*(0.88+rnd(r.no+dayMs)*0.42),km:km(o,d)}}).sort((a,b)=>a.dep-b.dep)}
+async function loadData(){const get=async p=>{try{const r=await fetch(SITE+p,{cache:'no-cache'});return r.ok?await r.json():null}catch(e){return null}};
+ const [s,x]=await Promise.all([get('data/schedule.json'),get('data/disruptions.json')]);
+ if(x&&Array.isArray(x.closures))CLOSURES=x.closures;
+ if(!s||!Array.isArray(s.rows)||!s.rows.length)return;
+ const codes={};Object.keys(AC).forEach(k=>codes[AC[k].name]=k);SCHED={};
+ s.rows.forEach(r=>{const o=r[1],d=r[2],ac=codes[r[7]];if(!A[o]||!A[d]||!ac)return;
+  (SCHED[o+d]=SCHED[o+d]||[]).push({no:'SU '+String(r[0]).replace(/^[A-Z0-9]*\s+/,'').replace(/\D/g,''),dep:+r[3],blk:+r[6],ac,days:+r[8],fare:+r[9]});
+  if(!pair[o+d])pair[o+d]=[o,d,7,+r[6],+r[9]];
+  if(!(nbrs[o]||[]).includes(d))(nbrs[o]=nbrs[o]||[]).push(d)})}
+const READY=loadData();
+async function loadWeather(list){const need=[...new Set(list)].filter(c=>A[c]&&!(c in WX));if(!need.length)return;need.forEach(c=>WX[c]=null);
+ try{const stop=new AbortController();setTimeout(()=>stop.abort(),6000);
+  const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+need.map(c=>A[c][2]).join(',')+'&longitude='+need.map(c=>A[c][3]).join(',')+'&hourly=weather_code,visibility,wind_gusts_10m&past_days=1&forecast_days=4&timeformat=unixtime',{signal:stop.signal});
+  if(!r.ok)return;const j=await r.json();(Array.isArray(j)?j:[j]).forEach((x,i)=>{WX[need[i]]=x.hourly||null})}catch(e){}}
+function weatherAt(c,ms){const w=WX[c];if(!w||ms>Date.now()+72*36e5)return null;const i=Math.floor((ms/1000-w.time[0])/3600);if(i<0||i>=w.time.length)return null;
+ const k=w.weather_code[i],v=w.visibility?w.visibility[i]:null,g=w.wind_gusts_10m[i],fog=v!=null;
+ if(g>=90)return{cancel:true,why:'Storm-force winds'};if(k===67)return{cancel:true,why:'Freezing rain'};if(k===99)return{cancel:true,why:'Severe thunderstorm'};if(fog&&v<75)return{cancel:true,why:'Dense fog'};
+ if(g>=65)return{late:75,why:'Strong winds'};if(k===75||k===86)return{late:90,why:'Heavy snow'};if(k===66||k===65||k===82)return{late:60,why:'Heavy rain or ice'};if(k===95||k===96)return{late:60,why:'Thunderstorm'};if(fog&&v<550)return{late:45,why:'Fog'};return null}
+// a closure listed in data/disruptions.json wins over the forecast
+function disruption(f){for(const c of CLOSURES){const from=Date.parse(c.from),to=Date.parse(c.to);
+  for(const [code,at] of [[f.o,f.dep],[f.d,f.arr]])if(c.airport===code&&at>=from&&at<to)return{cancel:true,why:c.reason||'Airport closed',at:code}}
+ const a=weatherAt(f.o,f.dep),b=weatherAt(f.d,f.arr),pick=a&&a.cancel?[a,f.o]:b&&b.cancel?[b,f.d]:a?[a,f.o]:b?[b,f.d]:null;
+ return pick?Object.assign({at:pick[1]},pick[0]):null}
+const bookable=f=>{const x=disruption(f);return !(x&&x.cancel)};
+const anyCancelled=()=>[[S.from,S.to,S.dep]].concat(S.trip==='rt'?[[S.to,S.from,S.ret]]:[]).some(([o,d,day])=>day&&!legFlights(o,d,parseYmd(day)).every(bookable));
+
 const q=new URLSearchParams(location.search);
 const sel=$('#ap'),dayS=$('#day'),find=$('#fno'),list=$('#board');
 sel.innerHTML=Object.keys(A).sort((a,b)=>A[a][0].localeCompare(A[b][0])).map(c=>`<option value="${c}">${esc(label(c))}</option>`).join('');
 sel.value=A[(q.get('airport')||'').toUpperCase()]?q.get('airport').toUpperCase():'SVO';
 let dir='dep',all=false;
-function statusOf(f){const h=h32(f.no+f.dep+'st')%100,late=h<9?15+(h%6)*15:0,now=Date.now(),dep=f.dep+late*6e4,arr=f.arr+late*6e4;
- if(now>=arr)return{k:'done',t:'Landed',late};if(now>=dep)return{k:'air',t:'In the air',late};
+function statusOf(f){const x=disruption(f),late=x&&x.late||0,now=Date.now(),dep=f.dep+late*6e4,arr=f.arr+late*6e4;
+ if(x&&x.cancel)return{k:'cx',t:'Cancelled',late:0,why:x};if(now>=arr)return{k:'done',t:'Landed',late};if(now>=dep)return{k:'air',t:'In the air',late};
  if(now>=dep-40*6e4&&now<dep-15*6e4)return{k:'board',t:'Boarding',late};if(now>=dep-15*6e4)return{k:'board',t:'Gate closed',late};
- return late?{k:'late',t:'Delayed',late}:{k:'ok',t:'On time',late}}
+ return late?{k:'late',t:'Delayed',late,why:x}:{k:'ok',t:'On time',late}}
 function flights(ap){const off=A[ap][4]*36e5,today=Math.floor((Date.now()+off)/DAYMS)*DAYMS,want=today+(+dayS.value)*DAYMS,out=[];
  (nbrs[ap]||[]).forEach(x=>{const o=dir==='dep'?ap:x,d=dir==='dep'?x:ap;
   for(let k=-2;k<=1;k++)legFlights(o,d,want+k*DAYMS).forEach(f=>{const at=(dir==='dep'?f.dep:f.arr)+off;if(at>=want&&at<want+DAYMS)out.push(f)})});
  return out.sort((a,b)=>dir==='dep'?a.dep-b.dep:a.arr-b.arr)}
 function row(f){const s=statusOf(f),other=dir==='dep'?f.d:f.o,at=dir==='dep'?f.dep:f.arr,here=dir==='dep'?f.o:f.d,t=localParts(at,here).hm,neu=s.late?localParts(at+s.late*6e4,here).hm:'';
  const gate='ABCD'[h32(f.no+f.dep)%4]+(1+h32(f.no)%28);
- return `<tr><td><b>${t}</b>${neu?` <span class="new">${neu}</span>`:''}</td><td><span>${esc(cityOf(other))}</span> <small>${other}</small></td><td>${f.no}</td><td class="hide">${esc(AC[f.ac].name)}</td><td>${dir==='dep'?gate:'<span aria-hidden="true">·</span>'}</td><td><span class="pill ${s.k}">${s.t}</span></td></tr>`}
-function draw(){const ap=sel.value,term=find.value.replace(/\s+/g,'').toUpperCase();let fl=flights(ap);
+ return `<tr><td><b>${t}</b>${neu?` <span class="new">${neu}</span>`:''}</td><td><span>${esc(cityOf(other))}</span> <small>${other}</small></td><td>${f.no}</td><td class="hide">${esc(AC[f.ac].name)}</td><td>${dir==='dep'?gate:'<span aria-hidden="true">·</span>'}</td><td><span class="pill ${s.k}">${s.t}</span>${s.why?`<small class="why"><span>${esc(s.why.why)}</span> · <span>${esc(cityOf(s.why.at))}</span></small>`:''}</td></tr>`}
+let seq=0;
+async function draw(){const turn=++seq;await READY;await loadWeather([sel.value,...(nbrs[sel.value]||[])]);if(turn!==seq)return;const ap=sel.value,term=find.value.replace(/\s+/g,'').toUpperCase();let fl=flights(ap);
  if(term)fl=fl.filter(f=>f.no.replace(' ','').includes(term)||f.o===term||f.d===term||cityOf(dir==='dep'?f.d:f.o).toUpperCase().includes(term));
  let hidden=0;if(!all&&!term&&dayS.value==='0'){const cut=Date.now()-36e5,n=fl.length;fl=fl.filter(f=>(dir==='dep'?f.dep:f.arr)>cut);hidden=n-fl.length}
  $('#earlier').hidden=!hidden;$('#other').textContent=dir==='dep'?'To':'From';

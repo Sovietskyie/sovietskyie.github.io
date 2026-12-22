@@ -1,7 +1,7 @@
 <!DOCTYPE html><meta name="robots" content="noindex, nofollow">
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'sha256-BvACVJxZlErJWqdxYDcUFk+vjwdY87nIL5zLETs5RQ0=' 'sha256-OGXEeZ5Z+zBpNtZjItxI6Svvjd5rJemnt1PuRv1b2JE=' 'sha256-YhXbkWdaKw33dp6h9TX76Gts7uM5DK/apABLmzx8alk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://hwfyvogqlvdmortlvfas.supabase.co https://ehthjudmsptplumafglo.supabase.co https://cdn.jsdelivr.net; frame-src 'self' https://live.echoalliances.com; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>try{if(top!==self)parent.location.origin===location.origin||(document.documentElement.style.display='none')}catch(x){document.documentElement.style.display='none'}</script>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'sha256-BvACVJxZlErJWqdxYDcUFk+vjwdY87nIL5zLETs5RQ0=' 'sha256-OGXEeZ5Z+zBpNtZjItxI6Svvjd5rJemnt1PuRv1b2JE=' 'sha256-p/ja/D5b42fUU729kzww8f+8HI3NWCErB+pnoX9JTuk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://hwfyvogqlvdmortlvfas.supabase.co https://ehthjudmsptplumafglo.supabase.co https://cdn.jsdelivr.net https://api.open-meteo.com; frame-src 'self' https://live.echoalliances.com; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>try{if(top!==self)parent.location.origin===location.origin||(document.documentElement.style.display='none')}catch(x){document.documentElement.style.display='none'}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Советские · Book flights</title>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -239,7 +239,7 @@ function aircraftFor(block,w,seed){
  return ['A320','A320','A321','A20N','A21N','A320','A321','A21L'][seed%8];
 }
 // ---------- schedule ----------
-function legFlights(o,d,dayMs){
+function synthFlights(o,d,dayMs){
  const r=pair[o+d];if(!r)return[];
  const w=r[2],block=r[3],base=r[4];
  const perDir=w/2,daily=perDir/7,key=[o,d].join('');
@@ -262,13 +262,13 @@ function legFlights(o,d,dayMs){
 }
 function journeys(o,d,dayMs){
  const res=[];
- legFlights(o,d,dayMs).forEach(f=>res.push({legs:[f]}));
+ legFlights(o,d,dayMs).filter(bookable).forEach(f=>res.push({legs:[f]}));
  if(res.length<4){
   const vias=(nbrs[o]||[]).filter(x=>x!==d&&pair[x+d]);
   vias.sort((a,b)=>(HUBS.includes(b)-HUBS.includes(a)));
   for(const v of vias.slice(0,8)){
-   for(const f1 of legFlights(o,v,dayMs)){
-    const cand=[...legFlights(v,d,dayMs),...legFlights(v,d,dayMs+DAYMS)].filter(f2=>f2.dep>=f1.arr+55*6e4&&f2.dep<=f1.arr+8*36e5);
+   for(const f1 of legFlights(o,v,dayMs).filter(bookable)){
+    const cand=[...legFlights(v,d,dayMs),...legFlights(v,d,dayMs+DAYMS)].filter(bookable).filter(f2=>f2.dep>=f1.arr+55*6e4&&f2.dep<=f1.arr+8*36e5);
     if(cand.length)res.push({legs:[f1,cand[0]]});
    }
   }
@@ -278,6 +278,36 @@ function journeys(o,d,dayMs){
  const direct=res.filter(j=>j.legs.length===1),con=res.filter(j=>j.legs.length>1).sort((a,b)=>a.mins-b.mins).slice(0,6);
  return [...direct,...con].sort((a,b)=>a.dep-b.dep);
 }
+
+let SCHED=null,CLOSURES=[];const WX={};
+function legFlights(o,d,dayMs){if(!SCHED)return synthFlights(o,d,dayMs);
+ const bit=1<<((new Date(dayMs).getUTCDay()+6)%7);
+ return (SCHED[o+d]||[]).filter(r=>r.days&bit).map(r=>{const dep=dayMs+r.dep*6e4-A[o][4]*36e5;return{o,d,dep,arr:dep+r.blk*6e4,block:r.blk,ac:r.ac,no:r.no,base:r.fare*(0.88+rnd(r.no+dayMs)*0.42),km:km(o,d)}}).sort((a,b)=>a.dep-b.dep)}
+async function loadData(){const get=async p=>{try{const r=await fetch(SITE+p,{cache:'no-cache'});return r.ok?await r.json():null}catch(e){return null}};
+ const [s,x]=await Promise.all([get('data/schedule.json'),get('data/disruptions.json')]);
+ if(x&&Array.isArray(x.closures))CLOSURES=x.closures;
+ if(!s||!Array.isArray(s.rows)||!s.rows.length)return;
+ const codes={};Object.keys(AC).forEach(k=>codes[AC[k].name]=k);SCHED={};
+ s.rows.forEach(r=>{const o=r[1],d=r[2],ac=codes[r[7]];if(!A[o]||!A[d]||!ac)return;
+  (SCHED[o+d]=SCHED[o+d]||[]).push({no:'SU '+String(r[0]).replace(/^[A-Z0-9]*\s+/,'').replace(/\D/g,''),dep:+r[3],blk:+r[6],ac,days:+r[8],fare:+r[9]});
+  if(!pair[o+d])pair[o+d]=[o,d,7,+r[6],+r[9]];
+  if(!(nbrs[o]||[]).includes(d))(nbrs[o]=nbrs[o]||[]).push(d)})}
+const READY=loadData();
+async function loadWeather(list){const need=[...new Set(list)].filter(c=>A[c]&&!(c in WX));if(!need.length)return;need.forEach(c=>WX[c]=null);
+ try{const stop=new AbortController();setTimeout(()=>stop.abort(),6000);
+  const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+need.map(c=>A[c][2]).join(',')+'&longitude='+need.map(c=>A[c][3]).join(',')+'&hourly=weather_code,visibility,wind_gusts_10m&past_days=1&forecast_days=4&timeformat=unixtime',{signal:stop.signal});
+  if(!r.ok)return;const j=await r.json();(Array.isArray(j)?j:[j]).forEach((x,i)=>{WX[need[i]]=x.hourly||null})}catch(e){}}
+function weatherAt(c,ms){const w=WX[c];if(!w||ms>Date.now()+72*36e5)return null;const i=Math.floor((ms/1000-w.time[0])/3600);if(i<0||i>=w.time.length)return null;
+ const k=w.weather_code[i],v=w.visibility?w.visibility[i]:null,g=w.wind_gusts_10m[i],fog=v!=null;
+ if(g>=90)return{cancel:true,why:'Storm-force winds'};if(k===67)return{cancel:true,why:'Freezing rain'};if(k===99)return{cancel:true,why:'Severe thunderstorm'};if(fog&&v<75)return{cancel:true,why:'Dense fog'};
+ if(g>=65)return{late:75,why:'Strong winds'};if(k===75||k===86)return{late:90,why:'Heavy snow'};if(k===66||k===65||k===82)return{late:60,why:'Heavy rain or ice'};if(k===95||k===96)return{late:60,why:'Thunderstorm'};if(fog&&v<550)return{late:45,why:'Fog'};return null}
+// a closure listed in data/disruptions.json wins over the forecast
+function disruption(f){for(const c of CLOSURES){const from=Date.parse(c.from),to=Date.parse(c.to);
+  for(const [code,at] of [[f.o,f.dep],[f.d,f.arr]])if(c.airport===code&&at>=from&&at<to)return{cancel:true,why:c.reason||'Airport closed',at:code}}
+ const a=weatherAt(f.o,f.dep),b=weatherAt(f.d,f.arr),pick=a&&a.cancel?[a,f.o]:b&&b.cancel?[b,f.d]:a?[a,f.o]:b?[b,f.d]:null;
+ return pick?Object.assign({at:pick[1]},pick[0]):null}
+const bookable=f=>{const x=disruption(f);return !(x&&x.cancel)};
+const anyCancelled=()=>[[S.from,S.to,S.dep]].concat(S.trip==='rt'?[[S.to,S.from,S.ret]]:[]).some(([o,d,day])=>day&&!legFlights(o,d,parseYmd(day)).every(bookable));
 // ---------- state ----------
 let S;
 function fresh(){const t=Date.now()+7*DAYMS;S={step:0,trip:'rt',from:'SVO',to:'AER',dep:ymd(new Date(t)),ret:ymd(new Date(t+7*DAYMS)),ad:1,ch:0,inf:0,
@@ -285,7 +315,7 @@ function fresh(){const t=Date.now()+7*DAYMS;S={step:0,trip:'rt',from:'SVO',to:'A
 fresh();
 const STEPS=['Search','Flights','Passengers','Seats','Bags & extras','Review','Confirmed'];
 function renderSteps(){$('#steps').innerHTML=STEPS.map((s,i)=>`<div class="st ${i<S.step?'done':i===S.step?'on':''}">${i+1}<span>. ${s}</span></div>`).join('');$('#steps').style.display=''}
-function go(n){const v=$('#view');v.classList.add('anim');clearTimeout(go.t);go.t=setTimeout(()=>v.classList.remove('anim'),450);S.step=n;renderSteps();[vSearch,vFlights,vPax,vSeats,vExtras,vReview,vConfirm][n]();window.scrollTo({top:0,behavior:'smooth'})}
+function go(n){const key=S.from+S.to;if(n===1&&go.key!==key){const via=(nbrs[S.from]||[]).filter(x=>pair[x+S.to]).slice(0,12);READY.then(()=>loadWeather([S.from,S.to,...via])).finally(()=>{go.key=key;go(1)});return}const v=$('#view');v.classList.add('anim');clearTimeout(go.t);go.t=setTimeout(()=>v.classList.remove('anim'),450);S.step=n;renderSteps();[vSearch,vFlights,vPax,vSeats,vExtras,vReview,vConfirm][n]();if(n===1&&anyCancelled()){const h=$('#view .view')||v;h.insertAdjacentHTML('afterbegin','<p role="status" style="background:#FBEFD9;color:#7A4A00;border-radius:8px;padding:10px 14px;margin-bottom:12px"><span>Some flights on this route are cancelled and cannot be booked.</span> <a href="'+SITE+'book/status/?airport='+S.from+'" target="_top">Flight status</a></p>')}window.scrollTo({top:0,behavior:'smooth'})}
 $('#aplist').innerHTML=Object.keys(A).sort((a,b)=>A[a][0].localeCompare(A[b][0])).map(c=>`<option value="${esc(label(c))}">`).join('');
 function codeFrom(v){v=(v||'').trim();const m=v.match(/\(([A-Z]{3})\)\s*$/i);if(m&&A[m[1].toUpperCase()])return m[1].toUpperCase();const u=v.toUpperCase();if(A[u])return u;const lc=v.toLowerCase();const f=Object.keys(A).find(c=>A[c][0].toLowerCase()===lc)||Object.keys(A).find(c=>A[c][0].toLowerCase().startsWith(lc)&&lc.length>2);return f||null}
 
