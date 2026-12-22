@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['scripts/echo_sync.py', '.github/workflows/echo-check.yml']
+    paths: ['scripts/echo_sync.py', 'scripts/rates.py', '.github/workflows/echo-check.yml']
 permissions:
   contents: write
   pages: write
@@ -16,6 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/echo_sync.py
+      - run: python3 scripts/rates.py
       - name: Save and publish new flights
         env:
           GH_TOKEN: ${{ github.token }}

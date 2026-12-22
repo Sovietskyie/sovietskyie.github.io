@@ -34,3 +34,10 @@ var g=document.querySelectorAll('.chips button');g.forEach(function(c){c.onclick
 if(lang||!window.HTMLDialogElement)return;var d=document.createElement('dialog');d.className='ask';d.setAttribute('aria-labelledby','askh');
 d.innerHTML='<h2 id="askh" lang="ru">Перейти на русский?</h2><p>Would you like to read this site in Russian?</p><button type="button" class="btn filled" value="ru" lang="ru">Да, на русском</button><button type="button" class="btn" value="en">No, stay in English</button>';
 document.body.appendChild(d);d.querySelectorAll('button').forEach(function(x){x.onclick=function(){d.close();set(x.value);if(x.value==='en')lang='en'}});d.addEventListener('cancel',function(){set('en');lang='en'});d.showModal()})();
+
+;(function(){try{if(window.top!==window||localStorage.getItem('sv_cookie'))return}catch(e){return}
+var d=document.createElement('div');d.setAttribute('role','region');d.setAttribute('aria-label','Cookies');d.className='noprint';
+d.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:60;max-width:640px;margin:0 auto;background:#fff;color:#2A1A1A;border:1px solid #5B0E16;border-radius:10px;box-shadow:0 10px 30px rgba(42,26,26,.22);padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px';
+d.innerHTML='<p style="margin:0;flex:1;min-width:220px">This site keeps only what it needs to work: your sign-in, bookings and language. No advertising or tracking cookies.</p><a href="/legal/cookies/">Cookie details</a><button type="button" style="font:inherit;background:#5B0E16;color:#fff;border:0;border-radius:6px;padding:8px 22px;cursor:pointer">OK</button>';
+d.querySelector('button').onclick=function(){try{localStorage.setItem('sv_cookie','1')}catch(e){}d.remove()};
+function put(){document.body.appendChild(d)}document.body?put():addEventListener('DOMContentLoaded',put)})();

@@ -217,4 +217,4 @@ function set(on){i.type=on?'text':'password';b.textContent=on?'Hide password':'S
 b.onclick=function(e){e.preventDefault();set(i.type==='password')};if(i.form)i.form.addEventListener('submit',function(){set(false)},true);i.insertAdjacentElement('afterend',b)}
 function scan(){document.querySelectorAll('input[type=password]').forEach(add)}
 scan();new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true})})();
-</script></body></html>
+</script><script src="/cur.js"></script></body></html>

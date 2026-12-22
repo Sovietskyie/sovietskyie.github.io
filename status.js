@@ -41,10 +41,8 @@ const CAB={F:{n:'First Soviet',s:'First Soviet'},J:{n:'Comfort',s:'Comfort'},W:{
 // cabin price multipliers by flight length (short <3h, medium 3-6h, long 6h+)
 const MULT={short:{Y:1,W:1.45,J:2.3,F:3.8},medium:{Y:1,W:1.6,J:2.8,F:4.6},long:{Y:1,W:1.75,J:3.3,F:5.6}};
 const FAM={
- Y:[{k:'lite',n:"People's Basic",m:1,bags:0,feat:['Cabin bag 10 kg','Seat selection from $12','No changes','No refunds'],miles:.5},
-    {k:'std',n:"People's Classic",m:1.22,bags:1,feat:['1 × 23 kg checked bag','Free standard seat','Changes for $50','Refund for $90'],miles:1},
-    {k:'flex',n:"People's Flex",m:1.55,bags:2,feat:['2 × 23 kg checked bags','Free seat incl. exit rows','Free changes','Full refund'],miles:1.25}],
- W:[{k:'sov',n:'Soviet',m:1,bags:2,feat:['2 × 23 kg checked bags','Extra-legroom seat','Priority boarding','Free changes'],miles:1.5}],
+ Y:[{k:'std',n:"People's Cabin",m:1.1,bags:1,feat:['1 × 23 kg checked bag','Free standard seat','Changes for $50','Refund less a $90 fee'],miles:1}],
+W:[{k:'sov',n:'Soviet',m:1,bags:2,feat:['2 × 23 kg checked bags','Extra-legroom seat','Priority boarding','Free changes'],miles:1.5}],
  J:[{k:'comf',n:'Comfort',m:1,bags:2,feat:['2 × 32 kg checked bags','Lounge access','Lie-flat seat on long haul','Fully flexible'],miles:2}],
  F:[{k:'first',n:'First Soviet',m:1,bags:3,feat:['3 × 32 kg checked bags','Private suite','Chauffeur transfer','Fully flexible'],miles:3}]
 };
@@ -122,7 +120,7 @@ function disruption(f){for(const c of CLOSURES){const from=Date.parse(c.from),to
  const a=weatherAt(f.o,f.dep),b=weatherAt(f.d,f.arr),pick=a&&a.cancel?[a,f.o]:b&&b.cancel?[b,f.d]:a?[a,f.o]:b?[b,f.d]:null;
  return pick?Object.assign({at:pick[1]},pick[0]):null}
 const bookable=f=>{const x=disruption(f);return !(x&&x.cancel)};
-const anyCancelled=()=>[[S.from,S.to,S.dep]].concat(S.trip==='rt'?[[S.to,S.from,S.ret]]:[]).some(([o,d,day])=>day&&!legFlights(o,d,parseYmd(day)).every(bookable));
+const anyCancelled=()=>tripKeys().map(k=>{const l=legInfo(k);return [l.o,l.d,l.day]}).some(([o,d,day])=>day&&!legFlights(o,d,parseYmd(day)).every(bookable));
 
 const q=new URLSearchParams(location.search);
 const sel=$('#ap'),dayS=$('#day'),find=$('#fno'),list=$('#board');

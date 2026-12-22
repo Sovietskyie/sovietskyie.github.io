@@ -1,0 +1,1 @@
+(function(){var s=document.getElementById('city');function show(c){if(!document.getElementById('c-'+c))c=s.options[0].value;s.value=c;document.querySelectorAll('.city').forEach(function(x){x.classList.toggle('on',x.id==='c-'+c)})}s.onchange=function(){show(s.value)};show(new URLSearchParams(location.search).get('city'))})();
