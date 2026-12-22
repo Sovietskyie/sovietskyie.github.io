@@ -143,32 +143,60 @@ const view=$('#mv');
 const read=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return {}}};
 const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const OPEN=48*36e5,CLOSE=40*6e4;
-const good=b=>b&&Array.isArray(b.segs)&&Array.isArray(b.pax)&&b.segs.every(s=>A[s.o]&&A[s.d]&&CAB[s.cab]);
+const good=b=>b&&Array.isArray(b.segs)&&b.segs.length&&Array.isArray(b.pax)&&b.segs.every(s=>A[s.o]&&A[s.d]&&CAB[s.cab]&&Number.isFinite(s.dep)&&s.seats&&typeof s.seats==='object');
+// bookings saved to the signed-in Red Star account show on any device (kept in memory, never copied to this device)
+const SBU='https://hwfyvogqlvdmortlvfas.supabase.co',SBK='sb_publishable_obDDmHoeywMkwR-VHK-TqA_leTI-_jg';
+let sb=null,signed=false;const CLOUD={};
+async function cloud(){try{if(!localStorage.getItem('sb-hwfyvogqlvdmortlvfas-auth-token'))return;
+  const m=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/+esm');sb=m.createClient(SBU,SBK);
+  const {data:{user}}=await sb.auth.getUser();if(!user)return;signed=true;await sb.rpc('claim_miles');await pull()}catch(e){}}
+async function pull(){const {data,error}=await sb.from('bookings').select('ref,data,checkin,credited,miles').order('created_at',{ascending:false});if(error)return;
+  Object.keys(CLOUD).forEach(k=>delete CLOUD[k]);(data||[]).forEach(r=>{if(good(r.data)&&r.data.ref===r.ref)CLOUD[r.ref]={bk:r.data,done:r.checkin||{},miles:r.miles,credited:r.credited}})}
+const allB=()=>{const o=read('sov_bookings');for(const k in CLOUD)o[k]=CLOUD[k].bk;return o};
+const doneFor=ref=>CLOUD[ref]?CLOUD[ref].done:read('sov_checkin')[ref]||{};
+const ACC=cloud();
 function when(ms,code){const p=localParts(ms,code);return fmtDate(p.day)+', '+p.hm}
-function start(msg){const all=read('sov_bookings'),refs=Object.keys(all).filter(r=>good(all[r])).sort((a,b)=>all[b].made-all[a].made);
+function start(msg){const all=allB(),refs=Object.keys(all).filter(r=>good(all[r])).sort((a,b)=>all[b].made-all[a].made);
  view.innerHTML=`${msg?`<p class="note ok" role="status">${esc(msg)}</p>`:''}<form class="panel" id="f"><h2>Find your booking</h2><div class="fields"><label>Booking reference<input id="mref" maxlength="6" autocomplete="off" required></label><label>Surname<input id="mlast" autocomplete="family-name" required></label><button class="btn filled">Find booking</button></div><p class="note err" id="merr" role="alert"></p></form>
- ${refs.length?`<div class="panel"><h2>Bookings on this device</h2><ul class="trips">${refs.map(r=>{const b=all[r];return `<li><div><b>${esc(r)}</b> <span>${esc(cityOf(b.segs[0].o))}</span> → <span>${esc(cityOf(b.segs[0].d))}</span><small>${when(b.segs[0].dep,b.segs[0].o)}</small></div><button type="button" class="btn" data-r="${esc(r)}">Open</button></li>`}).join('')}</ul></div>`:''}
- <p class="fine">Bookings are kept on the device they were made on.</p>`;
- $('#f').onsubmit=e=>{e.preventDefault();const b=read('sov_bookings')[$('#mref').value.trim().toUpperCase()],n=$('#mlast').value.trim().toLowerCase();
+ ${refs.length?`<div class="panel"><h2>Your bookings</h2><ul class="trips">${refs.map(r=>{const b=all[r];return `<li><div><b>${esc(r)}</b> <span>${esc(cityOf(b.segs[0].o))}</span> → <span>${esc(cityOf(b.segs[0].d))}</span><small>${when(b.segs[0].dep,b.segs[0].o)}</small></div><button type="button" class="btn" data-r="${esc(r)}">Open</button></li>`}).join('')}</ul></div>`:''}
+ <p class="fine">${signed?'Bookings saved to your Red Star account show on every device you sign in on.':`<span>Sign in to see your bookings on any device.</span> <a href="/red-star-loyalty-programme/my-account/">Sign in</a>`}</p>`;
+ $('#f').onsubmit=e=>{e.preventDefault();const b=allB()[$('#mref').value.trim().toUpperCase()],n=$('#mlast').value.trim().toLowerCase();
   if(!good(b)||!b.pax.some(p=>String(p.last).trim().toLowerCase()===n))return $('#merr').textContent="We couldn't find that booking. Check the reference and surname.";show(b.ref)};
  view.querySelectorAll('[data-r]').forEach(x=>x.onclick=()=>show(x.dataset.r))}
-function seatsFor(sg){const ac=AC[Object.keys(AC).find(k=>AC[k].name===sg.ac)],cb=ac&&ac.cabins.find(c=>c.c===sg.cab);if(!cb)return[];const out=[];for(let r=cb.from;r<=cb.to;r++)for(const l of cb.lay.replace(/_/g,''))out.push(r+l);return out}
-async function show(ref,msg){let bk=read('sov_bookings')[ref];if(!good(bk))return start();await READY;await loadWeather(bk.segs.flatMap(s=>[s.o,s.d]));bk=read('sov_bookings')[ref];if(!good(bk))return start();const done=read('sov_checkin')[ref]||{},now=Date.now();
+const cabinOf=sg=>{const ac=AC[Object.keys(AC).find(k=>AC[k].name===sg.ac)];return ac&&{cb:ac.cabins.find(c=>c.c===sg.cab),exits:ac.exits||[]}};
+function seatMap(box,bk,sg,picks){const info=cabinOf(sg),who=Object.keys(picks).map(Number);let cur=who[0];
+ if(!info||!info.cb){box.innerHTML='';return}
+ const {cb,exits}=info,mineAtStart=Object.values(picks);
+ const draw=()=>{let rows='';for(let r=cb.from;r<=cb.to;r++){const ex=exits.includes(r);if(ex)rows+='<div class="exitrow">Exit row</div>';
+   rows+=`<div class="srow"><span class="rn">${r}</span>${cb.lay.split('').map(l=>{if(l==='_')return '<span class="aisle"></span>';const id=r+l,n=who.find(k=>picks[k]===id),mine=mineAtStart.includes(id);
+    const off=n===undefined&&!mine&&(rnd(r+l+sg.no+sg.dep)<(sg.cab==='Y'?.5:.35)||(ex&&(bk.pax[cur].t==='CHD'||(sg.cab==='Y'&&sg.fam!=='flex'))));
+    return `<button type="button" class="seat${sg.cab==='F'||sg.cab==='J'?' big':''}${ex?' exit':''}${n===undefined?off?' taken':'':n===cur?' mine':' other'}" data-s="${id}" aria-label="${id}" aria-pressed="${n!==undefined}"${off?' disabled':''}>${n===undefined?l:n+1}</button>`}).join('')}<span class="rn">${r}</span></div>`}
+  box.innerHTML=`<div class="paxsel">${who.map(n=>`<button type="button" class="pchip${n===cur?' on':''}" data-p="${n}">${n+1}. <span>${esc(bk.pax[n].first+' '+bk.pax[n].last)}</span> · <b>${esc(picks[n])}</b></button>`).join('')}</div><div class="plane">${rows}</div><p class="fine">Grey seats are not available. Tap a passenger, then a seat.</p>`;
+  box.querySelectorAll('[data-p]').forEach(x=>x.onclick=()=>{cur=+x.dataset.p;draw()});
+  box.querySelectorAll('.seat:not([disabled])').forEach(x=>x.onclick=()=>{const id=x.dataset.s;if(who.some(n=>n!==cur&&picks[n]===id))return;picks[cur]=id;const nx=who[who.indexOf(cur)+1];if(nx!==undefined)cur=nx;draw()})};
+ draw()}
+async function show(ref,msg){await ACC;let bk=allB()[ref];if(!good(bk))return start();await READY;await loadWeather(bk.segs.flatMap(s=>[s.o,s.d]));bk=allB()[ref];if(!good(bk))return start();const done=doneFor(ref),acc=CLOUD[ref],now=Date.now();
  view.innerHTML=`<p class="noprint"><button type="button" class="btn" id="back">All bookings</button></p>${msg?`<p class="note ok noprint" role="status">${esc(msg)}</p>`:''}<h2 class="noprint"><span>Booking</span> ${esc(bk.ref)}</h2>`+
  bk.segs.map((s,i)=>{const x=now<s.dep?disruption(s):null,cx=x&&x.cancel,open=!cx&&now>=s.dep-OPEN&&now<s.dep-CLOSE,gone=now>=s.dep;
   const state=cx?'<span class="pill cx">Cancelled</span>':done[i]?'<span class="pill ok">Checked in</span>':gone?'<span class="pill done">Flown</span>':open?'<span class="pill board">Check-in open</span>':now<s.dep?(now<s.dep-OPEN?'<span class="pill done">Check-in not open yet</span>':'<span class="pill done">Check-in closed</span>'):'';
   return `<section class="panel seg"><div class="segh noprint"><div><b><span>${esc(cityOf(s.o))}</span> → <span>${esc(cityOf(s.d))}</span></b><small>${esc(s.no)} · ${when(s.dep,s.o)} · <span>${esc(CAB[s.cab].n)}</span></small></div>${state}</div>
   ${x?`<p class="note warn noprint" role="status"><span>${cx?'This flight is cancelled.':'This flight is delayed.'}</span> <span>${esc(x.why)}</span> · <span>${esc(cityOf(x.at))}</span>${cx?' <span>You can cancel your booking below.</span>':''}</p>`:''}
   ${cx?'':done[i]?`<div class="passes">${passesHtml(Object.assign({},bk,{segs:[s]}))}</div>`
-  :open?`<form class="ci noprint" data-i="${i}">${bk.pax.map((p,n)=>p.t==='INF'?'':`<label><span>${esc(p.first+' '+p.last)}</span><select data-p="${n}" aria-label="Seat">${[...new Set([s.seats[n],...seatsFor(s)])].filter(Boolean).filter(x=>x===s.seats[n]||!Object.values(s.seats).includes(x)).map(x=>`<option${x===s.seats[n]?' selected':''}>${esc(x)}</option>`).join('')}</select></label>`).join('')}<label class="tick"><input type="checkbox" required> <span>I am not carrying any dangerous goods.</span></label><p class="note err" role="alert"></p><button class="btn filled">Check in</button></form>`
+  :open?`<form class="ci noprint" data-i="${i}"><div class="map"></div><label class="tick"><input type="checkbox" required> <span>I am not carrying any dangerous goods.</span></label><p class="note err" role="alert"></p><button class="btn filled">Check in</button></form>`
   :!gone&&now<s.dep-OPEN?`<p class="noprint"><span>Online check-in opens</span> <b>${when(s.dep-OPEN,s.o)}</b></p>`:''}</section>`}).join('')+
+ (acc?`<p class="fine noprint">${acc.credited?`<b>${acc.miles.toLocaleString('en-GB')}</b> <span>Red Star miles added for this trip.</span>`:`<b>${acc.miles.toLocaleString('en-GB')}</b> <span>Red Star miles are added after you check in and fly every flight.</span>`}</p>`:signed&&bk.segs.every(s=>now<s.dep)?'<p class="noprint"><button type="button" class="btn" id="keep">Save to my account</button> <span class="note err" id="kerr" role="alert"></span></p>':'')+
  `<div class="actions noprint">${Object.keys(done).length?'<button type="button" class="btn filled" id="print">Print boarding passes</button>':''}${bk.segs.every(s=>now<s.dep-CLOSE)?'<button type="button" class="btn" id="cancel">Cancel booking</button>':''}</div>`;
  $('#back').onclick=()=>start();
- view.querySelectorAll('.ci').forEach(f=>f.onsubmit=e=>{e.preventDefault();const i=+f.dataset.i,all=read('sov_bookings'),s=all[ref].segs[i],picks=[...f.querySelectorAll('select')];
-  if(new Set(picks.map(x=>x.value)).size!==picks.length)return f.querySelector('.err').textContent='Each passenger needs a different seat.';
-  picks.forEach(x=>s.seats[x.dataset.p]=x.value);write('sov_bookings',all);const c=read('sov_checkin');(c[ref]=c[ref]||{})[i]=Date.now();write('sov_checkin',c);show(ref,'You are checked in. Your boarding passes are below.')});
+ view.querySelectorAll('.ci').forEach(f=>{const i=+f.dataset.i,sg=bk.segs[i],picks={};bk.pax.forEach((p,n)=>{if(p.t!=='INF'&&sg.seats[n])picks[n]=sg.seats[n]});seatMap(f.querySelector('.map'),bk,sg,picks);
+  f.onsubmit=async e=>{e.preventDefault();const err=f.querySelector('.err');
+   if(CLOUD[ref]){const {error}=await sb.rpc('check_in',{p_ref:ref,p_seg:i,p_seats:picks});if(error)return err.textContent='We could not check you in. Please try again.';await pull()}
+   const all=read('sov_bookings');if(good(all[ref])){Object.assign(all[ref].segs[i].seats,picks);write('sov_bookings',all);const c=read('sov_checkin');(c[ref]=c[ref]||{})[i]=Date.now();write('sov_checkin',c)}
+   show(ref,'You are checked in. Your boarding passes are below.')}});
+ const keep=$('#keep');if(keep)keep.onclick=async()=>{keep.disabled=true;const z=bk.segs[0],{error}=await sb.rpc('save_flight',{p_ref:ref,p_summary:{route:cityOf(z.o)+' → '+cityOf(bk.dest||z.d),date:fmtDate(z.dep),cabin:CAB[z.cab].n,pax:bk.pax.length},p_segments:bk.segs.map(s=>({o:s.o,d:s.d,cab:s.cab,fam:s.fam,no:s.no,date:new Date(s.dep+A[s.o][4]*36e5).toISOString().slice(0,10)})),p_data:bk});
+  if(error){keep.disabled=false;return $('#kerr').textContent=error.message}await pull();show(ref,'Saved to your account.')};
  if($('#print'))$('#print').onclick=()=>print();
- const x=$('#cancel');if(x)x.onclick=()=>{if(!x.dataset.sure){x.dataset.sure=1;x.textContent='Press again to cancel this booking';return}
+ const x=$('#cancel');if(x)x.onclick=async()=>{if(!x.dataset.sure){x.dataset.sure=1;x.textContent='Press again to cancel this booking';return}
+  if(CLOUD[ref]){const {error}=await sb.from('bookings').delete().eq('ref',ref);if(error)return start('We could not cancel this booking. Please try again.');delete CLOUD[ref]}
   const all=read('sov_bookings');delete all[ref];write('sov_bookings',all);const c=read('sov_checkin');delete c[ref];write('sov_checkin',c);start('Your booking has been cancelled.')}}
-start();
+start();ACC.then(()=>{if($('#f')&&!$('#mref').value)start()});
 })();

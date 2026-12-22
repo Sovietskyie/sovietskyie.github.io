@@ -1,7 +1,7 @@
 <!DOCTYPE html><meta name="robots" content="noindex, nofollow">
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'sha256-BvACVJxZlErJWqdxYDcUFk+vjwdY87nIL5zLETs5RQ0=' 'sha256-OGXEeZ5Z+zBpNtZjItxI6Svvjd5rJemnt1PuRv1b2JE=' 'sha256-lu4QND31u/ERGLW6DowKb08ohOAY4/mPbxJ1HU6dTMg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://hwfyvogqlvdmortlvfas.supabase.co https://ehthjudmsptplumafglo.supabase.co https://cdn.jsdelivr.net https://api.open-meteo.com; frame-src 'self' https://live.echoalliances.com; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>try{if(top!==self)parent.location.origin===location.origin||(document.documentElement.style.display='none')}catch(x){document.documentElement.style.display='none'}</script>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'sha256-6kmoVSTt7cbqK0Kksz0QIvYGpWlP/OYBAVa5eHXoRsU=' 'sha256-BvACVJxZlErJWqdxYDcUFk+vjwdY87nIL5zLETs5RQ0=' 'sha256-OGXEeZ5Z+zBpNtZjItxI6Svvjd5rJemnt1PuRv1b2JE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://hwfyvogqlvdmortlvfas.supabase.co https://ehthjudmsptplumafglo.supabase.co https://cdn.jsdelivr.net https://api.open-meteo.com; frame-src 'self' https://live.echoalliances.com; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>try{if(top!==self)parent.location.origin===location.origin||(document.documentElement.style.display='none')}catch(x){document.documentElement.style.display='none'}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Советские · Book flights</title>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -446,7 +446,7 @@ function vSeats(){curSeg=0;curPax=seatPax()[0];drawSeats()}
 function drawSeats(){
  const segs=segments(),seg=segs[curSeg],ac=AC[seg.leg.ac];
  const mine=S.seats[seg.key]||(S.seats[seg.key]={});
- const taken=(row,l)=>rnd(seg.leg.no+seg.leg.dep+row+l)<(seg.cab==='Y'?.5:.35);
+ const taken=(row,l)=>rnd(row+l+seg.leg.no+seg.leg.dep)<(seg.cab==='Y'?.5:.35);
  let rows='';
  ac.cabins.forEach(cb=>{
   rows+=`<div class="cab">${CAB[cb.c].n}</div>`;
@@ -589,8 +589,8 @@ async function saveToAccount(bk){
  if(!sb||!ME)return false;const tier=ME.tier,miles=milesFor(bk,tier);
  const first=bk.segs[0],lastOut=bk.segs.filter(s=>s.dir==='out').pop();
  const summary={route:`${cityOf(first.o)} → ${cityOf(lastOut.d)}${bk.segs.some(s=>s.dir==='ret')?' (return)':''}`,date:fmtDate(first.dep,{day:'numeric',month:'short',year:'numeric'}),cabin:(FAM[first.cab].find(x=>x.k===first.fam)||FAM[first.cab][0]).n,pax:bk.pax.length,total:Math.round(bk.totals.total)};
- const {data:got,error}=await sb.rpc('save_flight',{p_ref:bk.ref,p_summary:summary,p_segments:bk.segs.map(s=>({o:s.o,d:s.d,cab:s.cab,fam:(FAM[s.cab].find(x=>x.k===s.fam)||FAM[s.cab][0]).k}))});
- if(error)return false;bk.saved=got;await loadMe();return got;
+ const {data:got,error}=await sb.rpc('save_flight',{p_ref:bk.ref,p_summary:summary,p_segments:bk.segs.map(s=>({o:s.o,d:s.d,cab:s.cab,no:s.no,date:new Date(s.dep+A[s.o][4]*36e5).toISOString().slice(0,10),fam:(FAM[s.cab].find(x=>x.k===s.fam)||FAM[s.cab][0]).k})),p_data:bk});
+ if(error){bk.err=error.message;return false}bk.saved=got;await loadMe();return got;
 }
 
 // ---------- confirm ----------
@@ -621,8 +621,8 @@ function passesHtml(bk){
 }
 function vConfirm(){showBooking(BK,true);earnBox()}
 async function earnBox(){const e=$('#earn');if(!e)return;
- if(BK.saved){e.innerHTML=`★ <b>${BK.saved.toLocaleString('en-GB')} Red Star miles</b> added. Your trip is saved in <a href="${SITE}red-star-loyalty-programme/my-account/" target="_top">My Account</a>.`;return}
- if(ME){e.textContent='Saving to your Red Star account…';const m=await saveToAccount(BK);e.innerHTML=m?`★ <b>${m.toLocaleString('en-GB')} Red Star miles</b> added to ${esc(ME.member_no)}. Your trip is saved in <a href="${SITE}red-star-loyalty-programme/my-account/" target="_top">My Account</a>.`:'We could not save this trip to your account. Please try again from My Account.';return}
+ if(BK.saved){e.innerHTML=`★ <b>${BK.saved.toLocaleString('en-GB')} Red Star miles</b> will be added after you check in and fly. Your trip is saved in <a href="${SITE}red-star-loyalty-programme/my-account/" target="_top">My Account</a>.`;return}
+ if(ME){e.textContent='Saving to your Red Star account…';const m=await saveToAccount(BK);e.innerHTML=m?`★ <b>${m.toLocaleString('en-GB')} Red Star miles</b> will be added to ${esc(ME.member_no)} after you check in and fly. Your trip is saved in <a href="${SITE}red-star-loyalty-programme/my-account/" target="_top">My Account</a>.`:esc(BK.err||'We could not save this trip to your account. Please try again from Manage booking.');return}
  const est=milesFor(BK,'silver');e.innerHTML=sb?`Earn about <b>${est.toLocaleString('en-GB')} Red Star miles</b> for this trip. <a href="#" id="sv">Sign in to save it</a> or <a href="${SITE}red-star-loyalty-programme/my-account/" target="_top">join free</a>.`:'';
  const sv=$('#sv');if(sv)sv.onclick=ev=>{ev.preventDefault();signInModal(earnBox)}}
 function showBooking(bk,isNew){
