@@ -137,7 +137,7 @@ function flights(ap){const off=A[ap][4]*36e5,today=Math.floor((Date.now()+off)/D
  return out.sort((a,b)=>dir==='dep'?a.dep-b.dep:a.arr-b.arr)}
 function row(f){const s=statusOf(f),other=dir==='dep'?f.d:f.o,at=dir==='dep'?f.dep:f.arr,here=dir==='dep'?f.o:f.d,t=localParts(at,here).hm,neu=s.late?localParts(at+s.late*6e4,here).hm:'';
  const gate='ABCD'[h32(f.no+f.dep)%4]+(1+h32(f.no)%28);
- return `<tr><td><b>${t}</b>${neu?` <span class="new">${neu}</span>`:''}</td><td><span>${esc(cityOf(other))}</span> <small>${other}</small></td><td>${f.no}</td><td class="hide">${esc(AC[f.ac].name)}</td><td>${dir==='dep'?gate:'<span aria-hidden="true">·</span>'}</td><td><span class="pill ${s.k}">${s.t}</span>${s.why?`<small class="why"><span>${esc(s.why.why)}</span> · <span>${esc(cityOf(s.why.at))}</span></small>`:''}</td></tr>`}
+ return `<tr><td><b>${t}</b>${neu?` <span class="new">${neu}</span>`:''}</td><td><span>${esc(cityOf(other))}</span> <small>${other}</small></td><td><a href="../tracker/?flight=${f.no.replace(' ','')}">${f.no}</a></td><td class="hide">${esc(AC[f.ac].name)}</td><td>${dir==='dep'?gate:'<span aria-hidden="true">·</span>'}</td><td><span class="pill ${s.k}">${s.t}</span>${s.why?`<small class="why"><span>${esc(s.why.why)}</span> · <span>${esc(cityOf(s.why.at))}</span></small>`:''}</td></tr>`}
 let seq=0;
 async function draw(){const turn=++seq;await READY;await loadWeather([sel.value,...(nbrs[sel.value]||[])]);if(turn!==seq)return;const ap=sel.value,term=find.value.replace(/\s+/g,'').toUpperCase();let fl=flights(ap);
  if(term)fl=fl.filter(f=>f.no.replace(' ','').includes(term)||f.o===term||f.d===term||cityOf(dir==='dep'?f.d:f.o).toUpperCase().includes(term));
