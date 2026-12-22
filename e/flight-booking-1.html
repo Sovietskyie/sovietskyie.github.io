@@ -1,7 +1,7 @@
 <!DOCTYPE html><meta name="robots" content="noindex, nofollow">
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'sha256-BvACVJxZlErJWqdxYDcUFk+vjwdY87nIL5zLETs5RQ0=' 'sha256-OGXEeZ5Z+zBpNtZjItxI6Svvjd5rJemnt1PuRv1b2JE=' 'sha256-UrbNaeuUuGhUj6JbVvuo2JmGE9RzUJqq7WEnAm5Geho=' 'sha256-qOinVu8bEg/2n56yDlFXfMc/qisDcPlopu+mzf/1cHA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://hwfyvogqlvdmortlvfas.supabase.co https://ehthjudmsptplumafglo.supabase.co https://cdn.jsdelivr.net https://api.open-meteo.com; frame-src 'self' https://live.echoalliances.com; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>try{if(top!==self)parent.location.origin===location.origin||(document.documentElement.style.display='none')}catch(x){document.documentElement.style.display='none'}</script>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'sha256-BvACVJxZlErJWqdxYDcUFk+vjwdY87nIL5zLETs5RQ0=' 'sha256-JhBu4Vr3S0SjDcsks9SGi0U391uG2YDtW3qgR71qED8=' 'sha256-OGXEeZ5Z+zBpNtZjItxI6Svvjd5rJemnt1PuRv1b2JE=' 'sha256-qOinVu8bEg/2n56yDlFXfMc/qisDcPlopu+mzf/1cHA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://hwfyvogqlvdmortlvfas.supabase.co https://ehthjudmsptplumafglo.supabase.co https://cdn.jsdelivr.net https://api.open-meteo.com; frame-src 'self' https://live.echoalliances.com; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>try{if(top!==self)parent.location.origin===location.origin||(document.documentElement.style.display='none')}catch(x){document.documentElement.style.display='none'}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Советские · Book flights</title>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -568,7 +568,7 @@ function vReview(){
  <div class="card"><b style="color:var(--bur)">Passengers</b>${S.pax.map(p=>`<div class="opt"><div class="grow"><h4>${esc(p.title)} ${esc(p.first)} ${esc(p.last)}</h4><p>${{ADT:'Adult',CHD:'Child',INF:'Infant'}[p.t]} · born ${fmtDate(parseYmd(p.dob),{day:'numeric',month:'short',year:'numeric'})}${p.ff?' · Red Star '+esc(p.ff):''}</p></div></div>`).join('')}</div>
  <div class="card"><b style="color:var(--bur)">Payment</b>
   <label class="opt" style="cursor:pointer"><input type="radio" name="pay" value="desk" ${S.pay==='desk'?'checked':''}><div class="grow"><h4>Reserve now, pay at check-in</h4><p>Your seats are held. Pay at the Sovietskyie desk or online check-in.</p></div></label>
-  <label class="opt" style="cursor:pointer"><input type="radio" name="pay" value="miles" ${S.pay==='miles'?'checked':''}><div class="grow"><h4>Pay with Red Star miles</h4><p>${Math.round(totals().total*60).toLocaleString('en-GB')} miles. A Red Star Loyalty number is needed for the lead passenger.</p></div></label>
+  ${milesOption()}
  </div>
  <div class="card">
   <label class="opt" style="cursor:pointer;border:0"><input type="checkbox" id="agree" ${S.agree?'checked':''}><div class="grow"><p style="color:var(--ink);font-size:13.5px">I have read and agree to the Sovietskyie <a href="${LINKS.terms}" target="_blank" rel="noopener">Terms and Conditions</a> and <a href="${LINKS.rights}" target="_blank" rel="noopener">Passenger Rights and Regulations</a>${S.pax.some(p=>p.ff)?`, and the <a href="${LINKS.loyalty}" target="_blank" rel="noopener">Red Star Loyalty terms</a>`:''}. I confirm that passenger names match their travel documents and that I have read the fare rules.</p></div></label>
@@ -580,9 +580,12 @@ function vReview(){
  $('#back').onclick=()=>go(4);
  $('#conf').onclick=()=>{
   if(!S.agree)return $('#rerr').textContent='Please accept the Terms and Conditions to continue.';
-  if(S.pay==='miles'&&!S.pax[0].ff)return $('#rerr').textContent='Add a Red Star Loyalty number for passenger 1 to pay with miles.';
+  if(S.pay==='miles'&&(!ME||ME.miles<mileCost()))return $('#rerr').textContent='You do not have enough Red Star miles for this trip.';
   $('#view').innerHTML='<div class="spinner"></div><p class="empty">Confirming your booking…</p>';
-  setTimeout(()=>{finalize();go(6)},1100);
+  setTimeout(async()=>{finalize();
+   if(S.pay==='miles'){const ok=await saveToAccount(BK);if(ok===false){try{const all=JSON.parse(localStorage.getItem('sov_bookings')||'{}');delete all[BK.ref];localStorage.setItem('sov_bookings',JSON.stringify(all))}catch(e){}
+     const why=/enough miles/i.test(BK.err||'')?'You do not have enough Red Star miles for this trip.':(BK.err||'We could not take the miles. Nothing was booked. Please try again.');BK=null;await loadMe();go(5);$('#rerr').textContent=why;return}}
+   go(6)},1100);
  };
 }
 
@@ -594,7 +597,7 @@ const tierOf=p=>(p.tier_miles>=60000||p.flights>=50)?'premier':(p.tier_miles>=25
 import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/+esm').then(m=>{sb=m.createClient(SB_URL,SB_KEY);loadMe()}).catch(()=>{$('#acct').style.display='none'});
 async function loadMe(){const {data:{user}}=await sb.auth.getUser();if(!user){ME=null;drawAcct();return}
  const {data:p}=await sb.from('profiles').select('*').eq('id',user.id).single();ME=p?Object.assign({email:user.email,tier:tierOf(p)},p):null;drawAcct()}
-function drawAcct(){const b=$('#acct');if(!b)return;b.textContent=ME?`${(ME.full_name||'Member').split(' ')[0]} · ${TIERN[ME.tier]} · ${ME.miles.toLocaleString('en-GB')} mi`:'Sign in · Red Star'}
+function drawAcct(){if(S.step===5&&$('#conf'))setTimeout(()=>{if(S.step===5&&$('#conf'))go(5)});const b=$('#acct');if(!b)return;b.textContent=ME?`${(ME.full_name||'Member').split(' ')[0]} · ${TIERN[ME.tier]} · ${ME.miles.toLocaleString('en-GB')} mi`:'Sign in · Red Star'}
 function signInModal(after){
  const box=$('#modbody');
  box.innerHTML=ME?`<h2 style="font-size:22px">Red Star account</h2><p class="lead" style="margin:6px 0 14px">${esc(ME.full_name||ME.email)}<br>${esc(ME.member_no)} · ${TIERN[ME.tier]}<br>${ME.miles.toLocaleString('en-GB')} award miles</p><div class="nav"><a class="btn ghost" href="${SITE}red-star-loyalty-programme/my-account/" target="_top">My Account</a><button class="btn" id="so">Sign out</button></div><p style="margin-top:10px"><a href="#" id="mc">Close</a></p>`
@@ -607,6 +610,9 @@ function signInModal(after){
 }
 $('#acct').onclick=()=>{if(sb)signInModal()};
 function milesFor(bk,tier){let m=0;bk.segs.forEach(s=>{const f=(FAM[s.cab].find(x=>x.k===s.fam)||FAM[s.cab][0]).miles;m+=km(s.o,s.d)*f});return Math.round(m*TIERB[tier||'silver'])}
+function mileCost(){const n=S.pax.filter(p=>p.t!=='INF').length;return segments().reduce((a,s)=>{const h=(s.leg.arr-s.leg.dep)/36e5;return a+(h<=3?7500:h<=6?15000:25000)+({W:5000,J:10000,F:20000}[s.cab]||0)},0)*n}
+function milesOption(){const c=mileCost(),ok=!!ME&&ME.miles>=c;if(!ok&&S.pay==='miles')S.pay='desk';
+ return `<label class="opt" style="cursor:${ok?'pointer':'default'};${ok?'':'opacity:.65'}"><input type="radio" name="pay" value="miles" ${S.pay==='miles'?'checked':''} ${ok?'':'disabled'}><div class="grow"><h4>Pay with Red Star miles</h4><p>${c.toLocaleString('en-GB')} miles for the flights. Extras are paid at check-in.</p><p>${ok?`You have ${ME.miles.toLocaleString('en-GB')} miles.`:ME?`You have ${ME.miles.toLocaleString('en-GB')} miles, which is not enough.`:'Sign in to your Red Star account to pay with miles.'}</p></div></label>`}
 async function saveToAccount(bk){
  if(!sb||!ME)return false;const tier=ME.tier,miles=milesFor(bk,tier);
  const first=bk.segs[0],lastOut=bk.segs.filter(s=>s.dir==='out').pop(),cities=[first.o].concat(bk.segs.map(s=>s.d)),multi=bk.segs.some(s=>/^m/.test(s.dir));
@@ -614,7 +620,7 @@ async function saveToAccount(bk){
  const call=()=>sb.rpc('save_flight',{p_ref:bk.ref,p_summary:summary,p_segments:bk.segs.map(s=>({o:s.o,d:s.d,cab:s.cab,no:s.no,date:new Date(s.dep+A[s.o][4]*36e5).toISOString().slice(0,10),fam:(FAM[s.cab].find(x=>x.k===s.fam)||FAM[s.cab][0]).k})),p_data:Object.assign({},bk,{pax:bk.pax.map(p=>{const {dob,nat,doc,...rest}=p;return rest})})});
  let {data:got,error}=await call();
  if(error&&/seat/i.test(error.message)){bk.segs.forEach(s=>s.seats={});bk.seatLost=true;({data:got,error}=await call());try{const all=JSON.parse(localStorage.getItem('sov_bookings')||'{}');if(all[bk.ref]){all[bk.ref].segs=bk.segs;localStorage.setItem('sov_bookings',JSON.stringify(all))}}catch(e){}}
- if(error){bk.err=error.message;return false}bk.saved=got;await loadMe();return got;
+ if(error){bk.err=error.message;return false}bk.saved=got;if(bk.pay==='miles'){bk.spent=mileCost();try{const all=JSON.parse(localStorage.getItem('sov_bookings')||'{}');if(all[bk.ref]){all[bk.ref].spent=bk.spent;localStorage.setItem('sov_bookings',JSON.stringify(all))}}catch(e){}}await loadMe();return got;
 }
 
 // ---------- confirm ----------
@@ -646,6 +652,7 @@ function passesHtml(bk){
 }
 function vConfirm(){showBooking(BK,true);earnBox()}
 async function earnBox(){const e=$('#earn');if(!e)return;
+  if(BK.pay==='miles'&&BK.saved!=null){e.innerHTML=`★ <b>${BK.spent.toLocaleString('en-GB')} Red Star miles</b> <span>were taken from your account for these flights. Extras are paid at check-in.</span> ${BK.seatLost?'<span>One of your seats was taken by someone else just now. Choose another at check-in.</span> ':''}<span>Your trip is saved in</span> <a href="${SITE}red-star-loyalty-programme/my-account/" target="_top">My Account</a>.`;return}
  if(BK.saved){e.innerHTML=`★ <b>${BK.saved.toLocaleString('en-GB')} Red Star miles</b> will be added after you check in and fly. ${BK.seatLost?'One of your seats was taken by someone else just now. Choose another at check-in. ':''}Your trip is saved in <a href="${SITE}red-star-loyalty-programme/my-account/" target="_top">My Account</a>.`;return}
  if(ME){e.textContent='Saving to your Red Star account…';const m=await saveToAccount(BK);e.innerHTML=m?`★ <b>${m.toLocaleString('en-GB')} Red Star miles</b> will be added to ${esc(ME.member_no)} after you check in and fly. Your trip is saved in <a href="${SITE}red-star-loyalty-programme/my-account/" target="_top">My Account</a>.`:esc(BK.err||'We could not save this trip to your account. Please try again from Manage booking.');return}
  const est=milesFor(BK,'silver');e.innerHTML=sb?`Earn about <b>${est.toLocaleString('en-GB')} Red Star miles</b> for this trip. <a href="#" id="sv">Sign in to save it</a> or <a href="${SITE}red-star-loyalty-programme/my-account/" target="_top">join free</a>.`:'';
@@ -655,7 +662,7 @@ function showBooking(bk,isNew){
  <div class="card noprint"><div class="grid g2">
   <div><b style="color:var(--bur)">Trip</b>${bk.segs.map(s=>`<p style="font-size:13px">${s.no} · ${s.o} → ${s.d} · ${fmtDate(s.dep)} ${localParts(s.dep,s.o).hm}</p>`).join('')}
    ${bk.hotel?`<p style="font-size:13px;margin-top:6px">🏨 ${esc(bk.hotel)} · ${bk.nights} night${bk.nights>1?'s':''}</p>`:''}${bk.car?`<p style="font-size:13px">🚗 ${esc(bk.car)} car at ${bk.dest}</p>`:''}</div>
-  <div>${bk.totals.L.map(([n,v])=>`<div style="display:flex;justify-content:space-between;font-size:13px;color:var(--mute)"><span>${n}</span><span>${v?money(v):'Free'}</span></div>`).join('')}<div style="display:flex;justify-content:space-between;font-size:17px;color:var(--bur);border-top:1px solid var(--line);margin-top:6px;padding-top:6px"><span>Total</span><b>${money(bk.totals.total)}</b></div><p style="font-size:11.5px;color:var(--mute)">${bk.pay==='miles'?'Paid with Red Star miles':'To pay at check-in'}</p></div>
+  <div>${bk.totals.L.map(([n,v])=>`<div style="display:flex;justify-content:space-between;font-size:13px;color:var(--mute)"><span>${n}</span><span>${v?money(v):'Free'}</span></div>`).join('')}<div style="display:flex;justify-content:space-between;font-size:17px;color:var(--bur);border-top:1px solid var(--line);margin-top:6px;padding-top:6px"><span>Total</span><b>${money(bk.totals.total)}</b></div><p style="font-size:11.5px;color:var(--mute)">${bk.pay==='miles'?'Flights paid with Red Star miles. Extras are paid at check-in.':'To pay at check-in'}</p></div>
  </div></div>
  <div class="nav noprint"><span style="font-size:13px;color:var(--mute)">Show your booking pass at check-in and the gate. Gates close 20 minutes before departure.</span><div style="display:flex;gap:8px"><button class="btn ghost" id="newb">New booking</button><button class="btn" id="pr">Print booking passes</button></div></div>
  <div id="printArea"><div class="passes">${passesHtml(bk)}</div></div></div>`;
