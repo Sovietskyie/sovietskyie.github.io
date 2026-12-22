@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'sha256-BvACVJxZlErJWqdxYDcUFk+vjwdY87nIL5zLETs5RQ0=' 'sha256-OGXEeZ5Z+zBpNtZjItxI6Svvjd5rJemnt1PuRv1b2JE=' 'sha256-qx1NKj8CTyM+E3kf4IHRsa2PUUZZ+rDAcJcyD25aRJU=' 'unsafe-hashes' 'sha256-GZIcz60Uwd6wT3vaYke/atSr53TehbYAPepOa3d03Vw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://qzcrxtyssqbgurqvpsxt.supabase.co https://ehthjudmsptplumafglo.supabase.co https://cdn.jsdelivr.net; frame-src 'self' https://live.echoalliances.com; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>try{if(top!==self)parent.location.origin===location.origin||(document.documentElement.style.display='none')}catch(x){document.documentElement.style.display='none'}</script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <title>Timetable · Советские</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
@@ -143,8 +143,8 @@ function dur(m){var h=Math.floor(m/60),mm=m%60;return (h?h+'h ':'')+String(mm).p
 function city(c){return CITY[c]||c}
 function days(mask){var L='MTWTFSS',o='';for(var i=0;i<7;i++){var on=mask&(1<<i);o+='<i class="'+(on?'on':'')+'" aria-hidden="true">'+L[i]+'</i>'}
  var names=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].filter(function(d,i){return mask&(1<<i)});return '<span class="days" title="'+(mask===127?'Daily':names.join(', '))+'">'+o+'</span><span class="sr">'+(mask===127?'Daily':names.join(', '))+'</span>'}
-async function getSource(){try{var r=await fetch(SB+'/rest/v1/site_meta?key=eq.timetable_url&select=value',{headers:{apikey:KEY}});if(r.ok){var j=await r.json();if(j[0]&&j[0].value)return j[0].value}}catch(e){}return TT}
-async function load(){var src=await getSource();try{var r=await fetch(src,{cache:'no-cache'});if(!r.ok)throw 0;var j=await r.json();
+async function getSource(){return TT}
+async function load(){var src=await getSource();try{var r=await fetch(src,{cache:'no-cache'});if(!r.ok)throw 0;var j=await r.json();j.rows=j.rows.map(function(r){return r.map(function(v){return typeof v==='string'?v.replace(/[<>"'&`]/g,''):v})});
  ALL=j.rows.map(function(r){return {fn:r[0].replace(/^SUPX1\s*/,'SU '),o:r[1],d:r[2],dep:r[3],arr:r[4],plus:r[5],blk:r[6],ac:r[7],days:r[8],fare:r[9]}});
  var dests=new Set();ALL.forEach(function(f){dests.add(f.o);dests.add(f.d)});
  $('#s-flights').textContent=ALL.length.toLocaleString('en-GB');$('#s-dest').textContent=dests.size;

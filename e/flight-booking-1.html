@@ -1,7 +1,7 @@
 <!DOCTYPE html><meta name="robots" content="noindex, nofollow">
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'sha256-4CF4MzPYh/IdH750broSSSZxZpdio6DTsNDzFzdTwZ4=' 'sha256-BvACVJxZlErJWqdxYDcUFk+vjwdY87nIL5zLETs5RQ0=' 'sha256-OGXEeZ5Z+zBpNtZjItxI6Svvjd5rJemnt1PuRv1b2JE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://qzcrxtyssqbgurqvpsxt.supabase.co https://ehthjudmsptplumafglo.supabase.co https://cdn.jsdelivr.net; frame-src 'self' https://live.echoalliances.com; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>try{if(top!==self)parent.location.origin===location.origin||(document.documentElement.style.display='none')}catch(x){document.documentElement.style.display='none'}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Советские · Book flights</title>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -541,7 +541,7 @@ const SB_URL='https://qzcrxtyssqbgurqvpsxt.supabase.co',SB_KEY='sb_publishable_S
 let sb=null,ME=null;
 const TIERB={silver:1,gold:1.25,premier:1.5},TIERN={silver:'Silver Star',gold:'Gold Star',premier:'Red Star Premier'};
 const tierOf=p=>(p.tier_miles>=60000||p.flights>=50)?'premier':(p.tier_miles>=25000||p.flights>=20)?'gold':'silver';
-import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm').then(m=>{sb=m.createClient(SB_URL,SB_KEY);loadMe()}).catch(()=>{$('#acct').style.display='none'});
+import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/+esm').then(m=>{sb=m.createClient(SB_URL,SB_KEY);loadMe()}).catch(()=>{$('#acct').style.display='none'});
 async function loadMe(){const {data:{user}}=await sb.auth.getUser();if(!user){ME=null;drawAcct();return}
  const {data:p}=await sb.from('profiles').select('*').eq('id',user.id).single();ME=p?Object.assign({email:user.email,tier:tierOf(p)},p):null;drawAcct()}
 function drawAcct(){const b=$('#acct');if(!b)return;b.textContent=ME?`${(ME.full_name||'Member').split(' ')[0]} · ${TIERN[ME.tier]} · ${ME.miles.toLocaleString('en-GB')} mi`:'Sign in · Red Star'}

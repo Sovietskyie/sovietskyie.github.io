@@ -26,7 +26,6 @@ s.onclick=function(){var t=a.value;a.value=b.value;b.value=t;err.hidden=true};
 a.addEventListener('change',function(){err.hidden=true});b.addEventListener('change',function(){err.hidden=true});
 form.addEventListener('submit',function(e){if(a.value===b.value){e.preventDefault();err.textContent='Choose two different airports.';err.hidden=false;b.focus()}})})();
 
-(function(){var h=location.hash;if(/(type=recovery|error_code=)/.test(h)&&location.pathname.indexOf('/red-star-loyalty-programme/my-account/')<0)location.replace('/red-star-loyalty-programme/my-account/'+h)})();
 
 (function(){var lang=null;try{lang=localStorage.getItem('sv_lang')}catch(e){}
 function set(v){try{localStorage.setItem('sv_lang',v)}catch(e){return}if(v==='ru'||lang==='ru')location.reload()}
