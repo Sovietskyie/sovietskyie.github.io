@@ -1,5 +1,5 @@
 <!DOCTYPE html><meta name="robots" content="noindex, nofollow">
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'sha256-BvACVJxZlErJWqdxYDcUFk+vjwdY87nIL5zLETs5RQ0=' 'sha256-euFyku6KP8V+9h52hKKJP/HB5CQ2IloiD6JQaWbNA5Q=' 'sha256-qOinVu8bEg/2n56yDlFXfMc/qisDcPlopu+mzf/1cHA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://hwfyvogqlvdmortlvfas.supabase.co https://ehthjudmsptplumafglo.supabase.co https://cdn.jsdelivr.net https://api.open-meteo.com; frame-src 'self' https://live.echoalliances.com; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>try{if(top!==self)parent.location.origin===location.origin||(document.documentElement.style.display='none')}catch(x){document.documentElement.style.display='none'}</script><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'sha256-BvACVJxZlErJWqdxYDcUFk+vjwdY87nIL5zLETs5RQ0=' 'sha256-T6T7BDpQsR1568OROG0/eKAG6Xf9T39EYPKwtLDBZsc=' 'sha256-qOinVu8bEg/2n56yDlFXfMc/qisDcPlopu+mzf/1cHA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://hwfyvogqlvdmortlvfas.supabase.co https://ehthjudmsptplumafglo.supabase.co https://cdn.jsdelivr.net https://api.open-meteo.com; frame-src 'self' https://live.echoalliances.com; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>try{if(top!==self)parent.location.origin===location.origin||(document.documentElement.style.display='none')}catch(x){document.documentElement.style.display='none'}</script><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Account · Советские</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -65,7 +65,7 @@ input:focus{border-color:var(--bur2)}
 .spin{width:30px;height:30px;border:3px solid var(--cream2);border-top-color:var(--bur);border-radius:50%;animation:sp .8s linear infinite;margin:60px auto}
 @keyframes sp{to{transform:rotate(360deg)}}
 .fade{animation:fd .45s ease}@keyframes fd{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-</style></head><body>
+</style><style>.hc{margin:14px 0}.hc label{display:block}.hcpic{background:#fff;border:1px solid #C3C9D3;border-radius:6px;display:inline-block;margin:6px 0}.hcpic svg{display:block;max-width:100%;height:auto}.hc input{width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border:1px solid #C3C9D3;border-radius:6px}.hcrow{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px}.hcb{background:none;border:0;padding:6px 0;color:#5B0E16;text-decoration:underline;font:inherit;font-size:13px;cursor:pointer}#hcmsg:empty{display:none}#hcmsg{color:#8B0000;margin:4px 0 0}</style></head><body>
 <div class="wrap"><div id="app"><div class="spin"></div></div></div>
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/+esm';
@@ -79,12 +79,31 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const n=v=>Number(v||0).toLocaleString('en-GB');
 const tierOf=p=>(p.tier_miles>=60000||p.flights>=50)?'premier':(p.tier_miles>=25000||p.flights>=20)?'gold':'silver';
 let mode='in';
+function humanCheck(box){
+ const u='https://hwfyvogqlvdmortlvfas.supabase.co/rest/v1/rpc/',k='sb_publishable_obDDmHoeywMkwR-VHK-TqA_leTI-_jg';let id=null,kind='image';
+ const rpc=(n,b)=>fetch(u+n,{method:'POST',headers:{apikey:k,'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.ok?r.json():Promise.reject(new Error(n)));
+ async function load(msg){id=null;box.innerHTML='<p role="status">Loading the human check…</p>';
+  let j;try{j=await rpc('new_check',{p_kind:kind})}catch(e){box.innerHTML='<p role="alert">We could not load the human check.</p><button type="button" class="hcb">Try again</button>';box.querySelector('button').onclick=()=>load();return}
+  id=j.id;const q=kind==='image'?'Type the 5 digits in the picture':'What is '+(+j.a)+' + '+(+j.b)+'?';
+  box.innerHTML='<label for="hcin">'+q+'</label>'+(kind==='image'?'<div class="hcpic" role="img" aria-label="Picture with five digits">'+j.svg+'</div>':'')+'<input id="hcin" inputmode="numeric" autocomplete="off" maxlength="8" aria-describedby="hcmsg"><div class="hcrow"><button type="button" class="hcb" data-a="new"></button><button type="button" class="hcb" data-a="swap"></button></div><p id="hcmsg" role="alert"></p>';
+  box.querySelector('[data-a=new]').textContent=kind==='image'?'New picture':'New question';
+  box.querySelector('[data-a=swap]').textContent=kind==='image'?'Cannot see it? Answer a sum instead':'Use a picture instead';
+  box.querySelector('[data-a=new]').onclick=()=>load();box.querySelector('[data-a=swap]').onclick=()=>{kind=kind==='image'?'sum':'image';load()};
+  if(msg)box.querySelector('#hcmsg').textContent=msg}
+ load();
+ return{reload:()=>load(),async verify(){const i=box.querySelector('#hcin'),m=box.querySelector('#hcmsg');if(!id||!i)return null;
+  if(!i.value.trim()){m.textContent='Please complete the human check.';i.focus();return null}
+  const cur=id;let ok=false;try{ok=await rpc('solve_check',{p_id:cur,p_answer:i.value})}catch(e){m.textContent='We could not load the human check.';return null}
+  if(ok!==true){await load('That was not right. Here is a new one.');box.querySelector('#hcin').focus();return null}
+  return cur}}}
+let hc=null;
 function authView(msg='',ok=false){
  app.innerHTML=`<div class="fade"><div style="text-align:center"><div class="brand">Советские <small>Sovietskyie</small></div><h1 style="font-size:34px;margin:8px 0 6px">My Account</h1><p class="lead" style="margin:0 auto">Your Red Star membership, miles and saved flights in one place.</p></div>
  <div class="authbox"><div class="tabs"><button data-m="in" class="${mode==='in'?'on':''}">Sign in</button><button data-m="up" class="${mode==='up'?'on':''}">Join Red Star</button></div>
  <form id="f">${mode==='up'?`<label>Full name</label><input id="nm" required autocomplete="name">`:''}
   <label>Email</label><input id="em" type="email" required autocomplete="email">
   ${mode!=='reset'?`<label>Password</label><input id="pw" type="password" minlength="8" required autocomplete="${mode==='up'?'new-password':'current-password'}">`:''}
+  ${mode==='up'?'<div class="hc"></div>':''}
   <div style="margin-top:18px"><button class="btn" style="width:100%">${mode==='in'?'Sign in':mode==='up'?'Create account · get 1,000 miles':'Send reset link'}</button></div>
  </form>
  <div class="msg ${ok?'ok':'err'}" id="msg">${esc(msg)}</div>
@@ -92,14 +111,15 @@ function authView(msg='',ok=false){
  ${mode==='up'?`<p style="font-size:12px;color:var(--mute);margin-top:14px">By joining you agree to the <a href="${SITE}information/legal/" target="_top">Red Star Loyalty terms</a>. Passwords need at least 8 characters.</p>`:''}
  </div></div>`;
  app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;authView()});
+ hc=mode==='up'?humanCheck(app.querySelector('.hc')):null;
  if($('#fg'))$('#fg').onclick=()=>{mode='reset';authView()};
  if($('#bk'))$('#bk').onclick=()=>{mode='in';authView()};
  $('#f').onsubmit=async e=>{e.preventDefault();const m=$('#msg');m.className='msg';m.textContent='Please wait…';
   const email=$('#em').value.trim();let r;
   if(mode==='in')r=await sb.auth.signInWithPassword({email,password:$('#pw').value});
-  else if(mode==='up')r=await sb.auth.signUp({email,password:$('#pw').value,options:{data:{full_name:$('#nm').value.trim()}}});
+  else if(mode==='up'){const check=await hc.verify();if(!check){m.textContent='';return}r=await sb.auth.signUp({email,password:$('#pw').value,options:{data:{full_name:$('#nm').value.trim(),check}}});}
   else r=await sb.auth.resetPasswordForEmail(email);
-  if(r.error){m.className='msg err';m.textContent=friendly(r.error.message);return}
+  if(r.error){m.className='msg err';m.textContent=friendly(r.error.message);if(hc&&mode==='up')hc.reload();return}
   if(mode==='reset'){m.className='msg ok';m.textContent='If that email has an account, a reset link is on its way.';return}
   if(mode==='up'&&!r.data.session){mode='in';authView('Account created. Check your email to confirm it, then sign in.',true);return}
   load();
