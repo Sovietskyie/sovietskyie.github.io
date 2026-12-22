@@ -1,7 +1,7 @@
 <!DOCTYPE html><meta name="robots" content="noindex, nofollow">
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'sha256-BvACVJxZlErJWqdxYDcUFk+vjwdY87nIL5zLETs5RQ0=' 'sha256-OGXEeZ5Z+zBpNtZjItxI6Svvjd5rJemnt1PuRv1b2JE=' 'sha256-X0/3tZya7ZFDQ3Crm2uEqNhLGntPrIyONtXTUe9G+G0=' 'sha256-qOinVu8bEg/2n56yDlFXfMc/qisDcPlopu+mzf/1cHA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://hwfyvogqlvdmortlvfas.supabase.co https://ehthjudmsptplumafglo.supabase.co https://cdn.jsdelivr.net https://api.open-meteo.com; frame-src 'self' https://live.echoalliances.com; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>try{if(top!==self)parent.location.origin===location.origin||(document.documentElement.style.display='none')}catch(x){document.documentElement.style.display='none'}</script>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'sha256-ATpc95vtL8CA4FU1xHeSpdsGl1fGf9uUl7bnkJ53ePY=' 'sha256-BvACVJxZlErJWqdxYDcUFk+vjwdY87nIL5zLETs5RQ0=' 'sha256-OGXEeZ5Z+zBpNtZjItxI6Svvjd5rJemnt1PuRv1b2JE=' 'sha256-qOinVu8bEg/2n56yDlFXfMc/qisDcPlopu+mzf/1cHA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://hwfyvogqlvdmortlvfas.supabase.co https://ehthjudmsptplumafglo.supabase.co https://cdn.jsdelivr.net https://api.open-meteo.com; frame-src 'self' https://live.echoalliances.com; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>try{if(top!==self)parent.location.origin===location.origin||(document.documentElement.style.display='none')}catch(x){document.documentElement.style.display='none'}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Советские · Book flights</title>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -339,13 +339,13 @@ function vSearch(){
  <div class="card">
   <div class="seg"><button data-trip="rt" class="${S.trip==='rt'?'on':''}">Return</button><button data-trip="ow" class="${S.trip==='ow'?'on':''}">One way</button><button data-trip="mc" class="${S.trip==='mc'?'on':''}">Multi-city</button></div>
   ${S.trip==='mc'?mcForm(today):`  <div class="grid" style="grid-template-columns:1fr auto 1fr;gap:10px">
-   <div><label class="f">From</label><input type="text" id="from" list="aplist" value="${esc(label(S.from))}" autocomplete="off"></div>
+   <div><label class="f" for="from">From</label><input type="text" id="from" list="aplist" value="${esc(label(S.from))}" autocomplete="off"></div>
    <button class="swap" id="swap" title="Swap">⇄</button>
-   <div><label class="f">To</label><input type="text" id="to" list="aplist" value="${esc(S.to?label(S.to):'')}" autocomplete="off"></div>
+   <div><label class="f" for="to">To</label><input type="text" id="to" list="aplist" value="${esc(S.to?label(S.to):'')}" autocomplete="off"></div>
   </div>
   <div class="grid g2" style="margin-top:12px">
-   <div><label class="f">Depart</label><input type="date" id="dep" min="${today}" value="${S.dep}"></div>
-   <div id="retw" style="${S.trip==='ow'?'opacity:.35;pointer-events:none':''}"><label class="f">Return</label><input type="date" id="ret" min="${S.dep}" value="${S.ret}"></div>
+   <div><label class="f" for="dep">Depart</label><input type="date" id="dep" min="${today}" value="${S.dep}"></div>
+   <div id="retw" style="${S.trip==='ow'?'opacity:.35;pointer-events:none':''}"><label class="f" for="ret">Return</label><input type="date" id="ret" min="${S.dep}" value="${S.ret}"></div>
   </div>
 `}
   <div class="grid g3" style="margin-top:12px">
@@ -438,7 +438,7 @@ function vPax(){
   ${p.t!=='INF'?`<div style="margin-top:10px"><label class="f">Red Star Loyalty number (optional)</label><input type="text" data-p="${i}" data-k="ff" value="${esc(p.ff)}" placeholder="e.g. RS 123 456 789"></div>`:''}
  </div>`).join('')}
  <div class="card"><b style="color:var(--bur)">Contact details</b><p style="font-size:12.5px;color:var(--mute);margin:4px 0 10px">We'll use these for your booking confirmation and any changes to your flights.</p>
-  <div class="grid g2"><div><label class="f">Email</label><input type="email" id="em" value="${esc(S.contact.email)}"></div><div><label class="f">Phone</label><input type="tel" id="ph" value="${esc(S.contact.phone)}" placeholder="+7 …"></div></div></div>
+  <div class="grid g2"><div><label class="f" for="em">Email</label><input type="email" id="em" value="${esc(S.contact.email)}"></div><div><label class="f" for="ph">Phone</label><input type="tel" id="ph" value="${esc(S.contact.phone)}" placeholder="+7 …"></div></div></div>
  <div class="err" id="perr"></div>
  <div class="nav"><button class="btn ghost" id="back">← Flights</button><button class="btn" id="next">Choose seats</button></div></div>${summary()}</div>`;
  document.querySelectorAll('[data-p]').forEach(el=>el.oninput=el.onchange=()=>{S.pax[+el.dataset.p][el.dataset.k]=el.value});
@@ -602,7 +602,7 @@ function drawAcct(){if(S.step===5&&$('#conf'))setTimeout(()=>{if(S.step===5&&$('
 function signInModal(after){
  const box=$('#modbody');
  box.innerHTML=ME?`<h2 style="font-size:22px">Red Star account</h2><p class="lead" style="margin:6px 0 14px">${esc(ME.full_name||ME.email)}<br>${esc(ME.member_no)} · ${TIERN[ME.tier]}<br>${ME.miles.toLocaleString('en-GB')} award miles</p><div class="nav"><a class="btn ghost" href="${SITE}red-star-loyalty-programme/my-account/" target="_top">My Account</a><button class="btn" id="so">Sign out</button></div><p style="margin-top:10px"><a href="#" id="mc">Close</a></p>`
- :`<h2 style="font-size:22px">Sign in to Red Star</h2><p style="font-size:13px;color:var(--mute);margin:4px 0 10px">Save this trip to your account and earn miles.</p><form id="sf"><label class="f">Email</label><input type="email" id="se" required><label class="f" style="margin-top:10px">Password</label><input type="password" id="sp" required><div class="err" id="serr2"></div><p style="font-size:13px;margin-top:14px"><b>You will not be able to reset your password. Keep it somewhere safe.</b></p><div class="nav" style="margin-top:12px"><a href="#" id="mc">Cancel</a><button class="btn">Sign in</button></div></form><p style="font-size:12.5px;color:var(--mute);margin-top:12px">No account? <a href="${SITE}red-star-loyalty-programme/my-account/" target="_top">Join Red Star free</a> and get 1,000 miles.</p>`;
+ :`<h2 style="font-size:22px">Sign in to Red Star</h2><p style="font-size:13px;color:var(--mute);margin:4px 0 10px">Save this trip to your account and earn miles.</p><form id="sf"><label class="f" for="se">Email</label><input type="email" id="se" required><label class="f" style="margin-top:10px" for="sp">Password</label><input type="password" id="sp" required><div class="err" id="serr2"></div><p style="font-size:13px;margin-top:14px"><b>You will not be able to reset your password. Keep it somewhere safe.</b></p><div class="nav" style="margin-top:12px"><a href="#" id="mc">Cancel</a><button class="btn">Sign in</button></div></form><p style="font-size:12.5px;color:var(--mute);margin-top:12px">No account? <a href="${SITE}red-star-loyalty-programme/my-account/" target="_top">Join Red Star free</a> and get 1,000 miles.</p>`;
  $('#mod').classList.add('open');$('#mc').onclick=e=>{e.preventDefault();$('#mod').classList.remove('open')};
  if($('#so'))$('#so').onclick=async()=>{await sb.auth.signOut();ME=null;drawAcct();$('#mod').classList.remove('open')};
  if($('#sf'))$('#sf').onsubmit=async e=>{e.preventDefault();$('#serr2').textContent='Signing in…';const r=await sb.auth.signInWithPassword({email:$('#se').value.trim(),password:$('#sp').value});
@@ -675,7 +675,7 @@ function showBooking(bk,isNew){
 function vManage(){
  $('#steps').style.display='none';
  $('#view').innerHTML=`<div class="view manage"><h2>Manage your booking</h2><p class="lead">Find your booking to view or print your booking passes.</p>
- <div class="card"><div class="grid"><div><label class="f">Booking reference</label><input type="text" id="mref" maxlength="6" style="text-transform:none;letter-spacing:0"></div><div><label class="f">Surname</label><input type="text" id="mlast"></div></div>
+ <div class="card"><div class="grid"><div><label class="f" for="mref">Booking reference</label><input type="text" id="mref" maxlength="6" style="text-transform:none;letter-spacing:0"></div><div><label class="f" for="mlast">Surname</label><input type="text" id="mlast"></div></div>
  <div class="err" id="merr"></div><div class="nav"><span></span><button class="btn" id="find">Find booking</button></div></div>
  <p style="font-size:12px;color:var(--mute)">Bookings are saved on the device they were made on.</p></div>`;
  $('#find').onclick=()=>{let all={};try{all=JSON.parse(localStorage.getItem('sov_bookings')||'{}')}catch(e){}
