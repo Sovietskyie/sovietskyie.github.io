@@ -1,7 +1,7 @@
 <!DOCTYPE html><meta name="robots" content="noindex, nofollow">
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'sha256-BnHU6vsKLdi8jVSJrI1trIcJqVc3XQWiiWCvNZwtdwE=' 'sha256-BvACVJxZlErJWqdxYDcUFk+vjwdY87nIL5zLETs5RQ0=' 'sha256-OGXEeZ5Z+zBpNtZjItxI6Svvjd5rJemnt1PuRv1b2JE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://hwfyvogqlvdmortlvfas.supabase.co https://ehthjudmsptplumafglo.supabase.co https://cdn.jsdelivr.net; frame-src 'self' https://live.echoalliances.com; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>try{if(top!==self)parent.location.origin===location.origin||(document.documentElement.style.display='none')}catch(x){document.documentElement.style.display='none'}</script>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'sha256-06RIFOD9tWwtgS9ulifp5d1EKT6tLquWj+bs1tn+Maw=' 'sha256-BvACVJxZlErJWqdxYDcUFk+vjwdY87nIL5zLETs5RQ0=' 'sha256-OGXEeZ5Z+zBpNtZjItxI6Svvjd5rJemnt1PuRv1b2JE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://hwfyvogqlvdmortlvfas.supabase.co https://ehthjudmsptplumafglo.supabase.co https://cdn.jsdelivr.net; frame-src 'self' https://live.echoalliances.com; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>try{if(top!==self)parent.location.origin===location.origin||(document.documentElement.style.display='none')}catch(x){document.documentElement.style.display='none'}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Советские · Book flights</title>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -561,8 +561,8 @@ async function saveToAccount(bk){
  if(!sb||!ME)return false;const tier=ME.tier,miles=milesFor(bk,tier);
  const first=bk.segs[0],lastOut=bk.segs.filter(s=>s.dir==='out').pop();
  const summary={route:`${cityOf(first.o)} → ${cityOf(lastOut.d)}${bk.segs.some(s=>s.dir==='ret')?' (return)':''}`,date:fmtDate(first.dep,{day:'numeric',month:'short',year:'numeric'}),cabin:(FAM[first.cab].find(x=>x.k===first.fam)||FAM[first.cab][0]).n,pax:bk.pax.length,total:Math.round(bk.totals.total)};
- const {error}=await sb.from('bookings').insert({user_id:ME.id,ref:bk.ref,summary,miles,segments:bk.segs.length});
- if(error)return false;bk.saved=miles;await loadMe();return miles;
+ const {data:got,error}=await sb.rpc('save_flight',{p_ref:bk.ref,p_summary:summary,p_segments:bk.segs.map(s=>({o:s.o,d:s.d,cab:s.cab,fam:(FAM[s.cab].find(x=>x.k===s.fam)||FAM[s.cab][0]).k}))});
+ if(error)return false;bk.saved=got;await loadMe();return got;
 }
 
 // ---------- confirm ----------
