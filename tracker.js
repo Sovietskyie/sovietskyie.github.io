@@ -124,7 +124,7 @@ const anyCancelled=()=>tripKeys().map(k=>{const l=legInfo(k);return [l.o,l.d,l.d
 
 const HR=36e5,q=new URLSearchParams(location.search),R2=Math.PI/180;
 const map=L.map('map',{worldCopyJump:true,minZoom:2}).setView([55,50],3);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap contributors &copy; CARTO',maxZoom:10}).addTo(map);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors',maxZoom:10}).addTo(map);
 const layer=L.layerGroup().addTo(map),path=L.layerGroup().addTo(map);
 let sel=null,now=Date.now(),list=[],marks={};
 const vec=c=>{const a=A[c][2]*R2,o=A[c][3]*R2;return[Math.cos(a)*Math.cos(o),Math.cos(a)*Math.sin(o),Math.sin(a)]};
