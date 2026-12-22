@@ -1,7 +1,7 @@
 <!DOCTYPE html><meta name="robots" content="noindex, nofollow">
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'sha256-ATpc95vtL8CA4FU1xHeSpdsGl1fGf9uUl7bnkJ53ePY=' 'sha256-BvACVJxZlErJWqdxYDcUFk+vjwdY87nIL5zLETs5RQ0=' 'sha256-OGXEeZ5Z+zBpNtZjItxI6Svvjd5rJemnt1PuRv1b2JE=' 'sha256-qOinVu8bEg/2n56yDlFXfMc/qisDcPlopu+mzf/1cHA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://hwfyvogqlvdmortlvfas.supabase.co https://ehthjudmsptplumafglo.supabase.co https://cdn.jsdelivr.net https://api.open-meteo.com; frame-src 'self' https://live.echoalliances.com; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>try{if(top!==self)parent.location.origin===location.origin||(document.documentElement.style.display='none')}catch(x){document.documentElement.style.display='none'}</script>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'sha256-2BGZ9uw2+vk7nMiEBL6wtVn3hiKLBHdMuD6V7Clj/fI=' 'sha256-BvACVJxZlErJWqdxYDcUFk+vjwdY87nIL5zLETs5RQ0=' 'sha256-OGXEeZ5Z+zBpNtZjItxI6Svvjd5rJemnt1PuRv1b2JE=' 'sha256-qOinVu8bEg/2n56yDlFXfMc/qisDcPlopu+mzf/1cHA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://hwfyvogqlvdmortlvfas.supabase.co https://ehthjudmsptplumafglo.supabase.co https://cdn.jsdelivr.net https://api.open-meteo.com; frame-src 'self' https://live.echoalliances.com; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>try{if(top!==self)parent.location.origin===location.origin||(document.documentElement.style.display='none')}catch(x){document.documentElement.style.display='none'}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Советские · Book flights</title>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -425,6 +425,7 @@ function vPax(){
  const nats=['Russia','Belarus','Kazakhstan','Uzbekistan','Armenia','Azerbaijan','Georgia','Kyrgyzstan','Tajikistan','Turkmenistan','China','Mongolia','Türkiye','India','United Kingdom','Germany','France','United States','Other'];
  $('#view').innerHTML=`<div class="view two"><div><h2>Who's travelling?</h2><p class="lead">Enter names exactly as they appear on each passport.</p>
  ${S.pax.map((p,i)=>`<div class="card"><div style="display:flex;justify-content:space-between;margin-bottom:10px"><b style="color:var(--bur)">Passenger ${i+1}</b><span style="font-size:12px;color:var(--mute);letter-spacing:0;text-transform:none">${{ADT:'Adult',CHD:'Child',INF:'Infant'}[p.t]}</span></div>
+  ${ME&&SAVED.some(s=>fits(p,s))?`<div style="margin-bottom:10px"><label class="f" for="sp${i}">Use a saved passenger</label><select id="sp${i}" data-sp="${i}"><option value="">Choose a name</option>${SAVED.map((s,n)=>fits(p,s)?`<option value="${n}">${esc(s.first_name+' '+s.last_name)}</option>`:'').join('')}</select></div>`:''}
   <div class="grid" style="grid-template-columns:110px 1fr 1fr;gap:10px">
    <div><label class="f">Title</label><select data-p="${i}" data-k="title">${(p.t==='ADT'?['Mr','Mrs','Ms','Dr']:['Mstr','Miss']).map(t=>`<option ${p.title===t?'selected':''}>${t}</option>`).join('')}</select></div>
    <div><label class="f">First name</label><input type="text" data-p="${i}" data-k="first" value="${esc(p.first)}"></div>
@@ -436,11 +437,14 @@ function vPax(){
    <div><label class="f">Passport / ID no.</label><input type="text" data-p="${i}" data-k="doc" value="${esc(p.doc)}"></div>
   </div>
   ${p.t!=='INF'?`<div style="margin-top:10px"><label class="f">Red Star Loyalty number (optional)</label><input type="text" data-p="${i}" data-k="ff" value="${esc(p.ff)}" placeholder="e.g. RS 123 456 789"></div>`:''}
+  ${ME?`<label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-size:13px"><input type="checkbox" data-keep="${i}" ${KEEP.has(i)?'checked':''} style="width:auto"> <span>Save these details to my account. Passport numbers are not saved.</span></label>`:''}
  </div>`).join('')}
  <div class="card"><b style="color:var(--bur)">Contact details</b><p style="font-size:12.5px;color:var(--mute);margin:4px 0 10px">We'll use these for your booking confirmation and any changes to your flights.</p>
   <div class="grid g2"><div><label class="f" for="em">Email</label><input type="email" id="em" value="${esc(S.contact.email)}"></div><div><label class="f" for="ph">Phone</label><input type="tel" id="ph" value="${esc(S.contact.phone)}" placeholder="+7 …"></div></div></div>
  <div class="err" id="perr"></div>
  <div class="nav"><button class="btn ghost" id="back">← Flights</button><button class="btn" id="next">Choose seats</button></div></div>${summary()}</div>`;
+ document.querySelectorAll('[data-keep]').forEach(el=>el.onchange=()=>{el.checked?KEEP.add(+el.dataset.keep):KEEP.delete(+el.dataset.keep)});
+ document.querySelectorAll('[data-sp]').forEach(el=>el.onchange=()=>{const s=SAVED[el.value];if(!s)return;Object.assign(S.pax[+el.dataset.sp],{title:s.title,first:s.first_name,last:s.last_name,dob:s.dob,nat:s.nat||'Russia'});vPax()});
  document.querySelectorAll('[data-p]').forEach(el=>el.oninput=el.onchange=()=>{S.pax[+el.dataset.p][el.dataset.k]=el.value});
  $('#em').oninput=e=>S.contact.email=e.target.value;$('#ph').oninput=e=>S.contact.phone=e.target.value;
  $('#back').onclick=()=>{if(S.trip==='rt')S.sel.ret=null;else S.sel={out:null,ret:null};go(1)};
@@ -451,6 +455,8 @@ function vPax(){
    if(p.t==='CHD'&&(age<2||age>=12))return $('#perr').textContent=`Passenger ${i+1} must be aged 2–11 on the travel date to travel as a child.`;
    if(p.t==='INF'&&(age<0||age>=2))return $('#perr').textContent=`Passenger ${i+1} must be under 2 on the travel date to travel as an infant.`}
   if(!/^\S+@\S+\.\S+$/.test(S.contact.email))return $('#perr').textContent='Please enter a valid email address.';
+  const rows=ME?S.pax.filter((p,i)=>KEEP.has(i)).map(p=>({title:p.title,first_name:p.first.trim(),last_name:p.last.trim(),dob:p.dob,nat:p.nat})):[];
+  if(rows.length)sb.from('saved_passengers').upsert(rows,{onConflict:'user_id,first_name,last_name,dob'}).then(r=>{if(r&&r.error)alertMsg('We could not save the passenger details. You can save up to 9 people.');else loadSaved()});
   go(3)};
 }
 
@@ -592,12 +598,14 @@ function vReview(){
 
 // ---------- Red Star account (Supabase) ----------
 const SB_URL='https://hwfyvogqlvdmortlvfas.supabase.co',SB_KEY='sb_publishable_obDDmHoeywMkwR-VHK-TqA_leTI-_jg';
-let sb=null,ME=null;
+let sb=null,ME=null,SAVED=[];const KEEP=new Set();
 const TIERB={silver:1,gold:1.25,premier:1.5},TIERN={silver:'Silver Star',gold:'Gold Star',premier:'Red Star Premier'};
 const tierOf=p=>(p.tier_miles>=60000||p.flights>=50)?'premier':(p.tier_miles>=25000||p.flights>=20)?'gold':'silver';
 import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/+esm').then(m=>{sb=m.createClient(SB_URL,SB_KEY);loadMe()}).catch(()=>{$('#acct').style.display='none'});
 async function loadMe(){const {data:{user}}=await sb.auth.getUser();if(!user){ME=null;drawAcct();return}
- const {data:p}=await sb.from('profiles').select('*').eq('id',user.id).single();ME=p?Object.assign({email:user.email,tier:tierOf(p)},p):null;drawAcct()}
+ const {data:p}=await sb.from('profiles').select('*').eq('id',user.id).single();ME=p?Object.assign({email:user.email,tier:tierOf(p)},p):null;drawAcct();await loadSaved()}
+async function loadSaved(){try{const {data}=await sb.from('saved_passengers').select('title,first_name,last_name,dob,nat').order('first_name');SAVED=Array.isArray(data)?data:[];if(SAVED.length&&$('#perr'))vPax()}catch(e){}}
+const fits=(p,s)=>(p.t==='ADT')===!['Mstr','Miss'].includes(s.title);
 function drawAcct(){if(S.step===5&&$('#conf'))setTimeout(()=>{if(S.step===5&&$('#conf'))go(5)});const b=$('#acct');if(!b)return;b.textContent=ME?`${(ME.full_name||'Member').split(' ')[0]} · ${TIERN[ME.tier]} · ${ME.miles.toLocaleString('en-GB')} mi`:'Sign in · Red Star'}
 function signInModal(after){
  const box=$('#modbody');
