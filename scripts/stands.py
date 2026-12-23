@@ -66,7 +66,11 @@ def main():
         result = json.load(open('data/stands.json', encoding='utf-8'))
     except (OSError, ValueError):
         result = {}
-    for code, (lat, lon) in airports().items():
+    start = time.time()
+    # airports we have nothing for go first; stop in time to save what was fetched
+    for code, (lat, lon) in sorted(airports().items(), key=lambda kv: kv[0] in result):
+        if time.time() - start > 35 * 60:
+            break
         elements = query(lat, lon)
         if elements is None:
             continue  # keep what we had
