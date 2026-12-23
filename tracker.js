@@ -149,17 +149,10 @@ const served=Object.keys(A).filter(c=>(nbrs[c]||[]).length);
 const here=(f,s)=>s.k==='done'?f.d:f.o;
 function bearing(a,b){return Math.atan2((b[1]-a[1])*Math.cos(a[0]*R2),b[0]-a[0])/R2}
 function spare(c){const out=[];for(let i=0;i<60;i++)out.push({p:[A[c][2]+.0012*(Math.floor(i/12)-2),A[c][3]+.0011*(i%12-6)/Math.cos(A[c][2]*R2)],h:0,n:'',kind:'approx'});return out}
-function parse(j,c){const all=[];(j.elements||[]).forEach(e=>{const t=e.tags||{},g=e.geometry;let p,h=h32(c+e.id)%360;
-  if(g&&g.length>1){const z=g[g.length-1],y=g[g.length-2];if(t.aeroway==='parking_position'){p=[z.lat,z.lon];h=bearing([y.lat,y.lon],p)}else p=[g.reduce((x,q)=>x+q.lat,0)/g.length,g.reduce((x,q)=>x+q.lon,0)/g.length]}
-  else if(e.lat!=null)p=[e.lat,e.lon];else return;
-  all.push({p,h,n:t.ref||t.name||'',kind:t.aeroway})});
- const rank={parking_position:0,gate:1,hangar:2};all.sort((a,b)=>rank[a.kind]-rank[b.kind]);
- const out=[];all.forEach(x=>{if(!out.some(y=>Math.abs(y.p[0]-x.p[0])<.0004&&Math.abs(y.p[1]-x.p[1])<.0006))out.push(x)});return out}
+let ALL_;
 function loadStands(c){if(STANDS[c])return STANDS[c].job;const box=STANDS[c]={list:null,job:null};
- box.job=(async()=>{try{const k='sv_stands_'+c;let list=JSON.parse(sessionStorage.getItem(k)||'null');
-   if(!list){const q_=`[out:json][timeout:20];(nwr["aeroway"~"^(parking_position|gate|hangar)$"](around:4500,${A[c][2]},${A[c][3]}););out tags geom;`;
-    const r=await fetch('https://overpass-api.de/api/interpreter',{method:'POST',body:new URLSearchParams({data:q_}),signal:AbortSignal.timeout(20000)});if(!r.ok)throw 0;list=parse(await r.json(),c);try{sessionStorage.setItem(k,JSON.stringify(list))}catch(e){}}
-   box.list=list.length?list:spare(c)}catch(e){box.list=spare(c);setTimeout(()=>{delete STANDS[c]},60000)}})();return box.job}
+ box.job=(async()=>{if(!ALL_)ALL_=fetch('/data/stands.json').then(r=>r.ok?r.json():{}).catch(()=>({}));
+   const rows=(await ALL_)[c];box.list=rows&&rows.length?rows.map(x=>({p:[x[0],x[1]],h:x[2],n:x[3],kind:x[4]?'hangar':'gate'})):spare(c)})();return box.job}
 function standOf(f,s){const c=here(f,s),box=STANDS[c];if(!box||!box.list)return null;
  const at=list.filter(x=>{const t=state(x);return(t.k==='ground'||t.k==='done')&&here(x,t)===c}).sort((a,b)=>key(a)<key(b)?-1:1),used=new Set();
  const gates=box.list.filter(x=>x.kind!=='hangar'),n=gates.length||box.list.length,from=gates.length?gates:box.list;
@@ -190,7 +183,7 @@ function detail(){const box=$('#tinfo');path.clearLayers();if(!sel){box.hidden=t
  <dl><div><dt>Departure</dt><dd>${localParts(s.dep,f.o).hm}</dd></div><div><dt>Arrival</dt><dd>${localParts(s.arr,f.d).hm}</dd></div><div><dt>Altitude</dt><dd>${alt.toLocaleString('en-GB')} m</dd></div><div><dt>Speed</dt><dd>${spd} km/h</dd></div>${!air&&s.k!=='cx'&&standOf(f,s)&&standOf(f,s).n?`<div><dt>Stand</dt><dd>${esc(standOf(f,s).n)}</dd></div>`:''}</dl>
  <h3>Past flights</h3>${history(f)}`;
  $('#tclose').onclick=()=>{sel=null;draw()}}
-async function pick(f){if(!f)return;sel=f;const s=state(f);if(s.k==='air')map.panTo(place(f,s));else if(s.k!=='cx'){await loadStands(here(f,s));if(sel!==f)return;map.setView(place(f,s),16)}draw()}
+async function pick(f){if(!f)return;sel=f;const s=state(f);if(s.k==='air')map.panTo(place(f,s));else if(s.k!=='cx'){await loadStands(here(f,s));if(!sel||key(sel)!==key(f))return;map.setView(place(f,s),16)}draw()}
 async function refresh(){await READY;list=gather();await loadWeather([...new Set(list.flatMap(f=>[f.o,f.d]))]).catch(()=>{});list=gather();if(sel)sel=list.find(f=>key(f)===key(sel))||sel;draw()}
 $('#tfind').oninput=draw;$('#tshow').onchange=draw;map.on('moveend',moved);airports();
 (async()=>{await refresh();const w=(q.get('flight')||'').replace(/\s+/g,'').toUpperCase();if(w){let m=list.filter(f=>f.no.replace(' ','')===w);if(!m.length){const today=Math.floor(Date.now()/DAYMS)*DAYMS;Object.keys(A).forEach(o=>(nbrs[o]||[]).forEach(d=>{for(let k=-1;k<8;k++)legFlights(o,d,today+k*DAYMS).forEach(f=>{if(f.no.replace(' ','')===w)m.push(f)})}));m.sort((a,b)=>(a.arr<Date.now())-(b.arr<Date.now())||a.dep-b.dep);if(m.length){list.push(m[0]);m=[m[0]]}}pick(m.find(f=>state(f).k==='air')||m[0])}setInterval(refresh,15000)})();
