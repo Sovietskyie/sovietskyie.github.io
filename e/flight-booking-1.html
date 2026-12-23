@@ -1,7 +1,7 @@
 <!DOCTYPE html><meta name="robots" content="noindex, nofollow">
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'sha256-8KQSfT7JbkVR16zXvowBoAJbpr3wRmou33gt9sANEEw=' 'sha256-BvACVJxZlErJWqdxYDcUFk+vjwdY87nIL5zLETs5RQ0=' 'sha256-OGXEeZ5Z+zBpNtZjItxI6Svvjd5rJemnt1PuRv1b2JE=' 'sha256-qOinVu8bEg/2n56yDlFXfMc/qisDcPlopu+mzf/1cHA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://hwfyvogqlvdmortlvfas.supabase.co https://ehthjudmsptplumafglo.supabase.co https://cdn.jsdelivr.net https://api.open-meteo.com; frame-src 'self' https://live.echoalliances.com; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>try{if(top!==self)parent.location.origin===location.origin||(document.documentElement.style.display='none')}catch(x){document.documentElement.style.display='none'}</script>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'sha256-0QQlV2XUyldEl97w69tUCO8linrMVoPPFsfY2yG6lD8=' 'sha256-BvACVJxZlErJWqdxYDcUFk+vjwdY87nIL5zLETs5RQ0=' 'sha256-OGXEeZ5Z+zBpNtZjItxI6Svvjd5rJemnt1PuRv1b2JE=' 'sha256-qOinVu8bEg/2n56yDlFXfMc/qisDcPlopu+mzf/1cHA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://hwfyvogqlvdmortlvfas.supabase.co https://ehthjudmsptplumafglo.supabase.co https://cdn.jsdelivr.net https://api.open-meteo.com; frame-src 'self' https://live.echoalliances.com; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>try{if(top!==self)parent.location.origin===location.origin||(document.documentElement.style.display='none')}catch(x){document.documentElement.style.display='none'}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Советские · Book flights</title>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -171,7 +171,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--bur);width:17px;height
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<style>@media(max-width:480px){.tabs{flex-wrap:wrap}}</style><style>.mcrow{border-bottom:1px solid #e3ded6;padding-bottom:10px;margin-bottom:10px}.mch{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.mcx{background:none;border:0;text-decoration:underline;cursor:pointer;font:inherit;color:#5B0E16}@media(max-width:640px){.mcrow .grid{grid-template-columns:1fr!important}}</style></head>
+<style>@media(max-width:480px){.tabs{flex-wrap:wrap}}</style><style>.mcrow{border-bottom:1px solid #e3ded6;padding-bottom:10px;margin-bottom:10px}.mch{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.mcx{background:none;border:0;text-decoration:underline;cursor:pointer;font:inherit;color:#5B0E16}@media(max-width:640px){.mcrow .grid{grid-template-columns:1fr!important}}</style><style>.nowseg{background:#5B0E16;color:#fff;border-radius:12px;padding:10px 16px;font-size:17px;animation:nowseg .6s ease-out}.nowseg b{margin-right:10px}@keyframes nowseg{from{opacity:0;translate:0 12px}}</style></head>
 <body>
 <div class="app">
  <div class="top noprint">
@@ -491,7 +491,7 @@ function drawSeats(){
     return `<button class="${cls}" data-s="${id}" data-x="${ex?1:0}" ${tk||off?'disabled':''} title="${id}${ex?' · exit row':''}">${whose!==undefined?(+whose+1):l}</button>`}).join('')}<span class="rn">${r}</span></div>`;
   }
  });
- $('#view').innerHTML=`<div class="view two"><div><h2>Choose your seats</h2><p class="lead">${CAB[seg.cab].n} cabin · ${ac.name}. ${seg.cab==='Y'&&seg.fam==='std'?'Standard seats are free; exit rows are $25.':'Seat selection is included in your fare.'}</p>
+ $('#view').innerHTML=`<div class="view two"><div><h2>Choose your seats</h2>${segs.length>1?`<p class="nowseg"><b>Flight ${curSeg+1} of ${segs.length}</b> <span>${esc(A[seg.leg.o][0])}</span> → <span>${esc(A[seg.leg.d][0])}</span></p>`:''}<p class="lead">${CAB[seg.cab].n} cabin · ${ac.name}. ${seg.cab==='Y'&&seg.fam==='std'?'Standard seats are free; exit rows are $25.':'Seat selection is included in your fare.'}</p>
  <div class="legs">${segs.map((s,i)=>`<button class="pchip ${i===curSeg?'on':''}" data-seg="${i}">${s.leg.o} → ${s.leg.d} · ${s.leg.no}</button>`).join('')}</div>
  <div class="paxsel">${seatPax().map(i=>`<button class="pchip ${i===curPax?'on':''}" data-px="${i}">${esc(S.pax[i].first||'Passenger')} ${esc(S.pax[i].last)} · ${mine[i]||'no seat'}</button>`).join('')}</div>
  <div class="plane">${rows}</div>
@@ -503,10 +503,12 @@ function drawSeats(){
   if(b.dataset.x==='1'&&S.pax[curPax].t==='CHD')return alertMsg('Children cannot sit in an exit row.');
   const who=Object.keys(mine).find(k=>mine[k]===id);if(who!==undefined&&+who!==curPax)return;
   if(mine[curPax]===id)delete mine[curPax];else mine[curPax]=id;
-  const sp=seatPax(),nx=sp[sp.indexOf(curPax)+1];if(mine[curPax]&&nx!==undefined&&!mine[nx])curPax=nx;drawSeats()});
+  const sp=seatPax(),nx=sp[sp.indexOf(curPax)+1];if(mine[curPax]&&nx!==undefined&&!mine[nx])curPax=nx;
+  const nxt=segs[curSeg+1];if(mine[curPax]&&sp.every(i=>mine[i])&&nxt&&!sp.every(i=>(S.seats[nxt.key]||{})[i])){curSeg++;curPax=seatPax()[0];drawSeats();seatTop();return}drawSeats()});
  $('#back').onclick=()=>{if(curSeg>0){curSeg--;drawSeats()}else go(2)};
- $('#next').onclick=()=>{if(curSeg<segs.length-1){curSeg++;curPax=seatPax()[0];drawSeats()}else go(4)};
+ $('#next').onclick=()=>{if(curSeg<segs.length-1){curSeg++;curPax=seatPax()[0];drawSeats();seatTop()}else go(4)};
 }
+function seatTop(){const el=$('#view');let y=el.getBoundingClientRect().top;try{if(frameElement){parent.scrollTo({top:parent.scrollY+frameElement.getBoundingClientRect().top+y-90,behavior:'smooth'});return}}catch(e){}scrollTo({top:scrollY+y-90,behavior:'smooth'})}
 function alertMsg(t){const n=document.createElement('div');n.className='note';n.style.cssText='position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:9;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.12)';n.textContent=t;document.body.appendChild(n);setTimeout(()=>n.remove(),2600)}
 function seatCost(){let t=0;segments().forEach(seg=>{const m=S.seats[seg.key]||{};Object.values(m).forEach(id=>{const row=parseInt(id);t+=seatFee(seg,AC[seg.leg.ac].exits.includes(row))})});return t}
 

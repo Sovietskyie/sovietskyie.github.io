@@ -139,3 +139,14 @@ details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointe
 .cityph{margin:14px 0 4px}.cityph img{display:block;width:100%;aspect-ratio:21/9;object-fit:cover;border-radius:10px}.cityph figcaption{font-size:12px;color:var(--mute);margin-top:4px}
 
 .dest.rot img{width:100%;aspect-ratio:1;object-fit:cover}
+
+header.bar,header{backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);background:rgba(255,255,255,.86)}
+.btn,.search button[type=submit],#nav a.signin{border-radius:999px}
+.card,.panel,figure.cityph img,section.cab img{border-radius:18px}
+.card{border-color:transparent;box-shadow:0 1px 3px rgba(42,26,26,.08),0 8px 28px rgba(42,26,26,.07)}
+input,select,textarea,.search select,.search input{border-radius:12px!important}
+.panel{box-shadow:0 8px 28px rgba(42,26,26,.07);border-color:transparent}
+.band{min-height:300px}
+h1,h2{letter-spacing:-.015em}h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+.homehero h1,.homehero p,.band h1,.band p{animation-duration:.3s}.homehero p,.band p{animation-delay:.05s}.lift .search{animation-duration:.3s;animation-delay:.05s}
+footer{content-visibility:auto;contain-intrinsic-size:auto 520px}
