@@ -1,7 +1,7 @@
 <!DOCTYPE html><meta name="robots" content="noindex, nofollow">
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'sha256-7Z66QRUX0STEtWHHZYohLZPoT+MBDgSG5Y6xX52vCbQ=' 'sha256-BvACVJxZlErJWqdxYDcUFk+vjwdY87nIL5zLETs5RQ0=' 'sha256-OGXEeZ5Z+zBpNtZjItxI6Svvjd5rJemnt1PuRv1b2JE=' 'sha256-qOinVu8bEg/2n56yDlFXfMc/qisDcPlopu+mzf/1cHA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://hwfyvogqlvdmortlvfas.supabase.co https://ehthjudmsptplumafglo.supabase.co https://cdn.jsdelivr.net https://api.open-meteo.com; frame-src 'self' https://live.echoalliances.com; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>try{if(top!==self)parent.location.origin===location.origin||(document.documentElement.style.display='none')}catch(x){document.documentElement.style.display='none'}</script>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'sha256-8KQSfT7JbkVR16zXvowBoAJbpr3wRmou33gt9sANEEw=' 'sha256-BvACVJxZlErJWqdxYDcUFk+vjwdY87nIL5zLETs5RQ0=' 'sha256-OGXEeZ5Z+zBpNtZjItxI6Svvjd5rJemnt1PuRv1b2JE=' 'sha256-qOinVu8bEg/2n56yDlFXfMc/qisDcPlopu+mzf/1cHA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://hwfyvogqlvdmortlvfas.supabase.co https://ehthjudmsptplumafglo.supabase.co https://cdn.jsdelivr.net https://api.open-meteo.com; frame-src 'self' https://live.echoalliances.com; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>try{if(top!==self)parent.location.origin===location.origin||(document.documentElement.style.display='none')}catch(x){document.documentElement.style.display='none'}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Советские · Book flights</title>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -277,13 +277,14 @@ function journeys(o,d,dayMs){
  return [...direct,...con].sort((a,b)=>a.dep-b.dep);
 }
 
-let SCHED=null,CLOSURES=[];const WX={};
+let SCHED=null,CLOSURES=[],LIMITS=[];const WX={};
 function legFlights(o,d,dayMs){if(!SCHED)return synthFlights(o,d,dayMs);
  const bit=1<<((new Date(dayMs).getUTCDay()+6)%7);
  return (SCHED[o+d]||[]).filter(r=>r.days&bit).map(r=>{const dep=dayMs+r.dep*6e4-A[o][4]*36e5;return{o,d,dep,arr:dep+r.blk*6e4,block:r.blk,ac:r.ac,no:r.no,base:r.fare*(0.88+rnd(r.no+dayMs)*0.42),km:km(o,d)}}).sort((a,b)=>a.dep-b.dep)}
 async function loadData(){const get=async p=>{try{const r=await fetch('/'+p,{cache:'no-cache'});return r.ok?await r.json():null}catch(e){return null}};
  const [s,x,y]=await Promise.all([get('data/schedule.json'),get('data/disruptions.json'),get('data/auto-closures.json')]);
  CLOSURES=[x,y].flatMap(f=>f&&Array.isArray(f.closures)?f.closures:[]);
+ LIMITS=y&&Array.isArray(y.restrictions)?y.restrictions:[];
  try{const r=await fetch('https://hwfyvogqlvdmortlvfas.supabase.co/rest/v1/closures?select=airport,from_at,to_at,reason&to_at=gt.'+new Date().toISOString(),{headers:{apikey:'sb_publishable_obDDmHoeywMkwR-VHK-TqA_leTI-_jg'}});if(r.ok)CLOSURES=CLOSURES.concat((await r.json()).map(c=>({airport:c.airport,from:c.from_at,to:c.to_at,reason:c.reason||'Airport closed'})))}catch(e){}
  if(!s||!Array.isArray(s.rows)||!s.rows.length)return;
  Object.keys(nbrs).forEach(k=>delete nbrs[k]);
@@ -304,6 +305,7 @@ function weatherAt(c,ms){const w=WX[c];if(!w||ms>Date.now()+72*36e5)return null;
 // a closure listed in data/disruptions.json wins over the forecast
 function disruption(f){for(const c of CLOSURES){const from=Date.parse(c.from),to=Date.parse(c.to);
   for(const [code,at] of [[f.o,f.dep],[f.d,f.arr]])if(c.airport===code&&at>=from&&at<to)return{cancel:true,why:c.reason||'Airport closed',at:code}}
+ for(const c of LIMITS){const from=Date.parse(c.from),to=Date.parse(c.to);for(const [code,at] of [[f.o,f.dep],[f.d,f.arr]])if(c.airport===code&&at>=from&&at<to)return{late:60,why:'Airport restrictions',at:code}}
  const a=weatherAt(f.o,f.dep),b=weatherAt(f.d,f.arr),pick=a&&a.cancel?[a,f.o]:b&&b.cancel?[b,f.d]:a?[a,f.o]:b?[b,f.d]:null;
  return pick?Object.assign({at:pick[1]},pick[0]):null}
 const bookable=f=>{const x=disruption(f);return !(x&&x.cancel)};
@@ -590,7 +592,9 @@ function vReview(){
   if(!S.agree)return $('#rerr').textContent='Please accept the Terms and Conditions to continue.';
   if(S.pay==='miles'&&(!ME||ME.miles<mileCost()))return $('#rerr').textContent='You do not have enough Red Star miles for this trip.';
   $('#view').innerHTML='<div class="spinner"></div><p class="empty">Confirming your booking…</p>';
-  setTimeout(async()=>{finalize();
+  setTimeout(async()=>{await loadData();
+   if(segments().some(s=>!bookable(s.leg))){go(5);$('#rerr').textContent='An airport on this trip is closed at the time of your flight. Go back and choose another flight.';return}
+   finalize();
    if(S.pay==='miles'){const ok=await saveToAccount(BK);if(ok===false){try{const all=JSON.parse(localStorage.getItem('sov_bookings')||'{}');delete all[BK.ref];localStorage.setItem('sov_bookings',JSON.stringify(all))}catch(e){}
      const why=/enough miles/i.test(BK.err||'')?'You do not have enough Red Star miles for this trip.':(BK.err||'We could not take the miles. Nothing was booked. Please try again.');BK=null;await loadMe();go(5);$('#rerr').textContent=why;return}}
    go(6)},1100);

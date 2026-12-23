@@ -92,13 +92,14 @@ function journeys(o,d,dayMs){
  return [...direct,...con].sort((a,b)=>a.dep-b.dep);
 }
 
-let SCHED=null,CLOSURES=[];const WX={};
+let SCHED=null,CLOSURES=[],LIMITS=[];const WX={};
 function legFlights(o,d,dayMs){if(!SCHED)return synthFlights(o,d,dayMs);
  const bit=1<<((new Date(dayMs).getUTCDay()+6)%7);
  return (SCHED[o+d]||[]).filter(r=>r.days&bit).map(r=>{const dep=dayMs+r.dep*6e4-A[o][4]*36e5;return{o,d,dep,arr:dep+r.blk*6e4,block:r.blk,ac:r.ac,no:r.no,base:r.fare*(0.88+rnd(r.no+dayMs)*0.42),km:km(o,d)}}).sort((a,b)=>a.dep-b.dep)}
 async function loadData(){const get=async p=>{try{const r=await fetch('/'+p,{cache:'no-cache'});return r.ok?await r.json():null}catch(e){return null}};
  const [s,x,y]=await Promise.all([get('data/schedule.json'),get('data/disruptions.json'),get('data/auto-closures.json')]);
  CLOSURES=[x,y].flatMap(f=>f&&Array.isArray(f.closures)?f.closures:[]);
+ LIMITS=y&&Array.isArray(y.restrictions)?y.restrictions:[];
  try{const r=await fetch('https://hwfyvogqlvdmortlvfas.supabase.co/rest/v1/closures?select=airport,from_at,to_at,reason&to_at=gt.'+new Date().toISOString(),{headers:{apikey:'sb_publishable_obDDmHoeywMkwR-VHK-TqA_leTI-_jg'}});if(r.ok)CLOSURES=CLOSURES.concat((await r.json()).map(c=>({airport:c.airport,from:c.from_at,to:c.to_at,reason:c.reason||'Airport closed'})))}catch(e){}
  if(!s||!Array.isArray(s.rows)||!s.rows.length)return;
  Object.keys(nbrs).forEach(k=>delete nbrs[k]);
@@ -119,6 +120,7 @@ function weatherAt(c,ms){const w=WX[c];if(!w||ms>Date.now()+72*36e5)return null;
 // a closure listed in data/disruptions.json wins over the forecast
 function disruption(f){for(const c of CLOSURES){const from=Date.parse(c.from),to=Date.parse(c.to);
   for(const [code,at] of [[f.o,f.dep],[f.d,f.arr]])if(c.airport===code&&at>=from&&at<to)return{cancel:true,why:c.reason||'Airport closed',at:code}}
+ for(const c of LIMITS){const from=Date.parse(c.from),to=Date.parse(c.to);for(const [code,at] of [[f.o,f.dep],[f.d,f.arr]])if(c.airport===code&&at>=from&&at<to)return{late:60,why:'Airport restrictions',at:code}}
  const a=weatherAt(f.o,f.dep),b=weatherAt(f.d,f.arr),pick=a&&a.cancel?[a,f.o]:b&&b.cancel?[b,f.d]:a?[a,f.o]:b?[b,f.d]:null;
  return pick?Object.assign({at:pick[1]},pick[0]):null}
 const bookable=f=>{const x=disruption(f);return !(x&&x.cancel)};

@@ -137,3 +137,5 @@ details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointe
 @media(max-width:760px){#nav{max-height:calc(100vh - 80px);overflow-y:auto}#nav .drop>a{font-weight:600}#nav .drop ul,#nav .drop:hover ul{translate:none;position:static}#nav .drop>a{display:block;background:none}}
 #nav .drop li a[aria-current]{color:var(--red)}
 .cityph{margin:14px 0 4px}.cityph img{display:block;width:100%;aspect-ratio:21/9;object-fit:cover;border-radius:10px}.cityph figcaption{font-size:12px;color:var(--mute);margin-top:4px}
+
+.dest.rot img{width:100%;aspect-ratio:1;object-fit:cover}
