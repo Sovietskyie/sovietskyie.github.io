@@ -50,6 +50,11 @@ btn.onclick=function(){set(!box||box.hidden,true)};document.body.appendChild(btn
 (function(){var done={};function pre(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.origin!==location.origin||a.target||a.pathname===location.pathname||done[a.pathname]||Object.keys(done).length>12)return;if(navigator.connection&&navigator.connection.saveData)return;done[a.pathname]=1;var l=document.createElement('link');l.rel='prefetch';l.href=a.href;document.head.appendChild(l)}
 addEventListener('pointerover',pre,{passive:true});addEventListener('touchstart',pre,{passive:true})})();
 
+(function(){if(window.top!==window)return;try{if(localStorage.getItem('sv_lang')!=='ru'||localStorage.getItem('sv_ru_note'))return}catch(e){return}
+var d=document.createElement('dialog');d.className='ask runote';d.setAttribute('aria-labelledby','runoteh');
+d.innerHTML='<h2 id="runoteh">О переводе</h2><p>Некоторые слова и фразы в русской версии сайта ещё не проверены и могут быть неточными.</p><p><button type="button" class="btn filled">Понятно</button></p>';
+document.body.appendChild(d);d.querySelector('button').onclick=function(){d.close()};d.addEventListener('close',function(){try{localStorage.setItem('sv_ru_note','1')}catch(e){}d.remove()});d.showModal()})();
+
 ;(function(){try{if(window.top!==window||localStorage.getItem('sv_cookie'))return}catch(e){return}
 var d=document.createElement('div');d.setAttribute('role','region');d.setAttribute('aria-label','Cookies');d.className='noprint';
 d.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:60;max-width:640px;margin:0 auto;background:#fff;color:#2A1A1A;border:1px solid #5B0E16;border-radius:10px;box-shadow:0 10px 30px rgba(42,26,26,.22);padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px';
