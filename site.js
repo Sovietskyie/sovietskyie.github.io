@@ -30,10 +30,22 @@ form.addEventListener('submit',function(e){if(a.value===b.value){e.preventDefaul
 (function(){var lang=null;try{lang=localStorage.getItem('sv_lang')}catch(e){}
 function set(v){try{localStorage.setItem('sv_lang',v)}catch(e){return}if(v==='ru'||lang==='ru')location.reload()}
 var b=document.querySelector('.lang');if(b){b.textContent=lang==='ru'?'EN':'RU';b.setAttribute('lang',lang==='ru'?'en':'ru');b.onclick=function(){set(lang==='ru'?'en':'ru')}}
-var g=document.querySelectorAll('.chips button');g.forEach(function(c){c.onclick=function(){g.forEach(function(x){x.setAttribute('aria-pressed',x===c)});document.querySelectorAll('.hgroup').forEach(function(h){h.hidden=h.dataset.c!==c.dataset.c})}});
+var g=document.querySelectorAll('.htile'),sel=document.getElementById('hcity');function hc(v){g.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.c===v)});document.querySelectorAll('.hgroup').forEach(function(h){h.hidden=h.dataset.c!==v})}if(sel){sel.onchange=function(){hc(sel.value)};g.forEach(function(c){c.onclick=function(){sel.value=c.dataset.c;hc(sel.value)}})}
 if(lang||!window.HTMLDialogElement)return;var d=document.createElement('dialog');d.className='ask';d.setAttribute('aria-labelledby','askh');
 d.innerHTML='<h2 id="askh" lang="ru">Перейти на русский?</h2><p>Would you like to read this site in Russian?</p><button type="button" class="btn filled" value="ru" lang="ru">Да, на русском</button><button type="button" class="btn" value="en">No, stay in English</button>';
 document.body.appendChild(d);d.querySelectorAll('button').forEach(function(x){x.onclick=function(){d.close();set(x.value);if(x.value==='en')lang='en'}});d.addEventListener('cancel',function(){set('en');lang='en'});d.showModal()})();
+
+(function(){if(window.top!==window)return;var me=document.currentScript,root=me?me.src.replace(/site\.js.*$/,''):'/';var ru=false;try{ru=localStorage.getItem('sv_lang')==='ru'}catch(e){}
+function L(a,b){return ru?b:a}
+var btn=document.createElement('button');btn.type='button';btn.className='achat';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label',L('Open the assistant','Открыть помощника'));
+btn.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M4 3h16a2 2 0 012 2v11a2 2 0 01-2 2H9l-5 4v-4a2 2 0 01-2-2V5a2 2 0 012-2z"/></svg>';
+var box=null;
+function set(open,focus){if(open&&!box){box=document.createElement('section');box.className='asst';box.setAttribute('aria-label',L('Assistant','Помощник'));
+box.innerHTML='<div class="ahead"><b>'+L('Assistant','Помощник')+'</b><button type="button" aria-label="'+L('Close','Закрыть')+'">&times;</button></div><div id="alog" role="log" aria-live="polite" aria-label="'+L('Conversation','Разговор')+'" tabindex="0"></div><div id="achips" role="group" aria-label="'+L('Common questions','Частые вопросы')+'"></div><form id="af"><label class="sr" for="aq">'+L('Your question','Ваш вопрос')+'</label><input id="aq" maxlength="200" autocomplete="off"><button class="btn filled">'+L('Send','Отправить')+'</button></form><p class="afoot"><a href="'+root+'help/contact/">'+L('Contact us','Связаться с нами')+'</a><a href="'+root+'help/feedback/">'+L('Feedback','Отзывы')+'</a></p>';
+document.body.appendChild(box);box.querySelector('.ahead button').onclick=function(){set(false,true)};box.addEventListener('keydown',function(e){if(e.key==='Escape')set(false,true)});
+var s=document.createElement('script');s.src=root+'assistant.js?v=615e2f66';document.body.appendChild(s)}
+if(box)box.hidden=!open;btn.setAttribute('aria-expanded',open?'true':'false');if(focus)(open?box.querySelector('#aq'):btn).focus()}
+btn.onclick=function(){set(!box||box.hidden,true)};document.body.appendChild(btn);if(document.getElementById('openchat'))set(true)})();
 
 ;(function(){try{if(window.top!==window||localStorage.getItem('sv_cookie'))return}catch(e){return}
 var d=document.createElement('div');d.setAttribute('role','region');d.setAttribute('aria-label','Cookies');d.className='noprint';
