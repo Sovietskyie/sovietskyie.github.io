@@ -10,11 +10,18 @@
  ],
  "restrictions": [
   {
-   "airport": "VKO",
-   "from": "2026-12-23T02:56Z",
-   "to": "2026-12-23T10:56Z",
+   "airport": "DME",
+   "from": "2026-12-23T02:02Z",
+   "to": "2026-12-23T10:02Z",
    "reason": "Airport restrictions",
-   "source": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBJYkhWSGxTLWJtOWMxcjFMd3hpd2w4TkNDTUJaQkVsb1NLY2lMZkVuOTZtWVFsT2tfblJ3VTFNZ3NHT05rVGpNX2xOMmh6bUREME9EVk5Pd2xtekJJeEphZDJwUjQtdlNSMmVua3BHd9IBdEFVX3lxTE41YVhlaU1pZFpDTUNnNXI3OHp2TC1hS1FmTW1DZWtqQlVBd251RVJ1TUY4enVtVmd4R2UzWXhrSVNIZXl2VUNZWkZPd3FLMkllVmxvMWNiUVN4dGVKaFVRYjU1N0ptNzVaeFBEWVNXS0pEZ3po?oc=5"
+   "source": "https://news.google.com/rss/articles/CBMihgFBVV95cUxORjlJYTdBYVRES3FodHZvSFFyNHNZVXhLdy1xb2VFSmwwT2VuN1RCak1BN2tYaEFSTG1NYkIwQ2huSDJ2MWQyWWx4bjJjVGVvMHpiT1ZkYXlDb2tNcEFWbGtMejFTN2xBTGFmY1RPRjhJMHc0REFMX204aFR2X2UwYjQ2TnF2dw?oc=5"
+  },
+  {
+   "airport": "VKO",
+   "from": "2026-12-23T02:02Z",
+   "to": "2026-12-23T10:02Z",
+   "reason": "Airport restrictions",
+   "source": "https://news.google.com/rss/articles/CBMihgFBVV95cUxORjlJYTdBYVRES3FodHZvSFFyNHNZVXhLdy1xb2VFSmwwT2VuN1RCak1BN2tYaEFSTG1NYkIwQ2huSDJ2MWQyWWx4bjJjVGVvMHpiT1ZkYXlDb2tNcEFWbGtMejFTN2xBTGFmY1RPRjhJMHc0REFMX204aFR2X2UwYjQ2TnF2dw?oc=5"
   }
  ]
 }
