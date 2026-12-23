@@ -1,5 +1,13 @@
 {
- "closures": [],
+ "closures": [
+  {
+   "airport": "CEE",
+   "from": "2026-12-23T03:59Z",
+   "to": "2026-12-23T11:59Z",
+   "reason": "Airport closed",
+   "source": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9KNl9UMlV6a1VTdHQ5di1YR3I5bUItbnUxV2lFUXJoelhJN1FPQ2U3VDl6LU11M0NIUkJzc3VWaWpRcGFvc19NUFQ2OFMtMnfSAUtBVV95cUxPcURvUFVEUXJ0SHJKZG12RnlMWjBMSnZSTFd2UHJyM01DVHlVRFEyaHpsSDdfU2VLdEp1Nk9LSmllaVZ4RmdmM094c2c?oc=5"
+  }
+ ],
  "restrictions": [
   {
    "airport": "DME",
