@@ -3,7 +3,8 @@
 
 Rosaviatsia announces "temporary restrictions on arrivals and departures"; Russian news sites
 report them within minutes, and report again when they are lifted. The latest headline for an
-airport wins. A closure with no later report expires after HOURS, so a missed "lifted" story
+airport wins. "Restrictions" alone only mean likely delays; an airport is closed when a headline
+says it has suspended work or is shut. A closure with no later report expires after HOURS, so a missed "lifted" story
 cannot leave an airport shut."""
 import json, os, re, sys, urllib.parse, urllib.request, datetime
 import xml.etree.ElementTree as ET
@@ -29,7 +30,8 @@ CITIES = {'LED': ['Пулково', 'Петербург'], 'SVO': ['Шереме
   'IKT': ['Иркутск'], 'VVO': ['Владивосток'], 'KHV': ['Хабаровск']}
 MOSCOW = re.compile(r'(московск\w+ (аэропорт|авиаузл)\w*|аэропорт\w* Москвы)', re.I)
 LIFTED = re.compile(r'\b(снят\w*|сняли|отмен[ие]\w*|возобнов\w*|открыл\w*|открыт\b|вновь|по согласованию)', re.I)
-CLOSED = re.compile(r'\b(ввел[аи]?|ввёл|введен\w*|приостанов\w*|закрыт(?!ие)\w*|закрыл\w*|не принима\w*)', re.I)
+CLOSED = re.compile(r'\b(приостанов\w*|закрыт(?!ие)\w*|закрыл\w*|не принима\w*)', re.I)
+RESTRICTED = re.compile(r'\b(ограничени\w*|ограничил\w*)', re.I)     # delays likely, flights still operate
 
 def airports_in(title):
     found = {code for code, names in CITIES.items() if any(re.search(stem(n) if ' ' not in n else r'\b' + n, title) for n in names)}
@@ -41,10 +43,11 @@ def state_of(title):
     title = re.sub(r' - [^-]+$', '', title)                 # drop the publisher name
     if 'аэропорт' not in title.lower():
         return None, set()
-    state = 'open' if LIFTED.search(title) else 'closed' if CLOSED.search(title) else None
+    state = ('open' if LIFTED.search(title) else 'closed' if CLOSED.search(title)
+             else 'restricted' if RESTRICTED.search(title) else None)
     return state, airports_in(title) if state else set()
 
-def latest(items, now):
+def latest(items, now, want='closed'):
     best = {}
     for when, title, link in sorted(items):
         if when > now + datetime.timedelta(minutes=10):
@@ -53,8 +56,8 @@ def latest(items, now):
         for c in codes:
             best[c] = (state, when, link)
     z = lambda t: t.strftime('%Y-%m-%dT%H:%MZ')
-    return [{'airport': c, 'from': z(w), 'to': z(w + datetime.timedelta(hours=HOURS)), 'reason': 'Airport closed', 'source': l}
-            for c, (s, w, l) in sorted(best.items()) if s == 'closed' and now - w < datetime.timedelta(hours=HOURS)]
+    return [{'airport': c, 'from': z(w), 'to': z(w + datetime.timedelta(hours=HOURS)), 'reason': 'Airport closed' if want == 'closed' else 'Airport restrictions', 'source': l}
+            for c, (s, w, l) in sorted(best.items()) if s == want and now - w < datetime.timedelta(hours=HOURS)]
 
 def fetch(query):
     url = 'https://news.google.com/rss/search?' + urllib.parse.urlencode({'q': query + ' when:1d', 'hl': 'ru', 'gl': 'RU', 'ceid': 'RU:ru'})
@@ -71,17 +74,19 @@ def main():
     items = [x for q in QUERIES for x in fetch(q)]
     if not items:
         sys.exit('No headlines returned; leaving the file as it is.')
-    closures = latest(set(items), datetime.datetime.now(datetime.timezone.utc))
-    old = []
+    now = datetime.datetime.now(datetime.timezone.utc)
+    closures, limits = latest(set(items), now), latest(set(items), now, 'restricted')
+    old, old_limits = [], []
     if os.path.exists(OUT):
         with open(OUT, encoding='utf-8') as f:
-            old = json.load(f)['closures']
+            saved = json.load(f)
+            old, old_limits = saved['closures'], saved.get('restrictions', [])
     same = lambda cs: [(c['airport'], c['from']) for c in cs]
-    print(f'{len(items)} headlines; closed now: {", ".join(c["airport"] for c in closures) or "none"}')
-    if same(old) != same(closures):
+    print(f'{len(items)} headlines; closed now: {", ".join(c["airport"] for c in closures) or "none"}; restricted: {", ".join(c["airport"] for c in limits) or "none"}')
+    if same(old) != same(closures) or same(old_limits) != same(limits):
         os.makedirs('data', exist_ok=True)
         with open(OUT, 'w', encoding='utf-8') as f:
-            json.dump({'closures': closures}, f, ensure_ascii=False, indent=1)
+            json.dump({'closures': closures, 'restrictions': limits}, f, ensure_ascii=False, indent=1)
 
 if __name__ == '__main__':
     main()
