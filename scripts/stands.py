@@ -69,7 +69,7 @@ def main():
     start = time.time()
     # airports we have nothing for go first; stop in time to save what was fetched
     for code, (lat, lon) in sorted(airports().items(), key=lambda kv: kv[0] in result):
-        if time.time() - start > 35 * 60:
+        if time.time() - start > 65 * 60:
             break
         elements = query(lat, lon)
         if elements is None:
