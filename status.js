@@ -101,6 +101,7 @@ async function loadData(){const get=async p=>{try{const r=await fetch('/'+p,{cac
  CLOSURES=[x,y].flatMap(f=>f&&Array.isArray(f.closures)?f.closures:[]);
  try{const r=await fetch('https://hwfyvogqlvdmortlvfas.supabase.co/rest/v1/closures?select=airport,from_at,to_at,reason&to_at=gt.'+new Date().toISOString(),{headers:{apikey:'sb_publishable_obDDmHoeywMkwR-VHK-TqA_leTI-_jg'}});if(r.ok)CLOSURES=CLOSURES.concat((await r.json()).map(c=>({airport:c.airport,from:c.from_at,to:c.to_at,reason:c.reason||'Airport closed'})))}catch(e){}
  if(!s||!Array.isArray(s.rows)||!s.rows.length)return;
+ Object.keys(nbrs).forEach(k=>delete nbrs[k]);
  const codes={};Object.keys(AC).forEach(k=>codes[AC[k].name]=k);SCHED={};
  s.rows.forEach(r=>{const o=r[1],d=r[2],ac=codes[r[7]];if(!A[o]||!A[d]||!ac)return;
   (SCHED[o+d]=SCHED[o+d]||[]).push({no:'SU '+String(r[0]).replace(/^[A-Z0-9]*\s+/,'').replace(/\D/g,''),dep:+r[3],blk:+r[6],ac,days:+r[8],fare:+r[9]});

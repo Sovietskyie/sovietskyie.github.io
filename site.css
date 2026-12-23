@@ -133,3 +133,7 @@ details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointe
 .city{display:none}.city.on{display:block}.city h3{margin:18px 0 4px}
 .toggle{margin-bottom:12px}
 @media print{header.bar,footer.site,.band,.subtabs,.noprint,.skip,#top,.totop{display:none!important}.panel{border:0;padding:0}}
+
+@media(max-width:760px){#nav{max-height:calc(100vh - 80px);overflow-y:auto}#nav .drop>a{font-weight:600}#nav .drop ul,#nav .drop:hover ul{translate:none;position:static}#nav .drop>a{display:block;background:none}}
+#nav .drop li a[aria-current]{color:var(--red)}
+.cityph{margin:14px 0 4px}.cityph img{display:block;width:100%;aspect-ratio:21/9;object-fit:cover;border-radius:10px}.cityph figcaption{font-size:12px;color:var(--mute);margin-top:4px}
