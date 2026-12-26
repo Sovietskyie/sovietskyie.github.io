@@ -2,11 +2,39 @@
  "closures": [],
  "restrictions": [
   {
+   "airport": "DME",
+   "from": "2026-12-26T22:53Z",
+   "to": "2026-12-27T06:53Z",
+   "reason": "Airport restrictions",
+   "source": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPUVF6Yi1fdWRsQ2cyLWJSdzg2WUt6QVNka2MwNVFUSTVPN2kzSDJIQUJfeG05ZmltU3lUTVhadWh5WF90MEtTWkYyQlg4VVJTSHVDOVpuVEVKUlNHQTh2UHM3amFuYkt4bmk5ME9XbUhOV3IycldEZFl2TVRCOWtVNUVyMFZQTXJJb05Ja245TmtCZ2p2dWdTLXpiQXNMUVdyWkREZXV3?oc=5"
+  },
+  {
    "airport": "GDZ",
    "from": "2026-12-26T19:34Z",
    "to": "2026-12-27T03:34Z",
    "reason": "Airport restrictions",
    "source": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOUmNxUzV2VzRKZEI1cXFtTnUzY3RRRzgySFc4S0ItSWt1QXphXzRRS21WblY2YTFFNjlibDNMS093dDlSWkdobnBaSlpIcGF1cTdSc2JfS20tUnc4TUJUTTE5UnpkMDdHcXFnVlJXNlF2OEphMThIWGNaOURiTUxLSElOR2lIeUdyaEM2dWpQbkk5NlBYcjJNX0N3M2xYanRtTEhYTTR0S2xTUkVyUVdB?oc=5"
+  },
+  {
+   "airport": "SVO",
+   "from": "2026-12-26T22:53Z",
+   "to": "2026-12-27T06:53Z",
+   "reason": "Airport restrictions",
+   "source": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPUVF6Yi1fdWRsQ2cyLWJSdzg2WUt6QVNka2MwNVFUSTVPN2kzSDJIQUJfeG05ZmltU3lUTVhadWh5WF90MEtTWkYyQlg4VVJTSHVDOVpuVEVKUlNHQTh2UHM3amFuYkt4bmk5ME9XbUhOV3IycldEZFl2TVRCOWtVNUVyMFZQTXJJb05Ja245TmtCZ2p2dWdTLXpiQXNMUVdyWkREZXV3?oc=5"
+  },
+  {
+   "airport": "VKO",
+   "from": "2026-12-26T22:53Z",
+   "to": "2026-12-27T06:53Z",
+   "reason": "Airport restrictions",
+   "source": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPUVF6Yi1fdWRsQ2cyLWJSdzg2WUt6QVNka2MwNVFUSTVPN2kzSDJIQUJfeG05ZmltU3lUTVhadWh5WF90MEtTWkYyQlg4VVJTSHVDOVpuVEVKUlNHQTh2UHM3amFuYkt4bmk5ME9XbUhOV3IycldEZFl2TVRCOWtVNUVyMFZQTXJJb05Ja245TmtCZ2p2dWdTLXpiQXNMUVdyWkREZXV3?oc=5"
+  },
+  {
+   "airport": "VOG",
+   "from": "2026-12-26T21:54Z",
+   "to": "2026-12-27T05:54Z",
+   "reason": "Airport restrictions",
+   "source": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1ycXhzUjk5bTRzbmE0cHJ4ZkhkQ0JVMEVmMEZSS2dkQWxCaEhBZlV2NER4VjRXeEh6QkZQelFIbllBMnBEQ2FpQjM4RVpkQzlWZDBldTRsaERZam5UOVp4dlhQQmx4Zjh5X3ZsWGRfRQ?oc=5"
   }
  ]
 }
