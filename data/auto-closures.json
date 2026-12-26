@@ -1,13 +1,6 @@
 {
  "closures": [
   {
-   "airport": "KVX",
-   "from": "2026-12-26T07:31Z",
-   "to": "2026-12-26T15:31Z",
-   "reason": "Airport closed",
-   "source": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOU3Y5c0Rnd05MSS1WZGZFQjNDVEpoU0wxQjF4N0M5eWktMzZDRnNzb1FmekpYZC1NWnRybVVERDZESzZYSHA5dDlhdmFULTZscnprZ05VeDlSbFZWX05ZV1ljM01yNDhveVFfTzl2R3JGTzR2MTA1QXlBQWZqd0NTRW9KamtVdnV5d0o3Vl9wcVk?oc=5"
-  },
-  {
    "airport": "VOG",
    "from": "2026-12-26T06:59Z",
    "to": "2026-12-26T14:59Z",
