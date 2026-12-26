@@ -1,12 +1,4 @@
 {
- "closures": [
-  {
-   "airport": "VOG",
-   "from": "2026-12-26T06:59Z",
-   "to": "2026-12-26T14:59Z",
-   "reason": "Airport closed",
-   "source": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOYTJfcWVSaG5EVHM1N25LbGlIaU83SmJrZmVLRnl5MXZTRnJLQzFiMDhHWUVQNU50OUdqaXNuNkVQRkFKSHhQRmxVYlg2RmxvNUhrYWY2TVhOM05QTUJDZ1NTZGl3UzU1d3kyMXdKN3pKNEc2UVo2YWxyOFFGNzhVY2dyMzd0Ukw4eXZPcDJaVENqd3JfcG1UWFVUYlhEWHNFUWxqMDMya1pVM3Fyczdrc0VHbjNSd3Y5VmwzY1NIY0dhZWpTZ2d5Q2kyMC1pVFRlLUxjMQ?oc=5"
-  }
- ],
+ "closures": [],
  "restrictions": []
 }
