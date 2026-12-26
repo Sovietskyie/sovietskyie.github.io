@@ -8,6 +8,27 @@
    "source": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5RX0xCU0c2M2dabjhNTF9sZWRUOXVmMEI3NWRsUUtJd0VDak5pQUd4OFVqLXZSMmNZTi1xWlpXZDVJdFZaUFl2Q2hB?oc=5"
   },
   {
+   "airport": "IJK",
+   "from": "2026-12-26T04:55Z",
+   "to": "2026-12-26T12:55Z",
+   "reason": "Airport closed",
+   "source": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1iU3gydGxHVkptd3dRWlJKbmZlZVJSUzk3U3RjMDEzaHhaVXVVbXB3YnprRzBPeXlCaUh3cG12eGQxQ01kSzNfWmZaV1JvSW_SAUtBVV95cUxOclZHb2xfUHU1dnBjVnZ6YUdLS3NkTlJQNGFLV1l2d1hZZnhTZGVsVDc4dUpkNUZTRENOR0JwbGpMQTJkazlGZnRlQTA?oc=5"
+  },
+  {
+   "airport": "PEE",
+   "from": "2026-12-26T04:58Z",
+   "to": "2026-12-26T12:58Z",
+   "reason": "Airport closed",
+   "source": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1HWnNiSGlVdW5XX0ppc2Q2alpsSERudlc4T1RaUEVkZlZDMVpXdkg1R1BLRUFjNFNkR0dyblVNcDlUOHdPdFUySWRLQjcwZjhpVVpnRw?oc=5"
+  },
+  {
+   "airport": "ULV",
+   "from": "2026-12-26T04:01Z",
+   "to": "2026-12-26T12:01Z",
+   "reason": "Airport closed",
+   "source": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE11LVNiVnA3cTRfRjk2UHp4Y19LS1UtZW1yckl5RjVwV0hxWmdjS042ZUZwa3ZJeGtTaFpDaXFsMm1aRGw3M1ZBR0FhUGk3UQ?oc=5"
+  },
+  {
    "airport": "VOG",
    "from": "2026-12-26T01:32Z",
    "to": "2026-12-26T09:32Z",
@@ -15,5 +36,13 @@
    "source": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5RX0xCU0c2M2dabjhNTF9sZWRUOXVmMEI3NWRsUUtJd0VDak5pQUd4OFVqLXZSMmNZTi1xWlpXZDVJdFZaUFl2Q2hB?oc=5"
   }
  ],
- "restrictions": []
+ "restrictions": [
+  {
+   "airport": "UFA",
+   "from": "2026-12-26T05:03Z",
+   "to": "2026-12-26T13:03Z",
+   "reason": "Airport restrictions",
+   "source": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQaVJfME1yd01nVWF3aDlmYkhwSndacjNjZU50UlZzdHFOc3BtV1JOOUhKRVRjWXFTNEFBTjFqMTRGZmg1MDNPR0lDN3piWFBvMGdkYnFGcjV0TUEwM1B2RjlQanNmWENla0oybkVxUGZiSVFLZEFrNUdtY094V0pCT3ctbTRZbEQ5OFlLNlFjQXg2Q3ZTYTVnYzZaZF9kaGNRWk1VbC0yYmp4T0NqUmk4QlNoNHI5R1haa3JVeFFycUg1SEo0LWNTdDRYdw?oc=5"
+  }
+ ]
 }
