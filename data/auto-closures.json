@@ -1,32 +1,11 @@
 {
  "closures": [
   {
-   "airport": "ASF",
-   "from": "2026-12-26T04:06Z",
-   "to": "2026-12-26T12:06Z",
-   "reason": "Airport closed",
-   "source": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOdkdNNGdBOVU5alIyMjFIa3pTRFFLRWdDeUllRGljVmVKMmJMVm1XaEhjdVVvMUtuZ09Bek8xaHlkaFBwX2Y1UjZ6d1lnRHFpQWt4U3djaHdtMjBqV2NwSERKRUI1T3FuLVhneU9SQkJ1TmpHcUxYQkhsSmsyYnREbWFGNDAzcThReGtQcUZ0QnZBMXBCSEE?oc=5"
-  },
-  {
-   "airport": "IJK",
-   "from": "2026-12-26T04:55Z",
-   "to": "2026-12-26T12:55Z",
-   "reason": "Airport closed",
-   "source": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1iU3gydGxHVkptd3dRWlJKbmZlZVJSUzk3U3RjMDEzaHhaVXVVbXB3YnprRzBPeXlCaUh3cG12eGQxQ01kSzNfWmZaV1JvSW_SAUtBVV95cUxOclZHb2xfUHU1dnBjVnZ6YUdLS3NkTlJQNGFLV1l2d1hZZnhTZGVsVDc4dUpkNUZTRENOR0JwbGpMQTJkazlGZnRlQTA?oc=5"
-  },
-  {
    "airport": "KVX",
    "from": "2026-12-26T07:31Z",
    "to": "2026-12-26T15:31Z",
    "reason": "Airport closed",
    "source": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOU3Y5c0Rnd05MSS1WZGZFQjNDVEpoU0wxQjF4N0M5eWktMzZDRnNzb1FmekpYZC1NWnRybVVERDZESzZYSHA5dDlhdmFULTZscnprZ05VeDlSbFZWX05ZV1ljM01yNDhveVFfTzl2R3JGTzR2MTA1QXlBQWZqd0NTRW9KamtVdnV5d0o3Vl9wcVk?oc=5"
-  },
-  {
-   "airport": "PEE",
-   "from": "2026-12-26T04:55Z",
-   "to": "2026-12-26T12:55Z",
-   "reason": "Airport closed",
-   "source": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1iU3gydGxHVkptd3dRWlJKbmZlZVJSUzk3U3RjMDEzaHhaVXVVbXB3YnprRzBPeXlCaUh3cG12eGQxQ01kSzNfWmZaV1JvSW_SAUtBVV95cUxOclZHb2xfUHU1dnBjVnZ6YUdLS3NkTlJQNGFLV1l2d1hZZnhTZGVsVDc4dUpkNUZTRENOR0JwbGpMQTJkazlGZnRlQTA?oc=5"
   },
   {
    "airport": "VOG",
