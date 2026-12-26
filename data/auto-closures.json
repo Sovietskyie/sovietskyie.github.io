@@ -1,11 +1,11 @@
 {
  "closures": [
   {
-   "airport": "GSV",
-   "from": "2026-12-26T01:32Z",
-   "to": "2026-12-26T09:32Z",
+   "airport": "ASF",
+   "from": "2026-12-26T04:06Z",
+   "to": "2026-12-26T12:06Z",
    "reason": "Airport closed",
-   "source": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5RX0xCU0c2M2dabjhNTF9sZWRUOXVmMEI3NWRsUUtJd0VDak5pQUd4OFVqLXZSMmNZTi1xWlpXZDVJdFZaUFl2Q2hB?oc=5"
+   "source": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOdkdNNGdBOVU5alIyMjFIa3pTRFFLRWdDeUllRGljVmVKMmJMVm1XaEhjdVVvMUtuZ09Bek8xaHlkaFBwX2Y1UjZ6d1lnRHFpQWt4U3djaHdtMjBqV2NwSERKRUI1T3FuLVhneU9SQkJ1TmpHcUxYQkhsSmsyYnREbWFGNDAzcThReGtQcUZ0QnZBMXBCSEE?oc=5"
   },
   {
    "airport": "IJK",
