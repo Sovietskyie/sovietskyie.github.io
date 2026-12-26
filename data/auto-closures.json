@@ -1,6 +1,13 @@
 {
  "closures": [
   {
+   "airport": "GSV",
+   "from": "2026-12-26T01:32Z",
+   "to": "2026-12-26T09:32Z",
+   "reason": "Airport closed",
+   "source": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5RX0xCU0c2M2dabjhNTF9sZWRUOXVmMEI3NWRsUUtJd0VDak5pQUd4OFVqLXZSMmNZTi1xWlpXZDVJdFZaUFl2Q2hB?oc=5"
+  },
+  {
    "airport": "IJK",
    "from": "2026-12-26T04:55Z",
    "to": "2026-12-26T12:55Z",
@@ -23,24 +30,10 @@
   },
   {
    "airport": "PEE",
-   "from": "2026-12-26T06:27Z",
-   "to": "2026-12-26T14:27Z",
+   "from": "2026-12-26T04:55Z",
+   "to": "2026-12-26T12:55Z",
    "reason": "Airport closed",
-   "source": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBKQngxdWdyNlFnNWJYRGJTUVZpRldfQTFRV2oyVDhnbXFXOFplc2V0d1RDMHdYaHN2dUJrYnZYcnUxUm5CVk1NMzBHX01mVE56ek8zMnR5eHQ?oc=5"
-  },
-  {
-   "airport": "UFA",
-   "from": "2026-12-26T06:47Z",
-   "to": "2026-12-26T14:47Z",
-   "reason": "Airport closed",
-   "source": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBXVUZzSkd2S2xyaUlEczh5WWtHV09WXzlINlkyUi1HeWptWXJ3dXE4RGdPRWloQWREN2VaWEh1NUkydlBOcVhMMVZCY3d4QmPSAUtBVV95cUxPd1JMMFR2VnRMbXlXem41VzV1Wm1tcVJBLUQ5c2RlY0FzVDBSX1E0dC1zWHFBMWJ1dGVNem9WbGxIeUg2dXo5WVJzc1E?oc=5"
-  },
-  {
-   "airport": "ULV",
-   "from": "2026-12-26T04:01Z",
-   "to": "2026-12-26T12:01Z",
-   "reason": "Airport closed",
-   "source": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE11LVNiVnA3cTRfRjk2UHp4Y19LS1UtZW1yckl5RjVwV0hxWmdjS042ZUZwa3ZJeGtTaFpDaXFsMm1aRGw3M1ZBR0FhUGk3UQ?oc=5"
+   "source": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1iU3gydGxHVkptd3dRWlJKbmZlZVJSUzk3U3RjMDEzaHhaVXVVbXB3YnprRzBPeXlCaUh3cG12eGQxQ01kSzNfWmZaV1JvSW_SAUtBVV95cUxOclZHb2xfUHU1dnBjVnZ6YUdLS3NkTlJQNGFLV1l2d1hZZnhTZGVsVDc4dUpkNUZTRENOR0JwbGpMQTJkazlGZnRlQTA?oc=5"
   },
   {
    "airport": "VOG",
@@ -50,13 +43,5 @@
    "source": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOYTJfcWVSaG5EVHM1N25LbGlIaU83SmJrZmVLRnl5MXZTRnJLQzFiMDhHWUVQNU50OUdqaXNuNkVQRkFKSHhQRmxVYlg2RmxvNUhrYWY2TVhOM05QTUJDZ1NTZGl3UzU1d3kyMXdKN3pKNEc2UVo2YWxyOFFGNzhVY2dyMzd0Ukw4eXZPcDJaVENqd3JfcG1UWFVUYlhEWHNFUWxqMDMya1pVM3Fyczdrc0VHbjNSd3Y5VmwzY1NIY0dhZWpTZ2d5Q2kyMC1pVFRlLUxjMQ?oc=5"
   }
  ],
- "restrictions": [
-  {
-   "airport": "GSV",
-   "from": "2026-12-26T02:05Z",
-   "to": "2026-12-26T10:05Z",
-   "reason": "Airport restrictions",
-   "source": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPb0o4c2FSNzB3LTdDbENSMFdYQnBFNlBpbE9tbHY4MnFDRFRsZnpjRnJkNFZRYmtBdS1mYVBfc2FvdGNTRHVrbGVOQ21temdWYmxfeWRoUWk4aUIyaGRrYUczTHlYVmJSOUVvVVVudjZEcHhPRGllblVWXzVJdFJJZ05KR1B0TmJKcjktd0FWY3BJbGhNaWc4TUF0Mjlsa3dWOW9TTVpfb0t5Rk4teGww?oc=5"
-  }
- ]
+ "restrictions": []
 }
