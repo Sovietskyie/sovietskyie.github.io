@@ -1,4 +1,12 @@
 {
  "closures": [],
- "restrictions": []
+ "restrictions": [
+  {
+   "airport": "GOJ",
+   "from": "2026-12-27T17:05Z",
+   "to": "2026-12-28T01:05Z",
+   "reason": "Airport restrictions",
+   "source": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFAxVi02QWdFNFU3QkZiaXNXelJLeVNKc0JTWF9mZUs1ZUcyWVhZNWZlZm44aTdNaHN1WlZEM1N1YlNJTjBxZzZkTHlOTEtZcWQ5MDB4RDdkaEFEUjdMemhR?oc=5"
+  }
+ ]
 }
