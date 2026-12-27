@@ -2,11 +2,11 @@
  "closures": [],
  "restrictions": [
   {
-   "airport": "GDZ",
-   "from": "2026-12-27T18:01Z",
-   "to": "2026-12-28T02:01Z",
+   "airport": "AER",
+   "from": "2026-12-27T22:51Z",
+   "to": "2026-12-28T06:51Z",
    "reason": "Airport restrictions",
-   "source": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE14TUdRV2s4clVKbzVVLWJQdVo5R09tOG1PaEZyLTRBOUx3LVEzWnM4RkpPcU1jemp4SWdoMXJzVV85RWliTUlneG9INF94RHfSAUtBVV95cUxOSWhRa3JldHUyZ2pLT3BabTlVanZ3MzlmRXk0TTRSdEpKcDVCVmVtS25kZ0k4S3Vub3RCVGhyODlMS2dyVmN2TG5FVnc?oc=5"
+   "source": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNb1VtZ01xeFhPcV9YN2c4eWFnRGpDTGhQTFItdzY3QXdJMzJiVkJ3d3ZIaTREUE45cXpncTY2OEczTmU3TS1XX0tMdUhnaXVDalFkWW0wSzBGQ185NktFR1J6YUo2SVBaMUFiY25sOE0xZTBzbEZhNHRGS1VjUk5tMkFPQ2Iwd2d5dlA1ZUIydzRLM2N2NUdpVjY2MDJxVmowenRmNjBSYUpqV1k0MksyYWMta3JaWFhhaC1rZ0J6Qmg3QQ?oc=5"
   },
   {
    "airport": "GOJ",
