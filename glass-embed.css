@@ -1,0 +1,50 @@
+/* Liquid glass inside the embedded pages: see-through, so the page's own sky shows behind them. */
+:root{--mute:#474C5B!important;--muted:#474C5B!important;--paper:rgba(255,255,255,.46)!important;--rule:rgba(91,14,22,.15)!important;--line:rgba(91,14,22,.13)!important;--cream2:rgba(91,14,22,.17)!important;
+--glass:linear-gradient(140deg,rgba(255,255,255,.72),rgba(255,255,255,.42) 55%,rgba(255,255,255,.58));
+--edge:inset 0 1px 0 #fff,inset 1px 0 0 rgba(255,255,255,.6),inset 0 0 0 1px rgba(255,255,255,.45),inset 0 -12px 22px -16px #fff,inset 0 -1px 0 rgba(91,14,22,.08);
+--drop:0 1px 2px rgba(74,10,18,.06),0 12px 28px -8px rgba(74,10,18,.16);
+--wine:linear-gradient(170deg,rgba(150,34,47,.94),rgba(91,14,22,.95) 60%,rgba(110,22,32,.95));
+--wedge:inset 0 1px 0 rgba(255,255,255,.5),inset 0 0 0 1px rgba(255,255,255,.14),inset 0 -8px 14px -10px rgba(255,190,190,.55)}
+html,body{background:none!important}
+.card,.card2,.panel,.authbox,.gate,.stat,.prog,.ben,.step,.tier,.sum,.flt,.fare,.day,.hotel,.earn,.note,.opt-box,.path,.offer,.scen,.calc,.summary,.filters,.radio label,.plane,.cfg,.join{border:0!important;box-shadow:var(--edge),var(--drop)!important}
+.card,.card2,.panel,.authbox,.gate,.stat,.prog,.ben,.step,.tier,.sum,.flt,.offer,.scen,.calc,.summary{background:var(--glass);border-radius:24px}
+header .stat{background:none;box-shadow:none!important}
+.card2,.path,.offer,.scen,.flt{overflow:hidden}
+.path,.filters{background:var(--glass);border-radius:22px}.path div.on{background:var(--wine)}
+.fare,.day,.hotel,.earn,.note,.radio label,.cfg{background:var(--glass);border-radius:18px!important}
+.plane{background:var(--glass)}
+.day.on,.fare.on,.hotel.on,.radio label:has(input:checked),.cfg[aria-pressed=true]{background:rgba(255,255,255,.92);box-shadow:inset 0 0 0 2px #5B0E16,var(--drop)!important}
+:has(>.day){padding:6px 4px 14px}
+.hotels .hotel{background:none;box-shadow:none!important;border-bottom:1px solid var(--rule)!important;border-radius:0!important}
+.sum{background:linear-gradient(140deg,rgba(255,255,255,.86),rgba(255,255,255,.7))}
+.chosen,.nowseg,.join{background:var(--wine);box-shadow:var(--wedge),var(--drop)!important;border-radius:22px}
+.join{border-radius:30px}
+button,.btn,.tab,a.book{border-radius:999px!important}
+.btn,a.book,.seg button.on,.tab.on,.chip.on,.filters button.on,.pchip.on,.typenav button[aria-selected=true]{border-color:transparent}
+.btn:not(.ghost),a.book,.seg button.on,.chip.on,.hubs button[aria-pressed=true],.pchip.on,.typenav button[aria-selected=true]{background:var(--wine);color:#fff;box-shadow:var(--wedge),0 8px 18px -6px rgba(91,14,22,.45)}
+.btn.ghost,.tab.on,.acct,.pbtn,.pchip:not(.on),.chip:not(.on),.typenav button:not([aria-selected=true]),.swap,.reset{border:0;background:var(--glass);box-shadow:var(--edge),0 3px 10px -3px rgba(74,10,18,.2)}
+.btn.ghost{color:#5B0E16}.btn.ghost:hover{background:#fff;color:#5B0E16}
+.pbtn{border-radius:18px!important}.pbtn:hover,.pbtn.on{background:var(--wine)}
+.join .btn{background:rgba(255,255,255,.9);color:#5B0E16;box-shadow:var(--edge)}
+.seg,.app .tabs{border:0;border-radius:999px;padding:4px;gap:4px;background:rgba(255,255,255,.45);box-shadow:var(--edge)}
+.seat{border-radius:8px 8px 4px 4px!important}.combo li,.sugg div{border-radius:12px}
+.counter{border:0;border-radius:999px;background:rgba(255,255,255,.65);box-shadow:var(--edge)}
+input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{border:1px solid rgba(91,14,22,.24)!important;background-color:rgba(255,255,255,.74)!important;border-radius:14px!important}
+input:focus,select:focus,textarea:focus{background-color:#fff!important}
+.combo,.sugg{border:0;border-radius:20px;padding:6px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);box-shadow:var(--edge),0 20px 44px -8px rgba(42,8,12,.35)}
+.mod{background:rgba(42,10,16,.34)}.mod .box{border-radius:30px;background:linear-gradient(140deg,rgba(255,255,255,.92),rgba(255,255,255,.8));-webkit-backdrop-filter:blur(26px) saturate(1.8);backdrop-filter:blur(26px) saturate(1.8);box-shadow:var(--edge),0 30px 70px -10px rgba(42,8,12,.5)}
+.pass{border-radius:22px;background:rgba(255,255,255,.9)}
+table{background:none}th{background:none}tbody tr:hover{background:rgba(255,255,255,.5)}
+.photo{border-radius:24px}.tag,.badge{border-radius:99px}
+.hero{border-radius:28px}
+.tabs[role=tablist]:has(>.wrap),body>.tabs{background:none;border:0}
+.legend{border:0;border-radius:18px}
+.tabs button,.tabs button.on{border-bottom:0}.tabs button.on,.tabs button[aria-selected=true]{background:rgba(255,255,255,.9);box-shadow:inset 0 1px 0 #fff,0 2px 8px -2px rgba(74,10,18,.28)}
+.authbox .tabs{border:0;padding:4px;gap:4px;border-radius:999px;background:rgba(255,255,255,.45);box-shadow:var(--edge)}
+/* route map */
+aside{background:rgba(255,255,255,.5);border:0}.mapbox #map{border-radius:0 28px 28px 0}
+.mapbox .legend,.leaflet-bar{background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(12px) saturate(1.6);backdrop-filter:blur(12px) saturate(1.6);box-shadow:var(--edge),var(--drop)!important}
+.leaflet-bar{border:0!important;border-radius:18px!important;overflow:hidden}.leaflet-bar a{background:none}
+.leaflet-tooltip.tip{border-radius:12px}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){:root{--glass:#fff}.combo,.sugg,.mod .box{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media print{.pass,.card,.panel{background:#fff!important;box-shadow:none!important}}
