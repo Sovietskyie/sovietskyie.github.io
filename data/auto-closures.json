@@ -2,6 +2,13 @@
  "closures": [],
  "restrictions": [
   {
+   "airport": "GDZ",
+   "from": "2026-12-27T18:01Z",
+   "to": "2026-12-28T02:01Z",
+   "reason": "Airport restrictions",
+   "source": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE14TUdRV2s4clVKbzVVLWJQdVo5R09tOG1PaEZyLTRBOUx3LVEzWnM4RkpPcU1jemp4SWdoMXJzVV85RWliTUlneG9INF94RHfSAUtBVV95cUxOSWhRa3JldHUyZ2pLT3BabTlVanZ3MzlmRXk0TTRSdEpKcDVCVmVtS25kZ0k4S3Vub3RCVGhyODlMS2dyVmN2TG5FVnc?oc=5"
+  },
+  {
    "airport": "GOJ",
    "from": "2026-12-27T17:05Z",
    "to": "2026-12-28T01:05Z",
