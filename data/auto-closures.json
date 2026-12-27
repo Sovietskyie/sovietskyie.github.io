@@ -1,5 +1,13 @@
 {
- "closures": [],
+ "closures": [
+  {
+   "airport": "KRR",
+   "from": "2026-12-27T02:20Z",
+   "to": "2026-12-27T10:20Z",
+   "reason": "Airport closed",
+   "source": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNV3gwR0RtS21YaGNfWjBET1FhdmR4QkdSNUNPa1BnZ2xQRlZPNjJNMlUtRklVckZoUUIyRVF2SEIxNi1FZUwtTG9CS0pMb25nTndoSHJYaklmVHVwRzlxajJZaUN6WG9Sc0YzOWFMMmRMUXN5OFRrVmYwX2xHM29raVo5WDjSAYgBQVVfeXFMTUg3SWNwOWt2UkROaEo1bEtiM3g1dHNHbTRUMUJiSVpEbFdhWXBZa0lsTUlKajZWdTFXYWtRbTN1OXhzNzRRVWRTN1hPdkU0VHNYWFlkSHF6MDVnZFdJLUtYWEN2SE9sekVVb2ttd0k5UFMwbk9pWWxuSEtKUEZTV3lRSWZLYkprRg?oc=5"
+  }
+ ],
  "restrictions": [
   {
    "airport": "GDZ",
