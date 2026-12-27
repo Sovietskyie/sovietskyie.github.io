@@ -61,3 +61,5 @@ d.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:60;max-
 d.innerHTML='<p style="margin:0;flex:1;min-width:220px">This site keeps only what it needs to work: your sign-in, bookings and language. No advertising or tracking cookies.</p><a href="/legal/cookies/">Cookie details</a><button type="button" style="font:inherit;background:#5B0E16;color:#fff;border:0;border-radius:6px;padding:8px 22px;cursor:pointer">OK</button>';
 d.querySelector('button').onclick=function(){try{localStorage.setItem('sv_cookie','1')}catch(e){}d.remove()};
 function put(){document.body.appendChild(d)}document.body?put():addEventListener('DOMContentLoaded',put)})();
+
+;(function(){try{var k='sov_bookings',b=JSON.parse(localStorage.getItem(k)||'{}'),hit=0;Object.keys(b).forEach(function(r){((b[r]&&b[r].pax)||[]).forEach(function(p){['dob','nat','doc'].forEach(function(x){if(x in p){delete p[x];hit=1}})})});if(hit)localStorage.setItem(k,JSON.stringify(b))}catch(e){}})();

@@ -1,9 +1,16 @@
+function hcHash(s){const K=hcHash.K||(hcHash.K=(()=>{const k=[];for(let n=2;k.length<64;n++){let p=1;for(let d=2;d*d<=n;d++)if(n%d===0){p=0;break}if(p){const c=Math.cbrt(n);k.push((c-Math.floor(c))*4294967296|0)}}return k})()),w=new Int32Array(64),l=s.length;
+ for(let i=0;i<l;i++)w[i>>2]|=s.charCodeAt(i)<<(24-i%4*8);w[l>>2]|=128<<(24-l%4*8);w[15]=l*8;
+ let a=1779033703,b=-1150833019,c=1013904242,d=-1521486534,e=1359893119,f=-1694144372,g=528734635,h=1541459225;const r=(x,n)=>x>>>n|x<<(32-n);
+ for(let i=0;i<64;i++){if(i>15){const x=w[i-15],y=w[i-2];w[i]=w[i-16]+(r(x,7)^r(x,18)^x>>>3)+w[i-7]+(r(y,17)^r(y,19)^y>>>10)|0}
+  const t=h+(r(e,6)^r(e,11)^r(e,25))+(e&f^~e&g)+K[i]+w[i]|0,u=(r(a,2)^r(a,13)^r(a,22))+(a&b^a&c^b&c)|0;h=g;g=f;f=e;e=d+t|0;d=c;c=b;b=a;a=t+u|0}
+ return a+1779033703>>>0}
+async function hcWork(id,bits){for(let n=0;;){for(const end=n+4000;n<end;n++)if(hcHash(id+':'+n)>>>(32-bits)===0)return String(n);await new Promise(r=>setTimeout(r))}}
 function humanCheck(box){
- const u='https://hwfyvogqlvdmortlvfas.supabase.co/rest/v1/rpc/',k='sb_publishable_obDDmHoeywMkwR-VHK-TqA_leTI-_jg';let id=null,kind='image';
+ const u='https://hwfyvogqlvdmortlvfas.supabase.co/rest/v1/rpc/',k='sb_publishable_obDDmHoeywMkwR-VHK-TqA_leTI-_jg';let id=null,kind='image',work=null;
  const rpc=(n,b)=>fetch(u+n,{method:'POST',headers:{apikey:k,'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.ok?r.json():Promise.reject(new Error(n)));
  async function load(msg){id=null;box.innerHTML='<p role="status">Loading the human check…</p>';
   let j;try{j=await rpc('new_check',{p_kind:kind})}catch(e){box.innerHTML='<p role="alert">We could not load the human check.</p><button type="button" class="hcb">Try again</button>';box.querySelector('button').onclick=()=>load();return}
-  id=j.id;const q=kind==='image'?'Type the 5 digits in the picture':'What is '+(+j.a)+' + '+(+j.b)+'?';
+  id=j.id;work=j.bits?hcWork(j.id,+j.bits):null;const q=kind==='image'?'Type the 5 digits in the picture':'What is '+(+j.a)+' + '+(+j.b)+'?';
   box.innerHTML='<label for="hcin">'+q+'</label>'+(kind==='image'?'<div class="hcpic" role="img" aria-label="Picture with five digits">'+j.svg+'</div>':'')+'<input id="hcin" inputmode="numeric" autocomplete="off" maxlength="8" aria-describedby="hcmsg"><div class="hcrow"><button type="button" class="hcb" data-a="new"></button><button type="button" class="hcb" data-a="swap"></button></div><p id="hcmsg" role="alert"></p>';
   box.querySelector('[data-a=new]').textContent=kind==='image'?'New picture':'New question';
   box.querySelector('[data-a=swap]').textContent=kind==='image'?'Cannot see it? Answer a sum instead':'Use a picture instead';
@@ -12,7 +19,7 @@ function humanCheck(box){
  load();
  return{reload:()=>load(),async verify(){const i=box.querySelector('#hcin'),m=box.querySelector('#hcmsg');if(!id||!i)return null;
   if(!i.value.trim()){m.textContent='Please complete the human check.';i.focus();return null}
-  const cur=id;let ok=false;try{ok=await rpc('solve_check',{p_id:cur,p_answer:i.value})}catch(e){m.textContent='We could not load the human check.';return null}
+  const cur=id;let ok=false;try{ok=await rpc('solve_check',work?{p_id:cur,p_answer:i.value,p_work:await work}:{p_id:cur,p_answer:i.value})}catch(e){m.textContent='We could not load the human check.';return null}
   if(ok!==true){await load('That was not right. Here is a new one.');box.querySelector('#hcin').focus();return null}
   return cur}}}
 (function(){

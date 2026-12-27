@@ -174,7 +174,7 @@ const good=b=>b&&Array.isArray(b.segs)&&b.segs.length&&Array.isArray(b.pax)&&b.s
 const SBU='https://hwfyvogqlvdmortlvfas.supabase.co',SBK='sb_publishable_obDDmHoeywMkwR-VHK-TqA_leTI-_jg';
 let sb=null,signed=false;const CLOUD={};
 async function cloud(){try{if(!localStorage.getItem('sb-hwfyvogqlvdmortlvfas-auth-token'))return;
-  const m=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/+esm');sb=m.createClient(SBU,SBK);
+  const m=await import('/lib/supabase-2.121.0.js');sb=m.createClient(SBU,SBK);
   const {data:{user}}=await sb.auth.getUser();if(!user)return;signed=true;await sb.rpc('claim_miles');await pull()}catch(e){}}
 async function pull(){const {data,error}=await sb.from('bookings').select('ref,data,checkin,credited,miles').order('created_at',{ascending:false});if(error)return;
   Object.keys(CLOUD).forEach(k=>delete CLOUD[k]);(data||[]).forEach(r=>{if(good(r.data)&&r.data.ref===r.ref)CLOUD[r.ref]={bk:r.data,done:r.checkin||{},miles:r.miles,credited:r.credited}})}
@@ -182,7 +182,7 @@ const allB=()=>{const o=read('sov_bookings');for(const k in CLOUD)o[k]=CLOUD[k].
 const doneFor=ref=>CLOUD[ref]?CLOUD[ref].done:read('sov_checkin')[ref]||{};
 const ACC=cloud();
 async function takenFor(sg,ref){const set=new Set();Object.entries(read('sov_bookings')).forEach(([k,b])=>{if(k!==ref)(b.segs||[]).forEach(x=>{if(x.no===sg.no&&x.o===sg.o&&x.dep===sg.dep)Object.values(x.seats||{}).forEach(v=>set.add(v))})});
-  try{if(!sb){const m=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/+esm');sb=m.createClient(SBU,SBK)}const {data}=await sb.rpc('taken_seats',{p_no:sg.no,p_o:sg.o,p_dep:new Date(sg.dep).toISOString()});(Array.isArray(data)?data:[]).forEach(v=>set.add(v))}catch(e){}return set}
+  try{if(!sb){const m=await import('/lib/supabase-2.121.0.js');sb=m.createClient(SBU,SBK)}const {data}=await sb.rpc('taken_seats',{p_no:sg.no,p_o:sg.o,p_dep:new Date(sg.dep).toISOString()});(Array.isArray(data)?data:[]).forEach(v=>set.add(v))}catch(e){}return set}
 function when(ms,code){const p=localParts(ms,code);return fmtDate(p.day)+', '+p.hm}
 function alertFor(b){const now=Date.now();let w='';for(const s of b.segs){if(now>=s.dep)continue;const x=disruption(s);if(x&&x.cancel)return '<span class="pill cx">Cancelled</span> ';if(x)w='<span class="pill board">Delayed</span> '}return w}
 async function rebookList(bk,i,box){box.innerHTML='<p role="status">Looking for flights…</p>';const s=bk.segs[i],now=Date.now(),prev=bk.segs[i-1],next=bk.segs[i+1];
