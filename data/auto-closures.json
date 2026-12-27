@@ -1,11 +1,25 @@
 {
  "closures": [
   {
+   "airport": "IJK",
+   "from": "2026-12-27T02:49Z",
+   "to": "2026-12-27T10:49Z",
+   "reason": "Airport closed",
+   "source": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9lYXVROTlHZ1JqUFNEa0ZEbF9mM292Q0U2cFdSZ1JhVUQ5cTktZ3NaNFRFY0hmeEV4azdFX3d3OFg0ZG1fZ3k5cnk4bHI4c3fSAUtBVV95cUxOQVRCb0djaEQxZjY5VUdabUkzYWtxR3NiMS1iVFR6R2wzU3UyWDdiVERrbERwbTVOWlhQdzFQbDV2Z21vREdCM3dHbkU?oc=5"
+  },
+  {
    "airport": "KRR",
    "from": "2026-12-27T02:20Z",
    "to": "2026-12-27T10:20Z",
    "reason": "Airport closed",
    "source": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNV3gwR0RtS21YaGNfWjBET1FhdmR4QkdSNUNPa1BnZ2xQRlZPNjJNMlUtRklVckZoUUIyRVF2SEIxNi1FZUwtTG9CS0pMb25nTndoSHJYaklmVHVwRzlxajJZaUN6WG9Sc0YzOWFMMmRMUXN5OFRrVmYwX2xHM29raVo5WDjSAYgBQVVfeXFMTUg3SWNwOWt2UkROaEo1bEtiM3g1dHNHbTRUMUJiSVpEbFdhWXBZa0lsTUlKajZWdTFXYWtRbTN1OXhzNzRRVWRTN1hPdkU0VHNYWFlkSHF6MDVnZFdJLUtYWEN2SE9sekVVb2ttd0k5UFMwbk9pWWxuSEtKUEZTV3lRSWZLYkprRg?oc=5"
+  },
+  {
+   "airport": "PEE",
+   "from": "2026-12-27T02:52Z",
+   "to": "2026-12-27T10:52Z",
+   "reason": "Airport closed",
+   "source": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9Ea3lldG5pS0ozd0lQdVU0U1hEdzJWdENpaC12dHh5eHBNT2plVDRDZTU1QVFRbXRZYXJkY3haajdhbjE3X1loaU5qcV94a3drb1I5TjItY1o?oc=5"
   }
  ],
  "restrictions": [
