@@ -1,34 +1,4 @@
 {
- "closures": [
-  {
-   "airport": "IJK",
-   "from": "2026-12-27T03:46Z",
-   "to": "2026-12-27T11:46Z",
-   "reason": "Airport closed",
-   "source": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPTWpiSU1vaGR3cU92U2lPM3lKaGdkMVZRb1F2UXhiQW5Ib2xQeHBmaWUwV1Rtd1Yyc3h4NXQwQkpoUFFMTklxT2czMlB2ckhnNEdlaF9abUQwLTlGSWt6cTV0OV83MWdCb0pWdmp2enBobTlPVGxBQmZkbmZubVBiXy1FWFZWNFlYeUl0LU9mNNIBkwFBVV95cUxNMGo4OUtqaXN3UjFZZmZpWE9ZdmR5cmdwdkNud0hmSUVNSTBXMFZZbHZKX1F5aW1RU2RiOEUweUhRdGF4MUlkU3hMTU5peEt2ODNIQUJfRGVOdDg4dnJ6cEJOQzRJckxFVnAtNEphN3ZvSWtIS0xuOEpyZm1qVnBoN0Rib1U2X243TWZiZ0R6U2draFk?oc=5"
-  },
-  {
-   "airport": "PEE",
-   "from": "2026-12-27T03:46Z",
-   "to": "2026-12-27T11:46Z",
-   "reason": "Airport closed",
-   "source": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPTWpiSU1vaGR3cU92U2lPM3lKaGdkMVZRb1F2UXhiQW5Ib2xQeHBmaWUwV1Rtd1Yyc3h4NXQwQkpoUFFMTklxT2czMlB2ckhnNEdlaF9abUQwLTlGSWt6cTV0OV83MWdCb0pWdmp2enBobTlPVGxBQmZkbmZubVBiXy1FWFZWNFlYeUl0LU9mNNIBkwFBVV95cUxNMGo4OUtqaXN3UjFZZmZpWE9ZdmR5cmdwdkNud0hmSUVNSTBXMFZZbHZKX1F5aW1RU2RiOEUweUhRdGF4MUlkU3hMTU5peEt2ODNIQUJfRGVOdDg4dnJ6cEJOQzRJckxFVnAtNEphN3ZvSWtIS0xuOEpyZm1qVnBoN0Rib1U2X243TWZiZ0R6U2draFk?oc=5"
-  }
- ],
- "restrictions": [
-  {
-   "airport": "GOJ",
-   "from": "2026-12-27T11:23Z",
-   "to": "2026-12-27T19:23Z",
-   "reason": "Airport restrictions",
-   "source": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE92bDd2cGg0SzQ1M3NPaGVMZmdmdlFGU3g3c3lRb0RENWxYWkV5dm9ZR1BYejY2OTNjVnNVeExqZWUzaF9BTkFPMmxtZ3dwT0ZuU3d3dmlXaHpvTUtlSnRJdVlIa0g?oc=5"
-  },
-  {
-   "airport": "KZN",
-   "from": "2026-12-27T04:22Z",
-   "to": "2026-12-27T12:22Z",
-   "reason": "Airport restrictions",
-   "source": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBJQlZQNGUtSjJVVnNLZ3ZMU1JOTkpuSzdSY1lvdHB6LU5rcjhOc2ZraS1Cd3RSdzRLUm9oRUlMMlhVMENmbXJMY193MEVQTkpVS05ZR1FWcUx0b25NQ1JRSEU1T2gxVEdPUnNUVA?oc=5"
-  }
- ]
+ "closures": [],
+ "restrictions": []
 }
