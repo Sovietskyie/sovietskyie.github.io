@@ -1,5 +1,5 @@
 <!DOCTYPE html><meta name="robots" content="noindex, nofollow">
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BvACVJxZlErJWqdxYDcUFk+vjwdY87nIL5zLETs5RQ0=' 'sha256-qOinVu8bEg/2n56yDlFXfMc/qisDcPlopu+mzf/1cHA=' 'sha256-y3Ajrudi8xoqJZCsfcuMEdPrTam5eCfeWJdQzpIACmI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://hwfyvogqlvdmortlvfas.supabase.co https://ehthjudmsptplumafglo.supabase.co https://api.open-meteo.com; frame-src 'self' https://live.echoalliances.com; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>try{if(top!==self)parent.location.origin===location.origin||(document.documentElement.style.display='none')}catch(x){document.documentElement.style.display='none'}</script><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BvACVJxZlErJWqdxYDcUFk+vjwdY87nIL5zLETs5RQ0=' 'sha256-Yp+MGBCRkBCGrqJN9BrAjvgjmBbTK44Lgsq+eG0TE14=' 'sha256-qOinVu8bEg/2n56yDlFXfMc/qisDcPlopu+mzf/1cHA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://hwfyvogqlvdmortlvfas.supabase.co https://ehthjudmsptplumafglo.supabase.co https://api.open-meteo.com; frame-src 'self' https://live.echoalliances.com; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>try{if(top!==self)parent.location.origin===location.origin||(document.documentElement.style.display='none')}catch(x){document.documentElement.style.display='none'}</script><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Account · Советские</title>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
@@ -86,11 +86,13 @@ function hcHash(s){const K=hcHash.K||(hcHash.K=(()=>{const k=[];for(let n=2;k.le
  return a+1779033703>>>0}
 async function hcWork(id,bits){for(let n=0;;){for(const end=n+4000;n<end;n++)if(hcHash(id+':'+n)>>>(32-bits)===0)return String(n);await new Promise(r=>setTimeout(r))}}
 function humanCheck(box){
- const u='https://hwfyvogqlvdmortlvfas.supabase.co/rest/v1/rpc/',k='sb_publishable_obDDmHoeywMkwR-VHK-TqA_leTI-_jg';let id=null,kind='image',work=null;
+ const u='https://hwfyvogqlvdmortlvfas.supabase.co/rest/v1/rpc/',k='sb_publishable_obDDmHoeywMkwR-VHK-TqA_leTI-_jg';let id=null,kind='image',work=null,born=0,timer=0;const LIFE=9*6e4;
+ // accept digits typed on any keyboard; for a sum, "7+4=11" counts as 11
+ const digits=s=>{const n=(s.normalize('NFKC').replace(/[\u0660-\u0669\u06F0-\u06F9]/g,c=>c.charCodeAt(0)&15).match(/\d+/g)||[]);return kind==='sum'?n.pop()||'':n.join('')};
  const rpc=(n,b)=>fetch(u+n,{method:'POST',headers:{apikey:k,'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.ok?r.json():Promise.reject(new Error(n)));
  async function load(msg){id=null;box.innerHTML='<p role="status">Loading the human check…</p>';
   let j;try{j=await rpc('new_check',{p_kind:kind})}catch(e){box.innerHTML='<p role="alert">We could not load the human check.</p><button type="button" class="hcb">Try again</button>';box.querySelector('button').onclick=()=>load();return}
-  id=j.id;work=j.bits?hcWork(j.id,+j.bits):null;const q=kind==='image'?'Type the 5 digits in the picture':'What is '+(+j.a)+' + '+(+j.b)+'?';
+  id=j.id;born=Date.now();clearTimeout(timer);timer=setTimeout(()=>{const i=box.querySelector('#hcin');if(i&&!i.value&&document.activeElement!==i)load()},LIFE);work=j.bits?hcWork(j.id,+j.bits):null;const q=kind==='image'?'Type the 5 digits in the picture':'What is '+(+j.a)+' + '+(+j.b)+'?';
   box.innerHTML='<label for="hcin">'+q+'</label>'+(kind==='image'?'<div class="hcpic" role="img" aria-label="Picture with five digits">'+j.svg+'</div>':'')+'<input id="hcin" inputmode="numeric" autocomplete="off" maxlength="8" aria-describedby="hcmsg"><div class="hcrow"><button type="button" class="hcb" data-a="new"></button><button type="button" class="hcb" data-a="swap"></button></div><p id="hcmsg" role="alert"></p>';
   box.querySelector('[data-a=new]').textContent=kind==='image'?'New picture':'New question';
   box.querySelector('[data-a=swap]').textContent=kind==='image'?'Cannot see it? Answer a sum instead':'Use a picture instead';
@@ -99,8 +101,9 @@ function humanCheck(box){
  load();
  return{reload:()=>load(),async verify(){const i=box.querySelector('#hcin'),m=box.querySelector('#hcmsg');if(!id||!i)return null;
   if(!i.value.trim()){m.textContent='Please complete the human check.';i.focus();return null}
-  const cur=id;let ok=false;try{ok=await rpc('solve_check',work?{p_id:cur,p_answer:i.value,p_work:await work}:{p_id:cur,p_answer:i.value})}catch(e){m.textContent='We could not load the human check.';return null}
-  if(ok!==true){await load('That was not right. Here is a new one.');box.querySelector('#hcin').focus();return null}
+  if(Date.now()-born>LIFE){await load('That check ran out of time. Here is a new one.');const n=box.querySelector('#hcin');if(n)n.focus();return null}
+  const cur=id,ans=digits(i.value);let ok=false;try{ok=await rpc('solve_check',work?{p_id:cur,p_answer:ans,p_work:await work}:{p_id:cur,p_answer:ans})}catch(e){m.textContent='We could not load the human check.';return null}
+  if(ok!==true){await load('That was not right. Here is a new one.');const n=box.querySelector('#hcin');if(n)n.focus();return null}
   return cur}}}
 let hc=null;
 function authView(msg='',ok=false){
