@@ -1,11 +1,18 @@
 {
  "closures": [
   {
-   "airport": "IJK",
-   "from": "2026-12-27T02:49Z",
-   "to": "2026-12-27T10:49Z",
+   "airport": "DME",
+   "from": "2026-12-27T01:03Z",
+   "to": "2026-12-27T09:03Z",
    "reason": "Airport closed",
-   "source": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9lYXVROTlHZ1JqUFNEa0ZEbF9mM292Q0U2cFdSZ1JhVUQ5cTktZ3NaNFRFY0hmeEV4azdFX3d3OFg0ZG1fZ3k5cnk4bHI4c3fSAUtBVV95cUxOQVRCb0djaEQxZjY5VUdabUkzYWtxR3NiMS1iVFR6R2wzU3UyWDdiVERrbERwbTVOWlhQdzFQbDV2Z21vREdCM3dHbkU?oc=5"
+   "source": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNMHhKcVc5Zjc4b3lDZVJJalBHUXRMaHlsN0lhX3o3cWhabi1GbnJmMjFkaU8yRmN3VW5nbHFSbHJYVHJqMEF2dTJiU2xjTDE2R2IzZHFNSDMwNGtjY2oxM09nR0dFQWZpT0JPQ0N6SWhUWDQtdHptb3pkY1p0QncxdzBBV0d6N3RBR2VieVZ5WkxjV05ZX1FDNA?oc=5"
+  },
+  {
+   "airport": "IJK",
+   "from": "2026-12-27T03:46Z",
+   "to": "2026-12-27T11:46Z",
+   "reason": "Airport closed",
+   "source": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPTWpiSU1vaGR3cU92U2lPM3lKaGdkMVZRb1F2UXhiQW5Ib2xQeHBmaWUwV1Rtd1Yyc3h4NXQwQkpoUFFMTklxT2czMlB2ckhnNEdlaF9abUQwLTlGSWt6cTV0OV83MWdCb0pWdmp2enBobTlPVGxBQmZkbmZubVBiXy1FWFZWNFlYeUl0LU9mNNIBkwFBVV95cUxNMGo4OUtqaXN3UjFZZmZpWE9ZdmR5cmdwdkNud0hmSUVNSTBXMFZZbHZKX1F5aW1RU2RiOEUweUhRdGF4MUlkU3hMTU5peEt2ODNIQUJfRGVOdDg4dnJ6cEJOQzRJckxFVnAtNEphN3ZvSWtIS0xuOEpyZm1qVnBoN0Rib1U2X243TWZiZ0R6U2draFk?oc=5"
   },
   {
    "airport": "KRR",
@@ -16,10 +23,24 @@
   },
   {
    "airport": "PEE",
-   "from": "2026-12-27T02:52Z",
-   "to": "2026-12-27T10:52Z",
+   "from": "2026-12-27T03:46Z",
+   "to": "2026-12-27T11:46Z",
    "reason": "Airport closed",
-   "source": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9Ea3lldG5pS0ozd0lQdVU0U1hEdzJWdENpaC12dHh5eHBNT2plVDRDZTU1QVFRbXRZYXJkY3haajdhbjE3X1loaU5qcV94a3drb1I5TjItY1o?oc=5"
+   "source": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPTWpiSU1vaGR3cU92U2lPM3lKaGdkMVZRb1F2UXhiQW5Ib2xQeHBmaWUwV1Rtd1Yyc3h4NXQwQkpoUFFMTklxT2czMlB2ckhnNEdlaF9abUQwLTlGSWt6cTV0OV83MWdCb0pWdmp2enBobTlPVGxBQmZkbmZubVBiXy1FWFZWNFlYeUl0LU9mNNIBkwFBVV95cUxNMGo4OUtqaXN3UjFZZmZpWE9ZdmR5cmdwdkNud0hmSUVNSTBXMFZZbHZKX1F5aW1RU2RiOEUweUhRdGF4MUlkU3hMTU5peEt2ODNIQUJfRGVOdDg4dnJ6cEJOQzRJckxFVnAtNEphN3ZvSWtIS0xuOEpyZm1qVnBoN0Rib1U2X243TWZiZ0R6U2draFk?oc=5"
+  },
+  {
+   "airport": "SVO",
+   "from": "2026-12-27T01:03Z",
+   "to": "2026-12-27T09:03Z",
+   "reason": "Airport closed",
+   "source": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNMHhKcVc5Zjc4b3lDZVJJalBHUXRMaHlsN0lhX3o3cWhabi1GbnJmMjFkaU8yRmN3VW5nbHFSbHJYVHJqMEF2dTJiU2xjTDE2R2IzZHFNSDMwNGtjY2oxM09nR0dFQWZpT0JPQ0N6SWhUWDQtdHptb3pkY1p0QncxdzBBV0d6N3RBR2VieVZ5WkxjV05ZX1FDNA?oc=5"
+  },
+  {
+   "airport": "VKO",
+   "from": "2026-12-27T01:03Z",
+   "to": "2026-12-27T09:03Z",
+   "reason": "Airport closed",
+   "source": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNMHhKcVc5Zjc4b3lDZVJJalBHUXRMaHlsN0lhX3o3cWhabi1GbnJmMjFkaU8yRmN3VW5nbHFSbHJYVHJqMEF2dTJiU2xjTDE2R2IzZHFNSDMwNGtjY2oxM09nR0dFQWZpT0JPQ0N6SWhUWDQtdHptb3pkY1p0QncxdzBBV0d6N3RBR2VieVZ5WkxjV05ZX1FDNA?oc=5"
   }
  ],
  "restrictions": [
