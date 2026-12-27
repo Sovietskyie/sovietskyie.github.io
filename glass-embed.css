@@ -48,3 +48,49 @@ aside{background:rgba(255,255,255,.5);border:0}.mapbox #map{border-radius:0 28px
 .leaflet-tooltip.tip{border-radius:12px}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){:root{--glass:#fff}.combo,.sugg,.mod .box{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media print{.pass,.card,.panel{background:#fff!important;box-shadow:none!important}}
+
+/* Night flight for the embedded tools. glass.py joins this to glass-embed.css. */
+:root{color-scheme:dark;--ink:#F8F0F0!important;--mute:#C9B8BB!important;--muted:#C9B8BB!important;--red:#FFB4AE!important;--red2:#FFD0CC!important;--bur:#FFB4AE!important;--bur2:#FFC7C2!important;--bur3:#FF9E97!important;--gold:#E9C06C!important;--ok:#A7DDB0!important;--sea:#160D12!important;
+--paper:rgba(255,255,255,.06)!important;--rule:rgba(255,255,255,.16)!important;--line:rgba(255,255,255,.14)!important;--cream2:rgba(255,255,255,.2)!important;
+--glass:linear-gradient(140deg,rgba(255,255,255,.14),rgba(255,255,255,.055) 58%,rgba(255,255,255,.1));
+--sheet:linear-gradient(140deg,rgba(66,36,44,.96),rgba(34,17,23,.96));
+--edge:inset 0 1px 0 rgba(255,255,255,.34),inset 1px 0 0 rgba(255,255,255,.1),inset 0 0 0 1px rgba(255,255,255,.09),inset 0 -14px 22px -18px rgba(255,255,255,.3);
+--drop:0 16px 34px -16px rgba(0,0,0,.7);
+--wine:linear-gradient(170deg,#BE2F3E,#8A1725 62%,#A02231)}
+body{color:var(--ink)}
+.sum{background:var(--glass)}
+.day.on,.fare.on,.hotel.on,.radio label:has(input:checked),.cfg[aria-pressed=true]{background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 2px #FFB4AE,var(--drop)!important}
+.btn.ghost,.btn.ghost:hover,.tab.on,.acct,.pchip:not(.on),.chip:not(.on),.typenav button,.swap,.reset{color:#fff}
+.btn.ghost:hover,.reset:hover,.pchip:not(.on):hover,.chip:not(.on):hover{background:rgba(255,255,255,.24)}
+.btn:not(.ghost):hover,a.book:hover{background:linear-gradient(170deg,#D23B4B,#9C1C2B 62%,#B42A39);color:#fff}
+.join .btn,.join .btn:hover{background:#fff;color:#5B0E16}
+.path div.on,.tick,.filters button.on,.seg button.on,.badge,.join,.chosen,.nowseg{background:var(--wine);color:#fff}.path div.on *{color:#fff}.tag{background:#2B6B45;color:#fff}.tag.d{background:#80570F}
+.join h2,.join p,.join h3,.chosen *,.nowseg *{color:#fff}.chosen{color:#fff}
+.seg,.app .tabs,.authbox .tabs{background:rgba(255,255,255,.08)}.counter{background:rgba(255,255,255,.09)}
+.tabs button.on,.tabs button[aria-selected=true]{background:rgba(255,255,255,.18);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{color:#fff!important;border-color:rgba(255,255,255,.3)!important;background-color:rgba(255,255,255,.09)!important}
+input:focus,select:focus,textarea:focus{background-color:rgba(255,255,255,.15)!important;border-color:#FFB4AE!important;box-shadow:0 0 0 3px rgba(255,180,174,.25)!important}
+select option{background:#2A151B;color:#fff}::placeholder{color:#C9B8BB!important;opacity:1}
+.combo,.sugg,.mod .box{background:var(--sheet)}.combo li{color:#fff}.combo li:hover,.combo li[aria-selected=true]{background:#8A1725}.sugg div.on,.sugg div:hover,.list li:hover,.list li.hov{background:rgba(255,255,255,.12)}
+.mod{background:rgba(8,3,5,.62)}
+.showpw,.mcx,.hcb,.link{color:#FFB4AE!important}[style*="#8B0000"]{color:#FFB4AE!important}[role=status][style*="#FBEFD9"]{background:#5A3D0C!important;color:#FFE9BF!important}[style*="background:#fff"]{background:#2E171E!important;color:#fff}
+th{border-bottom-color:rgba(255,255,255,.35)}tbody tr:hover{background:rgba(255,255,255,.06)}
+.note{color:var(--ink)}.photo{background:rgba(255,255,255,.06)}#locked i{opacity:.35}
+.ben i{background:rgba(255,255,255,.1)}.bar{background:rgba(255,255,255,.18)}.bar i{background:linear-gradient(90deg,#FF9E97,#D23B4B)}
+.plane:before{border-color:rgba(255,255,255,.3)}
+.app .seat,.app .plane .seat{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.34);color:#fff}.app .seat.exit{border-color:#E9C06C}.app .seat.taken,.slegend i[style*="#E3E6EB"]{background:rgba(255,255,255,.04)!important;border-color:rgba(255,255,255,.08);color:transparent}.app .seat.mine{background:#C4303F;border-color:#FFB4AE}.app .seat.other{background:#7A4350;border-color:#A8707C}
+.pass{--ink:#2A1A1A!important;--mute:#565E70!important;--bur:#5B0E16!important;--bur2:#7A1A24!important;--cream2:#E8EAEF!important;--line:#DDE1E7!important;color-scheme:light;background:#fff;color:#2A1A1A}.pass .ph{background:#5B0E16;color:#fff}
+.eyebrow{color:#FFB4AE}.hero .eyebrow{color:#E8C98A}
+/* route map */
+aside{background:rgba(255,255,255,.05)}.search input{background-color:rgba(255,255,255,.09)!important}
+#map path[fill="#F4F5F7"]{fill:#2C1B22}#map path[fill="#E8EAEF"]{fill:#432731}#map path[stroke="#D5D9E0"]{stroke:#573843}#map path[stroke="#7A1A24"],#map path[stroke="#5B0E16"]{stroke:#FF9E97}#map path[fill="#5B0E16"]{fill:#E4505E}#map path[fill="#fff"]{fill:#FFE4E1}
+.mapbox .legend,.leaflet-bar,.leaflet-control-attribution{background:rgba(40,20,27,.86)!important;color:#fff}.leaflet-bar a,.leaflet-control-attribution a{background:none!important;color:#fff!important;border-color:rgba(255,255,255,.14)!important}
+.leaflet-tooltip.tip{background:#8A1725;color:#fff}.leaflet-tooltip.lbl{color:#fff;text-shadow:0 0 4px #12080B,0 0 4px #12080B,0 0 4px #12080B}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){:root{--glass:#2A151B;--sheet:#2A151B}.combo,.sugg,.mod .box{background:#2A151B}}
+@media print{:root{color-scheme:light;--ink:#2A1A1A!important;--mute:#565E70!important;--muted:#565E70!important;--red:#5B0E16!important;--bur:#5B0E16!important}html,body{background:#fff!important}}
+.cl p,.cl li,.cl b,.clause p,.wrap .cl *{color:var(--ink)}.toc b,.cl>span:first-child{color:#E9C06C!important}
+.exitrow,.exitrow span{color:#9BDCAE!important}.seat.cF,.sw.cF{box-shadow:inset 0 0 0 1.5px #FF9E97}.seat.cC,.sw.cC{box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.fare,.pbtn small,.fare li{color:var(--ink)}.pass{--bur3:#7A1A24!important}
+.fnb{color:#FFB4AE!important}.days i.on{background:#A02231!important;color:#fff!important}
+td .bar{background:#E4505E;opacity:1}
+.px small{color:#7FD08F!important}
