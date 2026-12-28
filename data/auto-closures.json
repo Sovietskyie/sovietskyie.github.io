@@ -2,13 +2,6 @@
  "closures": [],
  "restrictions": [
   {
-   "airport": "AER",
-   "from": "2026-12-28T09:00Z",
-   "to": "2026-12-28T17:00Z",
-   "reason": "Airport restrictions",
-   "source": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5RTVY5X2ZuOEJnZ25UZnhGYTdUUVJJZ194eFJQUVp1V0hQRTZpdk1wS2FkckFWRjFWcnhKOHBHNks2aFZxVzZIZDdwSQ?oc=5"
-  },
-  {
    "airport": "GDZ",
    "from": "2026-12-28T15:28Z",
    "to": "2026-12-28T23:28Z",
