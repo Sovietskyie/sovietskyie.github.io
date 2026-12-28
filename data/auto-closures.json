@@ -1,27 +1,26 @@
 {
- "closures": [
+ "closures": [],
+ "restrictions": [
   {
    "airport": "AER",
-   "from": "2026-12-28T04:56Z",
-   "to": "2026-12-28T12:56Z",
-   "reason": "Airport closed",
-   "source": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE45MjNLTHpVbHFaaWFRbEw3UThBdW1SNkFhaVZqZXJaT1VGcjZXRWctQmJZUjdyQnlGQS1RYlFpYlJrNFRxaVE?oc=5"
+   "from": "2026-12-28T06:41Z",
+   "to": "2026-12-28T14:41Z",
+   "reason": "Airport restrictions",
+   "source": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQRmE5X0s1VGJVME9qTWJMRUUxaDBLT2pPdHR5NjJmbVRmSFpobFh6UmtoYWpPdkZXLUdJQkJEM28xZkdPU1hFSXB3QlNQc3JCYjVDQ2hEd1pjclhBVzZOLTdFTy1DR2JXQ0pvc2pXSURjTFg4UXBfWWo3bC1zVkhCWmg0ZlNqeTRIWDdOQ04tUGRTSlpORnJxUElkNA?oc=5"
   },
-  {
-   "airport": "KRR",
-   "from": "2026-12-28T04:56Z",
-   "to": "2026-12-28T12:56Z",
-   "reason": "Airport closed",
-   "source": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE45MjNLTHpVbHFaaWFRbEw3UThBdW1SNkFhaVZqZXJaT1VGcjZXRWctQmJZUjdyQnlGQS1RYlFpYlJrNFRxaVE?oc=5"
-  }
- ],
- "restrictions": [
   {
    "airport": "GDZ",
    "from": "2026-12-28T04:10Z",
    "to": "2026-12-28T12:10Z",
    "reason": "Airport restrictions",
    "source": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5uS184RHg0YW1QWlc2QWV5TTE1aHJRVkZMaWtDNVpyNFNxenlrcVI0cm1iUUhHUGpUdFJ5WVZFdXcwTm9uRExLVUkzTQ?oc=5"
+  },
+  {
+   "airport": "KRR",
+   "from": "2026-12-28T06:41Z",
+   "to": "2026-12-28T14:41Z",
+   "reason": "Airport restrictions",
+   "source": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQRmE5X0s1VGJVME9qTWJMRUUxaDBLT2pPdHR5NjJmbVRmSFpobFh6UmtoYWpPdkZXLUdJQkJEM28xZkdPU1hFSXB3QlNQc3JCYjVDQ2hEd1pjclhBVzZOLTdFTy1DR2JXQ0pvc2pXSURjTFg4UXBfWWo3bC1zVkhCWmg0ZlNqeTRIWDdOQ04tUGRTSlpORnJxUElkNA?oc=5"
   }
  ]
 }
