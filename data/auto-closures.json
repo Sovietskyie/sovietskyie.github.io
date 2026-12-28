@@ -3,10 +3,10 @@
  "restrictions": [
   {
    "airport": "AER",
-   "from": "2026-12-28T07:07Z",
-   "to": "2026-12-28T15:07Z",
+   "from": "2026-12-28T09:00Z",
+   "to": "2026-12-28T17:00Z",
    "reason": "Airport restrictions",
-   "source": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBnbjBrSzA1SldtUFNnT1pRdFVHaGJFZGg1OUdNeEJ2NjBTanZjZE5hRldDRGRiVktJX1RBd09NSml2dGF2NVpWN0c0MHhRNkHSAUtBVV95cUxQM0pFWFRJSzdZNjVwQWYzUl8xdVg4MkVpWWE4MzZaUm9qcjNZb0NwSVBIcEpWX0Y3My1rTWd6Y1NwZ3NTRXZNQ2lndDQ?oc=5"
+   "source": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5RTVY5X2ZuOEJnZ25UZnhGYTdUUVJJZ194eFJQUVp1V0hQRTZpdk1wS2FkckFWRjFWcnhKOHBHNks2aFZxVzZIZDdwSQ?oc=5"
   }
  ]
 }
