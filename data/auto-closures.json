@@ -8,5 +8,13 @@
    "source": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQa21FeGljcDZZRlhMbEN2WWRRS3N3MkF4SEJjMWluR0E2dS1BeExuRmxPdnhIeG1MaHJ1UWtLeW5rNU9qdDhhQTdvRTZKbzA3MFFyZUNLSXNiUy1ZM3d4UkVlaGZsc0NhOUJOaDE1cDA5UlNJVzdXUHpYSGNQdDV3TDU2ODBETlk5ZXBTV0R3Yw?oc=5"
   }
  ],
- "restrictions": []
+ "restrictions": [
+  {
+   "airport": "GDZ",
+   "from": "2026-12-28T22:37Z",
+   "to": "2026-12-29T06:37Z",
+   "reason": "Airport restrictions",
+   "source": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNWG1sQWVRajdETl81NjIzUHBEZ2I4YXNoTzlLTXA0UzN5bVpNWGd0QjRFZk92Rm5wQnF2UEVVdTFBM0pRRkpGbzRTM1FFVU5OVVBrbGJINTlMNFMycWpuTExYVGVIODd0VzhDRmRWbTlJam4zN2RQNTVKc01JM29YU2lqSHdYUUtiNVF3LW5URGp6LTNyTl9pNFNuR25WVzNNNmZpMmdFVHR1NFUwRUFmSU1pTTJqWEhwYXcwLXlxd2c?oc=5"
+  }
+ ]
 }
