@@ -1,13 +1,6 @@
 {
  "closures": [
   {
-   "airport": "ARH",
-   "from": "2026-12-29T13:25Z",
-   "to": "2026-12-29T21:25Z",
-   "reason": "Airport closed",
-   "source": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1uNTBYa3ZHRGJzem5tM3Q4T1J5aFBOV2NlVkxVWlJBM3M0LWVkQk5HZ3lKSWx5MHc3M0xJS1Y2Y1dUbWZ2TG85X3hjbXFZZG5BQ1EyMkpjcDFWMXUxTWc?oc=5"
-  },
-  {
    "airport": "LED",
    "from": "2026-12-29T15:53Z",
    "to": "2026-12-29T23:53Z",
