@@ -1,4 +1,19 @@
 {
- "closures": [],
+ "closures": [
+  {
+   "airport": "ARH",
+   "from": "2026-12-29T13:25Z",
+   "to": "2026-12-29T21:25Z",
+   "reason": "Airport closed",
+   "source": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1uNTBYa3ZHRGJzem5tM3Q4T1J5aFBOV2NlVkxVWlJBM3M0LWVkQk5HZ3lKSWx5MHc3M0xJS1Y2Y1dUbWZ2TG85X3hjbXFZZG5BQ1EyMkpjcDFWMXUxTWc?oc=5"
+  },
+  {
+   "airport": "KGD",
+   "from": "2026-12-29T13:21Z",
+   "to": "2026-12-29T21:21Z",
+   "reason": "Airport closed",
+   "source": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNdFd6WTBSMWFCN3k0TU9sVlU5akQ4MXphYjVkYl9fcFZaTTFGazRYS1RYXzFlOEZYbTFfZm9ZbWpjWHkzYVE3LXJYOE44Nnh4QlNKMDB5ak5QR2dZYkg1VmxDMGM2SXJrcDlQZ1NueDFxQ2Ztc3Vjb2JFZlVDQnNKbUJFX2dUTXRzcjYzUXJXZC1PUW01TTYxdHo2NmVJbUxZdkF5bmFzSdIBrAFBVV95cUxPeHNpNVFHRW12M0FCUUhFVHhPc3h3YVpheWFuelVMamozaXV6cVBZa0VPMjRHX05YLUNDRnhHYzBxbGU5SnpPRmxVR2hvdVZNd3JZVzl6bmJGMGNGbTdpSUpJcnM0SmFoMWMwYUppbksyV05EcHBab2dDX3F4LUxIT3VGOXExdGVzWm5GeS1qdVRvaVAtOFNWVERSZG5DdUg2djVhc0FpWldwT1Zv?oc=5"
+  }
+ ],
  "restrictions": []
 }
