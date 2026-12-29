@@ -1,6 +1,13 @@
 {
  "closures": [
   {
+   "airport": "KGD",
+   "from": "2026-12-29T19:06Z",
+   "to": "2026-12-30T03:06Z",
+   "reason": "Airport closed",
+   "source": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPRV8yS2FiOUwyWnotdjhuLWlMLXVkOFZGaDRUNjEtd0pyVEFWWU92MVY2ZWlUbndGcmxsRng1Q1NOZWZtMjdMbzhQYnJPNlpQUEN6TUdJYVVGRVQ3ZHY4VnA2aGlxU2pvRXNRUmsyTC1jUGUzRTNOYU14NnRkNi1EM2lIV2d4cDZOVzZyQXk5dFNlYmNXclNMbV9sZw?oc=5"
+  },
+  {
    "airport": "LED",
    "from": "2026-12-29T15:53Z",
    "to": "2026-12-29T23:53Z",
