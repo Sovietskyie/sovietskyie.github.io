@@ -1,13 +1,5 @@
 {
- "closures": [
-  {
-   "airport": "GSV",
-   "from": "2026-12-29T00:30Z",
-   "to": "2026-12-29T08:30Z",
-   "reason": "Airport closed",
-   "source": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPOVVyR1Azdk96dnkwTG0zYmpPWmhDc1RZZUNlN3BPTk8wYXVhVDBVVm5JVEVPM0JsTHg5ejZ5aGtPeGNQa1VuU2R5TjE5U0ZaNzVST3FsdW1Ea1gzeHE1TEpMZ2lwRGNhYWtaN1ZpVFR0ZEJlREVpaU1uSFdwUVdEZjdGTW9IaFlBejhvc2xuRdIBkwFBVV95cUxQMHFFdmxJYUlhc3M5d1R5U19nankxYkNoUlJiTmh2a3BwR0hhclcwUWhRM1lDbEx0dWpIWmhIVTRKNHY0eDZVYWRncTRYeURyY3ZEazlnODZmOV9idldvazlfNzludnRpdklLM2lFdnFIMGJZcnhyX05nOG4xN1VHTENtRTNGZzdxcVFIbmMwTFJhZWc?oc=5"
-  }
- ],
+ "closures": [],
  "restrictions": [
   {
    "airport": "KUF",
