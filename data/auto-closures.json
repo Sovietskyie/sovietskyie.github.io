@@ -1,12 +1,4 @@
 {
  "closures": [],
- "restrictions": [
-  {
-   "airport": "KUF",
-   "from": "2026-12-29T05:16Z",
-   "to": "2026-12-29T13:16Z",
-   "reason": "Airport restrictions",
-   "source": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOZVdTZXBfNWxqYVNmYWprNTRRbF9VREd6OFYtUUtvakgtSEpuMzNaaTlOc0lwa1BqY0dTQXhCWng5WTdYcjg2Mk9HTXlkLTQ3enk3QWJWdWdZWXFtR2JlRTFwbEdFTkVoMlJSUGp2WHZaUnVXazdqRlVIdVJNT3AzSy1KZFpLMEdrRjlKUzliNWlNSk9Rbl9DNFlPTjNYYkRnSm5TTzBPQQ?oc=5"
-  }
- ]
+ "restrictions": []
 }
