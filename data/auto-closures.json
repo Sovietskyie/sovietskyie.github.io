@@ -8,5 +8,13 @@
    "source": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOblpJX25xeW04RUJqRHB3dG5QMGJzMDUyd0s3NGNxVW81YXBZc1U3MUlZRF84R252cy1MUUtvOS12ZkdGb2tjOVI1R0YySUdFdDctNUxMRGUxbjRlb2IyOGZKZktfNHNmUGNDLWtVaTZ4ekRmWlZkZ09SQkFUN05zanVra2R2RXY4MFc0NHRkUXJNOU5nbnRhcEJ3?oc=5"
   }
  ],
- "restrictions": []
+ "restrictions": [
+  {
+   "airport": "PEE",
+   "from": "2026-12-29T21:14Z",
+   "to": "2026-12-30T05:14Z",
+   "reason": "Airport restrictions",
+   "source": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQRUFEUjNRbnhaQ1g3QjI2SUZUbGF1bXdqSTJTQk8yVUVtU2xMRG1VNl9tZ0hMMGhJME1PTnc5dHVrUXZUMmdaVGNkWDl4ZzV0LUtDazZXUzRWTUZYUERVd3NJdWRhalNXSDFOUFpHcW5HUlZYbU1jb3pVTGpUa1FETk1JS1VIVjkyaWNwQUxnc3JCMzF2SDdBcDNCZXFRUEZKQUlHbm5wd0F3Q1I3RVV0dzZiQVFsM0dPbTFQV2hmY2lSYW8?oc=5"
+  }
+ ]
 }
