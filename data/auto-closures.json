@@ -1,18 +1,11 @@
 {
  "closures": [
   {
-   "airport": "KGD",
-   "from": "2026-12-29T19:06Z",
-   "to": "2026-12-30T03:06Z",
+   "airport": "GSV",
+   "from": "2026-12-29T20:17Z",
+   "to": "2026-12-30T04:17Z",
    "reason": "Airport closed",
-   "source": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPRV8yS2FiOUwyWnotdjhuLWlMLXVkOFZGaDRUNjEtd0pyVEFWWU92MVY2ZWlUbndGcmxsRng1Q1NOZWZtMjdMbzhQYnJPNlpQUEN6TUdJYVVGRVQ3ZHY4VnA2aGlxU2pvRXNRUmsyTC1jUGUzRTNOYU14NnRkNi1EM2lIV2d4cDZOVzZyQXk5dFNlYmNXclNMbV9sZw?oc=5"
-  },
-  {
-   "airport": "LED",
-   "from": "2026-12-29T15:53Z",
-   "to": "2026-12-29T23:53Z",
-   "reason": "Airport closed",
-   "source": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOeXZIa0NLaUlkbnFPYjlHaHhtSDdndGlGazN3a243NWdDY0ZHZTJEdFJBYWtwZDN4TkZsOXJTVkN1VlZqMGU1bmhOOWNrVDNoY3NWbDNib1lSaXhka3oxdXdpaEFpbW8ySElvcGZHTWJ0dlpZaWZyM1N3bHlGV1ZqTm1ZVDFPOUpzV0hFQ2xKMUVvZXR5ZWt2WFNSeFlfUWlNUEpLVkVn0gGqAUFVX3lxTE5DUzFuN0tTU2dMa2x5YWdoVXgzb2JhQWlRVDQ2ODhKakY4dmd4ZWFFZE1CeDU0UlJJc2JHQV9RcE1BbGhBZHdpUGxnRFRNc2hWaVR2RUpVTEhJSURldUFXSjYwN1ltNlBLYUxRN0p2RU0xaUNkRGM2LWM0MUhwOWpQVzEtR3Uxb3JrV0lheUZLUEduazg1WlFLcTNXc0JiLWJHMmltMy1hYUV3?oc=5"
+   "source": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOblpJX25xeW04RUJqRHB3dG5QMGJzMDUyd0s3NGNxVW81YXBZc1U3MUlZRF84R252cy1MUUtvOS12ZkdGb2tjOVI1R0YySUdFdDctNUxMRGUxbjRlb2IyOGZKZktfNHNmUGNDLWtVaTZ4ekRmWlZkZ09SQkFUN05zanVra2R2RXY4MFc0NHRkUXJNOU5nbnRhcEJ3?oc=5"
   }
  ],
  "restrictions": []
