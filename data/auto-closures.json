@@ -53,10 +53,17 @@
  "restrictions": [
   {
    "airport": "GDZ",
-   "from": "2026-12-29T23:50Z",
-   "to": "2026-12-30T07:50Z",
+   "from": "2026-12-30T01:41Z",
+   "to": "2026-12-30T09:41Z",
    "reason": "Airport restrictions",
-   "source": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9wOTVtdkFqc1gtWkNoNE5wNzd2YVJ3N25vRzNTT1lRbkI2cnRzdGVNeXRnUE9ONWtONkRSUGxaZl9KaFZvRWJnSmNwaG9mRWfSAUtBVV95cUxQcDJseTlrbFR1TDdpZDJXQmM3b2RISjJZM1pYMzlHZWlPM0w5eGVweV9Fb1hQUXF3ZHRTSElEendYMnVkZ3BURFNETkE?oc=5"
+   "source": "https://news.google.com/rss/articles/CBMixAFBVV95cUxObWZMUGxkV2l0S2R3UFVhWHhUOFZFX2N2SEZwbHlyRWgxenhQZFdBeTQ4TkVCNFViTEZIZ1JJUWRuZzFBYnhnY3RBbmw0RW55UTZQeXp0VUtKS0VxaGctWGxTbHpwd0ZiOHVuTmR2dEVld09kcWtJS2dYYWZEaE5ZVXBNdFpOanJJVnVwcUV3TmRrcVA4c2NadTlDZ3lHZUZPQlFPU0lYZVJLY2VOU2pmc2QxWTRLM2JtQmhRSTFUZ1JwdF9N?oc=5"
+  },
+  {
+   "airport": "KRR",
+   "from": "2026-12-30T01:37Z",
+   "to": "2026-12-30T09:37Z",
+   "reason": "Airport restrictions",
+   "source": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQeUUtWWpkRjk2WW1GcjB2Z0dxakdNcmpWNTY1dkdvODJsSHM2eDVlU2lrM3Q5N19XUVl1NG5WZlh6Q0hSTTFDOG03LU94SjJzX3MxN2doSUM1Q19iSjdIV2hid2ttT0RkSFF3YjkyM2pIWDJBMG1MWW0ybW9QZ1FmY1N5NXlKd3IzYkdCczZEN0dkX014bHhQcGcwZkVpTnc4aGs2TmRsTm1lUnlpLXAzbE9tTXctZkNjdElBcjFDMzNiZw?oc=5"
   }
  ]
 }
