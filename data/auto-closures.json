@@ -17,17 +17,10 @@
   },
   {
    "airport": "KRR",
-   "from": "2026-12-30T06:52Z",
-   "to": "2026-12-30T14:52Z",
+   "from": "2026-12-30T08:02Z",
+   "to": "2026-12-30T16:02Z",
    "reason": "Airport restrictions",
    "source": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNbU90VThJTGozM2F6amVyZnFmb2lGYlN3UEdrSG56eTJSUmt3OVpoQW84QmxobzBLQU1TS0E2ODNWSnhfQVBoWHRaekx3WDNpOXlfNURTb0txRlE3MG5tMy15d1ljRWVhZmo1cEp1dU9tYVJudzZ5a2VOQ1NwX0p0bUtjUG1NY3VMVnd3OHFvLWN5R25mM0xMNkdRTFQ4SS14OGJfNnpYcUZCYXJFZUVQSGVLTHU4Mk0?oc=5"
-  },
-  {
-   "airport": "KZN",
-   "from": "2026-12-30T05:05Z",
-   "to": "2026-12-30T13:05Z",
-   "reason": "Airport restrictions",
-   "source": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNTHdqZ3h1am14RXhMdWdPcnIxcExWQ0FnTVlzREFYU21wZmNmZ3d3Mk9zRHhLZ2NWUEdiTEl1RDB5SWM4X1JwanJFS3JsRkxueWR3UFdNMUNpM0VKenEtUEJ4bFZxQ1ZRVWxSV3J0em5uTVVWMHZERTk4N2R1a3NmaHpqY1hOY2RpNi1QdDZiXzBZMXhRN0hVMEFobnNDVlVkQUlYcFMyMA?oc=5"
   },
   {
    "airport": "VKO",
