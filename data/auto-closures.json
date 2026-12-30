@@ -15,6 +15,13 @@
    "to": "2026-12-30T20:30Z",
    "reason": "Airport restrictions",
    "source": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9OTnlYdGVGTEhFRVd6c0t6SEVWZVg4eGg4d2Z3RDltc2hVaVV4V3FOLXR1Q2NibmJqUXVia2hvRkxid0gyN0dXRFBOQQ?oc=5"
+  },
+  {
+   "airport": "KRR",
+   "from": "2026-12-30T18:50Z",
+   "to": "2026-12-31T02:50Z",
+   "reason": "Airport restrictions",
+   "source": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE93Wnd5MnNtOGxpNlhsOGVqaHM3Z09WQVN3d25ReU96UVI3cjQ3bzZ6WWEwZ213dXJXVnZfelhBV2ZrN0x0QVphU3l2Zw?oc=5"
   }
  ]
 }
