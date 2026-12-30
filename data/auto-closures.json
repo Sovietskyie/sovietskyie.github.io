@@ -1,5 +1,20 @@
 {
- "closures": [],
+ "closures": [
+  {
+   "airport": "DME",
+   "from": "2026-12-30T09:14Z",
+   "to": "2026-12-30T17:14Z",
+   "reason": "Airport closed",
+   "source": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQeWVrNVVKc0JxOW0ya2ozZThlXzJVYjdsYUlOVDFMSnZKeUhVekEzbGVYQTNsb3dmTlVzVWJsNVZfakMya0tTUjJYM0FDTVpqZUxrLWlfdm5lQURaejFaMDBlX1R0X1QyRV9hVXZBanZiVk9EbGc3NUc5aC10MlZCbnJIa0lOVGJVb1V4cDFvQ1NtTWxFWkp1WTdB?oc=5"
+  },
+  {
+   "airport": "VKO",
+   "from": "2026-12-30T09:14Z",
+   "to": "2026-12-30T17:14Z",
+   "reason": "Airport closed",
+   "source": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQeWVrNVVKc0JxOW0ya2ozZThlXzJVYjdsYUlOVDFMSnZKeUhVekEzbGVYQTNsb3dmTlVzVWJsNVZfakMya0tTUjJYM0FDTVpqZUxrLWlfdm5lQURaejFaMDBlX1R0X1QyRV9hVXZBanZiVk9EbGc3NUc5aC10MlZCbnJIa0lOVGJVb1V4cDFvQ1NtTWxFWkp1WTdB?oc=5"
+  }
+ ],
  "restrictions": [
   {
    "airport": "KRR",
