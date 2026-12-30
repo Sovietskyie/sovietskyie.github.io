@@ -1,21 +1,13 @@
 {
- "closures": [
+ "closures": [],
+ "restrictions": [
   {
    "airport": "DME",
-   "from": "2026-12-30T09:14Z",
-   "to": "2026-12-30T17:14Z",
-   "reason": "Airport closed",
-   "source": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQeWVrNVVKc0JxOW0ya2ozZThlXzJVYjdsYUlOVDFMSnZKeUhVekEzbGVYQTNsb3dmTlVzVWJsNVZfakMya0tTUjJYM0FDTVpqZUxrLWlfdm5lQURaejFaMDBlX1R0X1QyRV9hVXZBanZiVk9EbGc3NUc5aC10MlZCbnJIa0lOVGJVb1V4cDFvQ1NtTWxFWkp1WTdB?oc=5"
+   "from": "2026-12-30T09:45Z",
+   "to": "2026-12-30T17:45Z",
+   "reason": "Airport restrictions",
+   "source": "https://news.google.com/rss/articles/CBMingFBVV95cUxPdEh3ckRyenFITHV3MFdxZFpnLXFiRWx2RnJ6WWkzaERpdHhoNDFjUGlWbnJkR0tpVmhHaUxWaXpWd2kxejU1ZkUwQ3h1c3VVLVQ0U1FEZzBxLV9OVlhJV241TVUycEoyZnVRaWFiS2xteWR2eS1NMlFLZVZBTUF6VndHNnA0eUd4OEl5eWtSVENSWDJtT2FOcjRwOUJvQQ?oc=5"
   },
-  {
-   "airport": "VKO",
-   "from": "2026-12-30T09:14Z",
-   "to": "2026-12-30T17:14Z",
-   "reason": "Airport closed",
-   "source": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQeWVrNVVKc0JxOW0ya2ozZThlXzJVYjdsYUlOVDFMSnZKeUhVekEzbGVYQTNsb3dmTlVzVWJsNVZfakMya0tTUjJYM0FDTVpqZUxrLWlfdm5lQURaejFaMDBlX1R0X1QyRV9hVXZBanZiVk9EbGc3NUc5aC10MlZCbnJIa0lOVGJVb1V4cDFvQ1NtTWxFWkp1WTdB?oc=5"
-  }
- ],
- "restrictions": [
   {
    "airport": "KRR",
    "from": "2026-12-30T06:52Z",
@@ -29,6 +21,13 @@
    "to": "2026-12-30T13:05Z",
    "reason": "Airport restrictions",
    "source": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNTHdqZ3h1am14RXhMdWdPcnIxcExWQ0FnTVlzREFYU21wZmNmZ3d3Mk9zRHhLZ2NWUEdiTEl1RDB5SWM4X1JwanJFS3JsRkxueWR3UFdNMUNpM0VKenEtUEJ4bFZxQ1ZRVWxSV3J0em5uTVVWMHZERTk4N2R1a3NmaHpqY1hOY2RpNi1QdDZiXzBZMXhRN0hVMEFobnNDVlVkQUlYcFMyMA?oc=5"
+  },
+  {
+   "airport": "VKO",
+   "from": "2026-12-30T09:45Z",
+   "to": "2026-12-30T17:45Z",
+   "reason": "Airport restrictions",
+   "source": "https://news.google.com/rss/articles/CBMingFBVV95cUxPdEh3ckRyenFITHV3MFdxZFpnLXFiRWx2RnJ6WWkzaERpdHhoNDFjUGlWbnJkR0tpVmhHaUxWaXpWd2kxejU1ZkUwQ3h1c3VVLVQ0U1FEZzBxLV9OVlhJV241TVUycEoyZnVRaWFiS2xteWR2eS1NMlFLZVZBTUF6VndHNnA0eUd4OEl5eWtSVENSWDJtT2FOcjRwOUJvQQ?oc=5"
   }
  ]
 }
