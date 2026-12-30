@@ -10,13 +10,6 @@
  ],
  "restrictions": [
   {
-   "airport": "GDZ",
-   "from": "2026-12-30T12:30Z",
-   "to": "2026-12-30T20:30Z",
-   "reason": "Airport restrictions",
-   "source": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9OTnlYdGVGTEhFRVd6c0t6SEVWZVg4eGg4d2Z3RDltc2hVaVV4V3FOLXR1Q2NibmJqUXVia2hvRkxid0gyN0dXRFBOQQ?oc=5"
-  },
-  {
    "airport": "KRR",
    "from": "2026-12-30T18:50Z",
    "to": "2026-12-31T02:50Z",
