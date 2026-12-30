@@ -1,6 +1,13 @@
 {
  "closures": [
   {
+   "airport": "CSY",
+   "from": "2026-12-29T22:36Z",
+   "to": "2026-12-30T06:36Z",
+   "reason": "Airport closed",
+   "source": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5va3dYMTFiWDI1VHZLblM5TnpvYVFQbG41VzNkX1UzYVItallEekFJcEFwNlAyZlhlNkxJM0xIY1ZpeVdSZnlmbjNB?oc=5"
+  },
+  {
    "airport": "GSV",
    "from": "2026-12-29T20:17Z",
    "to": "2026-12-30T04:17Z",
@@ -15,11 +22,25 @@
    "source": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNdV9BaV9DOE5mZVoza2tfNmhxcml0MHhYQUdEcWZaUXpocXhjTjFqZXY2OXpQRmY0QWNjNXc5dnN2Nm5GTHpfb0VfZW0zY2V4Vmg1cTA3T1JKcFJfU1NFTHlyeEJ4WVZWc2dLMTl3RkRYWnd5MnBLalZlQW5xRWNEMTVuWEFYTi11RUdIU0t6UURDa3FpSDdfazlzb1NweTI3empnazl4bndRUQ?oc=5"
   },
   {
+   "airport": "KZN",
+   "from": "2026-12-29T22:36Z",
+   "to": "2026-12-30T06:36Z",
+   "reason": "Airport closed",
+   "source": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5va3dYMTFiWDI1VHZLblM5TnpvYVFQbG41VzNkX1UzYVItallEekFJcEFwNlAyZlhlNkxJM0xIY1ZpeVdSZnlmbjNB?oc=5"
+  },
+  {
    "airport": "LED",
    "from": "2026-12-29T21:42Z",
    "to": "2026-12-30T05:42Z",
    "reason": "Airport closed",
    "source": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNdV9BaV9DOE5mZVoza2tfNmhxcml0MHhYQUdEcWZaUXpocXhjTjFqZXY2OXpQRmY0QWNjNXc5dnN2Nm5GTHpfb0VfZW0zY2V4Vmg1cTA3T1JKcFJfU1NFTHlyeEJ4WVZWc2dLMTl3RkRYWnd5MnBLalZlQW5xRWNEMTVuWEFYTi11RUdIU0t6UURDa3FpSDdfazlzb1NweTI3empnazl4bndRUQ?oc=5"
+  },
+  {
+   "airport": "NBC",
+   "from": "2026-12-29T22:36Z",
+   "to": "2026-12-30T06:36Z",
+   "reason": "Airport closed",
+   "source": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5va3dYMTFiWDI1VHZLblM5TnpvYVFQbG41VzNkX1UzYVItallEekFJcEFwNlAyZlhlNkxJM0xIY1ZpeVdSZnlmbjNB?oc=5"
   },
   {
    "airport": "ULV",
@@ -29,5 +50,13 @@
    "source": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQOHg4VHVSQXZSOVZoOU9UaGZGS2otdDJPNkJ1bXoyVk1kM3hjQU1nOGtOQWR0dkFRRlJzZmFVSnZCTExtVDVUWDV2NU1UU2NINnhCcTJfdkxPRWxyQTVWYkNZODRjSUppOWM5Z1hvS1p0TV9qUU1KekRHY2ZMZGJNdHZKNFJpa3RWenVVRXlUTkNXZkFUZElmN3dkWmF1bGR2SjdlaFdMdVE?oc=5"
   }
  ],
- "restrictions": []
+ "restrictions": [
+  {
+   "airport": "GDZ",
+   "from": "2026-12-29T23:50Z",
+   "to": "2026-12-30T07:50Z",
+   "reason": "Airport restrictions",
+   "source": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9wOTVtdkFqc1gtWkNoNE5wNzd2YVJ3N25vRzNTT1lRbkI2cnRzdGVNeXRnUE9ONWtONkRSUGxaZl9KaFZvRWJnSmNwaG9mRWfSAUtBVV95cUxQcDJseTlrbFR1TDdpZDJXQmM3b2RISjJZM1pYMzlHZWlPM0w5eGVweV9Fb1hQUXF3ZHRTSElEendYMnVkZ3BURFNETkE?oc=5"
+  }
+ ]
 }
