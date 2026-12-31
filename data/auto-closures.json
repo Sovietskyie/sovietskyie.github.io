@@ -1,12 +1,4 @@
 {
  "closures": [],
- "restrictions": [
-  {
-   "airport": "KRR",
-   "from": "2026-12-30T21:48Z",
-   "to": "2026-12-31T05:48Z",
-   "reason": "Airport restrictions",
-   "source": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOTWVvRWJWU3NjZWtuWEpIbVhOSm9hVXFManlxYzJVNTB6RF9OaFJuYUtpbUM3ZTgtN1hTUVB0NGdkcjhONzJBTDU5QVdsYkxUMmRXQjFtRnVxeGNyUXpzZ2JlOW9VWnJudEZUYWNZcW11UFJOTEhjdVNFSlZvZjJvNnE2N1F1cXFEMVNYeGNVbnpoZldXSEFaaFpyY2x2Mm9xdkswTVdmU0o3WENMdl9McUh0X3ZIXzFraW1TRE9FbFE2YUF6MDRv?oc=5"
-  }
- ]
+ "restrictions": []
 }
