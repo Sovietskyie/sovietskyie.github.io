@@ -1,13 +1,5 @@
 {
- "closures": [
-  {
-   "airport": "SVO",
-   "from": "2026-12-30T15:58Z",
-   "to": "2026-12-30T23:58Z",
-   "reason": "Airport closed",
-   "source": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNb085N0dZX09LM0hyUkd6Z1plMWNlSi1kNWcwUy1pdk44Mi01Zjd5ZkVQbFFmSVl0dlNKTENTNTU1WHZfSnN2aXd2XzZaVnA4OFJLTGJpYUlCLXJKSWl2ci1hY0lGazFLVWE2cXh5cXYta2JBSU5rbW5rVHl4YzBTX2JWRUNOMG9E?oc=5"
-  }
- ],
+ "closures": [],
  "restrictions": [
   {
    "airport": "KRR",
