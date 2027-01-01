@@ -1,4 +1,12 @@
 {
  "closures": [],
- "restrictions": []
+ "restrictions": [
+  {
+   "airport": "KRR",
+   "from": "2027-01-01T04:45Z",
+   "to": "2027-01-01T12:45Z",
+   "reason": "Airport restrictions",
+   "source": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNZFltdTJoYkZZWWtiaHUtZWk3Mkh6ZWd5N3pkMVFtcERTWkx5Yk5wUk1SLTRpWHlvcGlkUURCWkk2d3R2Qm5NdkliSmZaRURxZTVVYkpEdkFZd3BUNWhKVzhJNnhUVk5qQWMwNEdaM0Q1dk5vcGJFbW1PbEppUzkzaVVzQ1A0OHFMN3VmMGZUYV9kWWhUZEJ3T0d2SXZqT0JsaUE2Y2pNMUI0enpQamV4VHJyd080VWdEcFRsYw?oc=5"
+  }
+ ]
 }
