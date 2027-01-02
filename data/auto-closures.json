@@ -3,10 +3,10 @@
  "restrictions": [
   {
    "airport": "GDZ",
-   "from": "2027-01-02T02:46Z",
-   "to": "2027-01-02T10:46Z",
+   "from": "2027-01-02T04:10Z",
+   "to": "2027-01-02T12:10Z",
    "reason": "Airport restrictions",
-   "source": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPdjYtVWczek05bmFsaU0tUm1xdEpTQVhJdlozYVpscVlodUUyaHFWRUhfUXlxNzRUYVowYWxwSWVwNW52em42azFoaVZ3NVdIVVZDQUNyTWNtWTR6cEZVWFFEM1dicmVUeXkyLW5WeHpwQmpKV2VxMWtjVENXMmVjWmUzRUNEM3lRTDhYUkpGYUxEYW1VSUtHWVktWmVNWTI1aDNZQmNmMWtKd0tiZFJNNEQ1X1JSa1NodUlrZ2VMaw?oc=5"
+   "source": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9SWnZraXBlM21BUkhHY0kwUHpqY1JFWUlWcnJJVUtpejZSekgtRVZGUzhDUHJhLWE3RWU5d0JxbXlUSkxmQ2MxcFhqdw?oc=5"
   }
  ]
 }
