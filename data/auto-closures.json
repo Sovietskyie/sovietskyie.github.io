@@ -1,4 +1,12 @@
 {
  "closures": [],
- "restrictions": []
+ "restrictions": [
+  {
+   "airport": "GDZ",
+   "from": "2027-01-02T02:46Z",
+   "to": "2027-01-02T10:46Z",
+   "reason": "Airport restrictions",
+   "source": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPdjYtVWczek05bmFsaU0tUm1xdEpTQVhJdlozYVpscVlodUUyaHFWRUhfUXlxNzRUYVowYWxwSWVwNW52em42azFoaVZ3NVdIVVZDQUNyTWNtWTR6cEZVWFFEM1dicmVUeXkyLW5WeHpwQmpKV2VxMWtjVENXMmVjWmUzRUNEM3lRTDhYUkpGYUxEYW1VSUtHWVktWmVNWTI1aDNZQmNmMWtKd0tiZFJNNEQ1X1JSa1NodUlrZ2VMaw?oc=5"
+  }
+ ]
 }
