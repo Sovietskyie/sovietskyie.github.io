@@ -2,13 +2,6 @@
  "closures": [],
  "restrictions": [
   {
-   "airport": "MRV",
-   "from": "2027-01-02T10:01Z",
-   "to": "2027-01-02T18:01Z",
-   "reason": "Airport restrictions",
-   "source": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPSWI4Wi1VUEh3dEs2M25vdFVJWTA3dTBKVFR6UGJSdExyQWNnNlVCeEhqZk5CanFrdmNQZkxZX2ZyWUJhYU1teXRPR1J3RGdQR18tS0ZIYVlwbDN3eHZMNzY1V0dCd1otMGVidXA5cy1FejRuTklVVTBtX3pwQW9ZLWZzMlJJV0xadDJZX1hyUGFZNzFkQmNn?oc=5"
-  },
-  {
    "airport": "VKO",
    "from": "2027-01-02T05:23Z",
    "to": "2027-01-02T13:23Z",
