@@ -1,4 +1,12 @@
 {
  "closures": [],
- "restrictions": []
+ "restrictions": [
+  {
+   "airport": "VKO",
+   "from": "2027-01-02T13:55Z",
+   "to": "2027-01-02T21:55Z",
+   "reason": "Airport restrictions",
+   "source": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQR2p1ZEU0Y3lyc0lMcTNQLVVBT0Q3b1FtUVBtOWhfZEdUSnJfUVo2WUZTejdmZTJQazlVN0xOdDBEMWE1TjM5cmYzNFVMOUJ1MUlvR2wyVjc0akJpSFcxV3AxeWNpbWRsUjhaLUFfZXVWQ29lc09kWnYzb3dKMGFZcUVJejFadjAzdkdPbG1acXlXS1pHd3ZBWQ?oc=5"
+  }
+ ]
 }
